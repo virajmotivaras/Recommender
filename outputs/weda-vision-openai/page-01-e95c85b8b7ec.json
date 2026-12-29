@@ -1,0 +1,241 @@
+{
+  "access_programs": {
+    "cyber": "standard"
+  },
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1798062446,
+  "created_at": 1798062440,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_091506054e63ffe4016b2c4167b10487d2ae015558807e9c18",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 4096,
+  "max_tool_calls": null,
+  "model": "gpt-6.1-terra",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [],
+      "encrypted_content": "gAAAAABrLEFpd8KlMRXEkhPUunM0FQ4N448F7iQefkIAhFM1rba5TD-iVXeHOMHBHtWTyO2DU3SD0gsucMSVJ2bb5qQwiUvsx-DFBujR58RWzePC_Oc1QqACdnA-iNIXqMkweDIyQWxMaxNFhbJ9SxTlpVjH_t8foCBKxJeysuDO43R4eSjC2bunF1ZKL9eD8CWEYL34o7KAW7cIfIG4puRuPWgappKUgWn0T8h807v8uxxA-PEveEd1mje4mwArFcYacikrPPj4KTbmjUZ0WUZBytj-YdqVAANv1TIPmC6P44GAdPHYVyfAHgnlMUd5_zZBfLSA-PVtqRLsFF_LJB3oHb5k9Ws7A_QXUnmmRuGXm2Vj-CUgBUX7_1phO7PSZ-SPVGNBR6RuzbzZGCZFj0MKdKtKG0ccVZWYW-JqsVfJGDEv7OUopP7wbgVEvntjm-1vMbW_I38B3x1iLvyAXEN9AkBpK7cqtoI9u_bLFglXX4hkW6CfxKghjpgt7Ulqsxn9VkrpwMt4O2i7Y1YrZRIohudxbYLQv835hhFJuyqrA4j11nAaUvGdtMyiWpJRx0jEdTaKiVeF-q3KrgugdXqa5Sg0CFh0JWpz8om_kNZQ1HNeTKRDgmQ1xKx7VTIhpc3v7S1uYaEBknLemX6Jlyf4_NXWH82i8BluaThJLXMCCsEF_pqJ3wQrAu8v-41KkN7T4EJ2Fb3MNyXVdFkJVlv5cvktvNfaRLdDfOsmSwd3GWfnmVpTbnCGJdRLVUKsGEvpxedmiTJ0Ly91kJeQ0YPO8TwzB9yq-NxaxFdohEe1EhPKOXsLcc_eQdo3aNVxdfEF4fH7Qxp3YYquXqJD_U_6HiXCZGN0VkcJZIlGwf4XApl1xCl-yBbc-__cdMltaMckGO_NFwiE7eBqmxu4bL4snsAbNi17jbdI4ya9sgZT72dL_O6_b2motahnJYVImABQ3iqLMGV0fgP01bLNVmZZwWAde-1tJHkR3HOOHfKtOdybROC0i2oCtnA2kErdSQ4hYpVAOFGMorpiVNXp_MMK6cPQyHAgvqgR5WIaATeI0aLK04b3Irjj2N7ggi_nG9f2rwPc0SBDC9WH_abzQfnf2nZv3h56BeH26FGJTaGCqGSku575yJrNxYJfUqRCi3jJB8PadAwdL146dtm8ngV0wIKeAsq2G-hWp2J0Pt69UkHqJdDsXMuofgHetbceO4oDbmlbKwRCa-YiBFeNh4iILQ9Chae7fCQET05kS-tJIz3ms_AFG9dBNJWGSqx547cdkFTJdHWUaJdL8haFLg6eesV_QoV1VscRSk9QVCNs6AcU34rfzTWH5KL8C5HI5tJkN3MH7rorYqnpyjQBn-K4CBAOESKNZvZYn7GJKlKfP1CJGmrAbZbxam83FDlKbStpOxTEl9Q4FEheTw734rriJUD75rwYg8Kfuy47QWB9uKdJRajfTHNyqQwmC_R745bjo56kaBVkgpqlxLbWGcLrL7uTn7JcQ7-wj5P3H8olYJUvaImVmmcp4Zc1iQDHyJIAsVWAOlIb_VK7ZA_aloBy3Z9qKOz6sekTXm4mmwxREQqLkOkqv4ltgRTPJfqyM8vWqzKF1QZXlAnX4X_EnnqI4mKjCxRc8neGKufKjUvFP-264BpuXnG7anCPuhb0RJ7dVDg3C8IJSNEA2Ghw0u5Zs_aAX6tvl0oxvvvDa-C-Qg6_mRBHxXNf9c781lBuapQPVGzlPqGwOV7kXjIdUbj-g-r6x-h6G0WdCuMI4xcqaYuP0nBis00QWTxIQMmSKxWc8p0X3FvghX-b0RpE6NGFoBDTncjDwS3y2q_ma_KXBwv0lTbmtYOABEK_wwGrcKmTW17p2H8pPxhgqk7fwc__9zKVEVpDzkSOR6OAPqcho6QVwtLWwdQ1vmnlWtWN9JyvO10uA3Fzljg2_IUdFoMIxfiymxBIVKji4WmwwtcvIwLgQECepNtRw96H3fVrxKkloq3KzP_zzDbjwOO-8ss2TQ1TZ9w-_qrDD4ybJjc37AIf2mOyuuUDvLoQAGM2FbAZFaSofzQ9c1zZEQUmK2BuQNDYfqfGgcsmrpW5tvZbi5wbDbxgRLT13GROiKmqjxL2BjQYeR3ayhdCu6-J12EqMzc7llC6Ekm8-F0dfHKXMTInIk7qYQ9XuOYNvBoohQoCmryfPUdF6RgfNZ4RqejJPpnLQ-0sslgtggO5hVKC7wmZp-Akwybe7RD0xILfVRQEvLL0MzLQLSZjeU66zWuufr7eTL79NvS9FITQFPOS67zmYcyzAe9pYG36pWcmgni9Byw5neI_ttjpeU8200ZKV7SemipIByZc-HewNOu1i2UiyNxHhfcfJXv2mcjfbuJDZMuW1ilrsZkAR3-d-e5LRw70KlRhIX2nYl3f5_y11hJZU_Z2yB2ltiEWEMDiht7Pktdbvab_NTWpdJk5a0-IaZum9swJ16WnAa2W61sBoTydF0c6B4e8xVwea2XcAS1C_UJD3vqn3QapzVSskcs0Jw_UmiWiJ3CW4Hb5xjpUyutzvQc1iLpmJp2A7KwER2Mb1c7JisDUu28Kz21FcwVyWvyFQRmNfqB4kjnmhle-_RH1_GN2APdbEtVav-9nSdT7wl0wd42SWsf01LQyytE0GdO7WOgqwERKxV2AVHalTRca3mxG0k9DG5FygEgIkb7D1inexEHEy9TH8I7nVx7XduyDj45OAWTLRnbjI1tvrt3evKBKBhYS8hFpO9xpy8-XuF2oSXQXbxecsJsXxSt50M_-VaH_OiFDZz95tOduQ4hrA5Aqtz6C5QSfcPKQwT9ppS7OfGrc-vER_00tlJZYGSy84QCqrOsOmQmTQnHtYZqVmsUeTixzsHoU8niXWNf31OW6D17z-ufISBQf91xVEd_EkMARo1xNHfRZWgdgb8zZFB9HCzn3zQv19KPj_66mwY0b5P0kBtM7zQpwZUyCloULsAaRrNUFzgZtVksYCFVldS8grNy2UiPc98kQFiR1OWjK9eR9imBMn_AXp2k4YChMTr_96NwILRgpBWTrPSitAjKEAj1K-NIeIC3Kct3VtJdAKyXn",
+      "id": "rs_091506054e63ffe4016b2c416978a887d2b85d52dd2891edfa",
+      "summary": [],
+      "type": "reasoning"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"offers\":[{\"title\":\"Bregott Bregott\",\"amount_ore\":3790,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Kaffe Gevalia\",\"amount_ore\":4990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Kaffe Arvid Nordquist, Zoégas\",\"amount_ore\":5990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Vörtbröd utan russin Pågen\",\"amount_ore\":2490,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Prinskorv Garant\",\"amount_ore\":5490,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Rökt lax, gravad lax Falkenberg\",\"amount_ore\":6990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Sill i småglas Abba\",\"amount_ore\":1490,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Apelsiner\",\"amount_ore\":1490,\"quantity\":1,\"unit\":\"kg\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Nötfärs\",\"amount_ore\":7990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"}]}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_091506054e63ffe4016b2c4169954487d2962f0458d86fb546",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "low",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "description": null,
+      "name": "leaflet_offers",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "amount_ore": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "quantity": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "kg",
+                    "st",
+                    "förp",
+                    null
+                  ]
+                },
+                "membership_required": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "deposit_additional": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "alternatives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "amount_ore": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "quantity": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "kg",
+                          "st",
+                          "förp",
+                          null
+                        ]
+                      },
+                      "membership_required": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "deposit_additional": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "amount_ore",
+                      "quantity",
+                      "unit",
+                      "membership_required",
+                      "deposit_additional"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "uncertainty": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "amount_ore",
+                "quantity",
+                "unit",
+                "membership_required",
+                "deposit_additional",
+                "alternatives",
+                "uncertainty"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "offers"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 2915,
+    "input_tokens_details": {
+      "cache_write_tokens": 2912,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2912
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 503,
+    "output_tokens_details": {
+      "reasoning_tokens": 67
+    },
+    "total_tokens": 3418
+  },
+  "user": null,
+  "metadata": {}
+}

@@ -1,0 +1,241 @@
+{
+  "access_programs": {
+    "cyber": "standard"
+  },
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1798062804,
+  "created_at": 1798062798,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_01d3d2f9960654b6016b2c42ce291087d28dee4a5ce98eea72",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 4096,
+  "max_tool_calls": null,
+  "model": "gpt-6.1-terra",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [],
+      "encrypted_content": "gAAAAABrLELQ8F3kskv5KQwDNFtUjqqYE4HZ1q9gQLvpczklIfGRENaE7sxmucRBHVf6rArw_OmLqyr6hbR8V0FwghSXyLIectWMRyviBKgJxBE7ZlUQtwZbPAF3hUcCi0ndUkEO4f0_Vd4K6D4EkAeHl5R-LiGIso3Bh8yodIYXYC42eOJ60IDJ-Af-DEYFTzw2iljTcH54caEwIOr-sGJV6xoBwPepKPLBJtEwxZJOpuIKqg_Wq15GskuPDVKo6demDwFsP1tW8EDIsuEHbBYZbNXj0jv203oynyU_FfxXUvLizDIv5b7LUa5Lw1yYZIji8jHxlS3p_BDA5sHMYTWJLS1pihIVAPalTEUymWfHZ8C3ndHG6QKpYGOhWkwhC1km9UGIOY3R5h3dSUx3ok4pcAzrvXz5BE8ViITB6VV9Mz8yu2CFgavSisaZ8ZQ0ZSFnqr2dkzQm7ceVOgZcHbKpFUrxz7CNK9JaD28l5WudfjMXkZM73sL3koLMeqG2xCeBABM0Wi9P97YgzN_9vrNbpoXetEqwA54whbZw7nQ-_g1L0BYSfZBmdVveQyQINp8NaWjZc--uq_lE3OOAfynwL3oaydUJZXiC5ESCrmVo4tdQYLwT0nS0SSLn1Kt4c5ue2RIngyrd7PdhnfJOoME-FOCYDwNbTJ_WG8vTR8Ri5XkqY7O9iBMdLrcRo6fJM91gHfGScE_HJT4GkpENdCbXUhQM4dE7tq09t3G0CWO0A1V739CQ2zf8HrBl5tHpYItprEW8tKHlLBDdIuUFZQK9aaY9V_YPxKw6hF6ZHCCm5L9We8l9BliExfYnuTWYbLPRF5PJErcK-wrwTJq_vhrj63S4pZzhkcuAZs6bj3G4fhdK_pt_dcqQRcpTAH5NSXSzyTzQ_ipdERNLsi_4404PkkjRWNLjMJ_SL1SXhK8A88u8RJwivjSayRSPtcEF6RGQRgel2uaxrqsbTWe42OppOj83KIvOx5jYZvm-9CJCxZpz7dAbsnBNh-LfzeYLVwq_C9wTPga-KhlYN1sTKSnJhVooeRBlKdQWh90IwFhrYVydZP2KzqCqTvAROFe3q0y_uBOaOrn8jo8m9D_uoaPXwN37tjd3CwPJw3t9aLH8BHf-s6QkTh1Zcz2HI0bt5Rk1qZIeUWHlNohFg0YAnf-wUlt822AydeJtWbulFMilRDkKR2R2lpEH0NqTZtpWMj7jyfAjiFONpKVmSSwRBlME-bfMO5Voc73qreCt09ds442Cw-e50VFko4ViY4d0XpsgCnBGrYsXaK0nVaoBuektSvg7yQcg766B4ibW7DBfApr0zCZ7Dg7WTaaYQ5Ug_Pnj2u4ulk7zgB6KCmzKSS2VVrZbG-y4mW36G19L1Cli6KH2M_3aIihxtkDri5Dbh6lAwCmbdq3d_g2Vk9YTI2cTakVd1_T1HMptcClX5MyRW1ZBQd8DcyLdVnVxbqQsLqelJKLwtl8gnSjq8M586Vj9Xfc8BCNBFGgA4IH-cvKQ6-FDguzGC9OU4NJZG3zuo21aCjljX1Tw0jAqdjlpj6CqGz5SS1m8pxUE79tiQkAYIxHDKK1AhMdbGZKKibmkU9516uzX4vlEsl7vk-yil3hfR95JWWvtwyRqdOfy2ARxUrFe9Ik04EcI1GYbyUXJ-XVbPkIZFb2QeLl_Brm7N9DViqPy1ratpu3JvABwOquK-DW95zSUqh9NudD3fnWvm-ST-5Exg5qq-83h2ekuFmhRFbyj5gd61ZbTpPqCK6-VHJT6R4SYPuZRBHzGTlwlU1O3ClaH_ZxkpNHNtjMW4VGJnq9o5iZqhee9MzFSaJP-RCNnxxp33c4pbGCCuFOMahcI5YYToipa2JPfbEp1pOfGD7EN1ti3fzP0kmMWf7boi2Tt6M0J1jl4VXYbG_fppFNuFoiZzk0pzLKjmpsNf6ci2I12LO8PJ7KnKmKlRnPzQoQ-Ft7tVCB_3pfjZRoKrbk6wunsqIkl_E6we-1FgWg6NBoArwavVmm41mj6KkAVtpyCHUKEmXj79GHdg1ClcF4TfWaRy50GKehxRdvRa5zFhn2gLBfQCkyQhz-0jUvbpmjBRaXFviYvKVdDRnlH88-4390jvUQL_2zYeYuKrXmSAH8A4POaaFJlunIT0noj0CZj-nRYQcwUlTEc7KoGwzeTH1MRAYq9-I6Bqrl1Xjj5gSuH35HhLr--kjrYIB8vQpS0SbG8qXs2A0k1O2gTfvFufWs6yMQr9pkHPyoQ2Wnt8rXYqvVE3elajuzl4kKM7H2ZHCpAR2m-Wvxc8as3yAzghkLJxY1t2eGq0NwRIGADhfNPBRT8t7ab52010EVD-nZYO75DuBggj3fJPGC63PvI93csFn04UhSJRmo06N7vZRFJJR_ltHGQfxpIb72oG3eFGyErrrdgsfB0MT9_hWRqz_-vOud9QLvWbeA2ax11xkxqpGq_X5RxS-mBXmTd9hqdeqJQ4IRHir1YXcqmwqNTC7RPs4uYF2Xll1Y3MGZ4z7yJ7Ofv5SEYjyD1Jda274rNr8uA_VUQOEAkFfgJVZrxz9XOHTqy2FeWgADq1iXqILF_G1KyxHK2buJ3QwSumN5_p_2uuxKsz4sTKcdXF11voicyDG904sVXDC0i6xP6nkZe_PiZj-LemA4ElXFe3e05BdM___72-a-x5-8Pbfw1k_aVeFLtze95Kkg248hYH28mVMxyhZ4mmNee6vNbuyXb_8v2bNRClF62ZA403xUmrgtF7ZB1QbqohGVhTP4a3_jIBFBLQ2eIxkPu3_iWYHI3V_H4s2HnWIpGSc2qOh4BbAYSRGuXZnPsX9UnttQjqgGfkLNfahv6AG5OHZlFCDeTZHP6vE1ibV4yzVR-96vAtV1_t0q0",
+      "id": "rs_01d3d2f9960654b6016b2c42d02e5887d283fb3527cf81cf3f",
+      "summary": [],
+      "type": "reasoning"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"offers\":[{\"title\":\"Vörtbröd Pågen\",\"amount_ore\":2490,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Bregott Bregott\",\"amount_ore\":3990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Kaffe Gevalia\",\"amount_ore\":4990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Kaffe Arvid Nordquist Zoégas\",\"amount_ore\":5990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Prinskorv Garant\",\"amount_ore\":1790,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Sill i småglas Abba\",\"amount_ore\":1490,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Nötfärs\",\"amount_ore\":7990,\"quantity\":1,\"unit\":\"förp\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"},{\"title\":\"Apelsiner\",\"amount_ore\":1490,\"quantity\":1,\"unit\":\"kg\",\"membership_required\":true,\"deposit_additional\":false,\"alternatives\":[],\"uncertainty\":\"\"}]}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_01d3d2f9960654b6016b2c42d0578087d2a8fc8e199f2755cc",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "low",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 1.0,
+  "text": {
+    "format": {
+      "description": null,
+      "name": "leaflet_offers",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "amount_ore": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "quantity": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "kg",
+                    "st",
+                    "förp",
+                    null
+                  ]
+                },
+                "membership_required": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "deposit_additional": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "alternatives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "amount_ore": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "quantity": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "kg",
+                          "st",
+                          "förp",
+                          null
+                        ]
+                      },
+                      "membership_required": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "deposit_additional": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "amount_ore",
+                      "quantity",
+                      "unit",
+                      "membership_required",
+                      "deposit_additional"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "uncertainty": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "amount_ore",
+                "quantity",
+                "unit",
+                "membership_required",
+                "deposit_additional",
+                "alternatives",
+                "uncertainty"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "offers"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 2902,
+    "input_tokens_details": {
+      "cache_write_tokens": 2899,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2899
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 423,
+    "output_tokens_details": {
+      "reasoning_tokens": 41
+    },
+    "total_tokens": 3325
+  },
+  "user": null,
+  "metadata": {}
+}

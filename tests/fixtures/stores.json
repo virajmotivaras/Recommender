@@ -1,0 +1,107 @@
+[
+  {
+    "storeId": "2138",
+    "name": "Willys Södertälje Hamn",
+    "address": {
+      "id": "8955330953239",
+      "title": null,
+      "titleCode": null,
+      "firstName": null,
+      "lastName": null,
+      "companyName": null,
+      "line1": "Balticvägen 2-4",
+      "line2": null,
+      "town": "Södertälje",
+      "region": null,
+      "district": null,
+      "postalCode": "151 38",
+      "phone": "08-55422760",
+      "cellphone": null,
+      "email": null,
+      "country": {
+        "isocode": "SE",
+        "name": "Sverige"
+      },
+      "shippingAddress": false,
+      "billingAddress": false,
+      "defaultAddress": false,
+      "visibleInAddressBook": true,
+      "formattedAddress": "Balticvägen 2-4, 151 38 Södertälje",
+      "longitude": 17.6528,
+      "latitude": 59.1744,
+      "appartment": null,
+      "doorCode": null,
+      "customerComment": null
+    }
+  },
+  {
+    "storeId": "2284",
+    "name": "Willys Södertälje Vasa",
+    "address": {
+      "id": "9284066443287",
+      "title": null,
+      "titleCode": null,
+      "firstName": null,
+      "lastName": null,
+      "companyName": null,
+      "line1": "Genetaleden",
+      "line2": null,
+      "town": "Södertälje",
+      "region": null,
+      "district": null,
+      "postalCode": "151 59",
+      "phone": "08-46007420",
+      "cellphone": null,
+      "email": null,
+      "country": {
+        "isocode": "SE",
+        "name": "Sverige"
+      },
+      "shippingAddress": false,
+      "billingAddress": false,
+      "defaultAddress": false,
+      "visibleInAddressBook": true,
+      "formattedAddress": "Genetaleden, 151 59 Södertälje",
+      "longitude": 17.5946,
+      "latitude": 59.1835,
+      "appartment": null,
+      "doorCode": null,
+      "customerComment": null
+    }
+  },
+  {
+    "storeId": "2229",
+    "name": "Willys Södertälje Weda",
+    "address": {
+      "id": "8955333935127",
+      "title": null,
+      "titleCode": null,
+      "firstName": null,
+      "lastName": null,
+      "companyName": null,
+      "line1": "Wedavägen 2 C",
+      "line2": null,
+      "town": "Södertälje",
+      "region": null,
+      "district": null,
+      "postalCode": "152 42",
+      "phone": "08-55377650",
+      "cellphone": null,
+      "email": null,
+      "country": {
+        "isocode": "SE",
+        "name": "Sverige"
+      },
+      "shippingAddress": false,
+      "billingAddress": false,
+      "defaultAddress": false,
+      "visibleInAddressBook": true,
+      "formattedAddress": "Wedavägen 2 C, 152 42 Södertälje",
+      "longitude": 17.6439,
+      "latitude": 59.2051,
+      "appartment": null,
+      "doorCode": null,
+      "customerComment": null
+    }
+  }
+]

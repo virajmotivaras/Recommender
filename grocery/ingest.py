@@ -1,0 +1,138 @@
+import json
+import logging
+import time
+import unicodedata
+import urllib.error
+import urllib.request
+import uuid
+from datetime import datetime, timezone
+
+from . import hemkop, ica, lidl
+from .parser import digest, parse_leaflet
+
+STORES_URL = "https://www.willys.se/axfood/rest/store?online=false"
+LEAFLET_URL = "https://reklamblad.willys.se/willys/{store_id}/"
+STORE_URLS = {"willys": STORES_URL, "hemkop": hemkop.STORES_URL, "lidl": lidl.STORES_URL, "ica": ica.STORES_URL}
+log = logging.getLogger(__name__)
+
+
+def utcnow():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def normalize(text):
+    return unicodedata.normalize("NFC", text).strip().casefold()
+
+
+def discover(raw, city, *, retailer="willys"):
+    if not isinstance(raw, list):
+        raise ValueError("Store endpoint must return an array")
+    stores = []
+    seen = set()
+    for item in raw:
+        address = item.get("address") or {}
+        if normalize(address.get("town") or "") != normalize(city):
+            continue
+        sid = str(item["storeId"])
+        if not sid.isdigit():
+            raise ValueError("Unexpected store ID")
+        if sid in seen:
+            continue
+        seen.add(sid)
+        stores.append({"id": f"{retailer}:{sid}", "retailer": retailer, "store_id": sid,
+                       "name": item["name"], "formatted_address": address.get("formattedAddress") or item.get("formattedAddress"),
+                       "city": address["town"], "source_url": STORE_URLS[retailer], "raw": item,
+                       "last_seen": utcnow()})
+    if not stores:
+        raise ValueError(f"No stores matched {city!r}; check city or upstream schema")
+    return stores
+
+
+def fetch(url):
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "GroceryLeafletCollector/0.1", "Accept": "application/json,text/html"})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                data = response.read(10_000_001)
+                if len(data) > 10_000_000:
+                    raise ValueError("Response exceeded 10 MB limit")
+                return data.decode("utf-8-sig")
+        except (urllib.error.URLError, TimeoutError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code != 429 and error.code < 500:
+                raise
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
+    """Collect one retailer; optional image pricing applies only to Willys."""
+    stores_url = STORE_URLS[retailer]
+    if retailer != "willys":
+        prices = None
+    if not repo.acquire(time.time()):
+        raise RuntimeError("Another fetch is running (lease expires after one hour)")
+    run = {"id": str(uuid.uuid4()), "retailer": retailer, "city": city, "week": week,
+           "started_at": utcnow(), "status": "running", "stores": [], "errors": []}
+    try:
+        repo.save_run(run)
+        if prices:
+            prices.begin()
+        if retailer == "lidl":
+            stores = lidl.discover(get, city, normalize)
+            campaign_pages = lidl.campaigns(get)
+        elif retailer == "ica":
+            stores = ica.discover(get, city, normalize)
+        else:
+            stores = discover(json.loads(get(stores_url)), city, retailer=retailer)
+        for store in stores:
+            try:
+                repo.save_store(store)
+                if retailer == "hemkop":
+                    doc = hemkop.collect(store, get)
+                elif retailer == "lidl":
+                    doc = lidl.collect(store, campaign_pages)
+                elif retailer == "ica":
+                    doc = ica.collect(store, get)
+                else:
+                    url = LEAFLET_URL.format(store_id=store["store_id"])
+                    html = get(url)
+                    doc = parse_leaflet(html)
+                    doc.update(source_url=url, raw_html=html)
+                doc.update({"id": digest([store["id"], doc["source_hash"], doc["parser_version"]]),
+                            "store_id": store["id"], "retailer": retailer, "city": store["city"],
+                            "fetched_at": utcnow()})
+                if doc.get("source_type") == "campaigns":
+                    for offer in doc["offers"]:
+                        key = [offer["code"], offer["main_product_code"]] if retailer == "hemkop" else [digest(offer)]
+                        offer["id"] = digest([doc["id"], *key])
+                    counts = {"offers": len(doc["offers"])}
+                else:
+                    for page in doc["pages"]:
+                        for offer in page["offers"]:
+                            offer["id"] = digest([doc["id"], page["number"], offer["ordinal"]])
+                    counts = {"pages": len(doc["pages"]), "offers": sum(len(p["offers"]) for p in doc["pages"])}
+                created = repo.save_snapshot(doc, utcnow(), prices.marker() if prices else None)
+                run["stores"].append({"store_id": store["id"], "snapshot_id": doc["id"], "created": created,
+                                      **counts})
+                log.info("Fetched %s: %s", store["name"], run["stores"][-1])
+                image = prices.process(doc, doc["raw_html"]) if prices else None
+                if image:
+                    run["stores"][-1]["image_prices"] = {k: v for k, v in image.items() if k != "retryable"}
+                    if image["retryable"]:
+                        run["errors"].append({"store_id": store["id"], "error": "Image price extraction incomplete; will retry"})
+            except Exception as error:
+                log.exception("Store fetch failed: %s", store["id"])
+                run["errors"].append({"store_id": store["id"], "error": str(error)})
+        run["status"] = "success" if not run["errors"] else ("partial" if run["stores"] else "failed")
+    except Exception as error:
+        log.exception("Discovery failed")
+        run["status"] = "failed"
+        run["errors"].append({"error": str(error)})
+    finally:
+        run["finished_at"] = utcnow()
+        try:
+            repo.save_run(run)
+        finally:
+            repo.release()
+    return run

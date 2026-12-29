@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matfynd — Grocery offers nearby</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Matfynd home"><span class="brand-icon">m.</span>matfynd<span class="brand-dot">•</span></a><span class="location">Södertälje, Sweden <span class="live-dot"></span></span></header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">GOOD FOOD. BETTER FINDS.</p><h1>A little less on groceries.<br><em>A little more for you.</em></h1><p class="intro">Browse the latest Willys, Hemköp, Lidl and ICA offers from stores near you.</p></div>
+      <aside class="edition"><span class="edition-label">YOUR LOCAL OFFERS</span><strong id="store-count">—</strong><span>Local stores, one place.</span><span id="observed" class="observed">Loading latest collection…</span></aside>
+    </section>
+    <section class="browse" aria-labelledby="offers-heading">
+      <div class="section-top"><div><p class="eyebrow">THE LOCAL ROUNDUP</p><h2 id="offers-heading">Latest advertised offers</h2></div><button id="reload" class="reload" type="button">↻ Refresh view</button></div>
+      <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search products, brands…" aria-label="Search products or brands"></label><label class="store-select"><span>STORE</span><select id="store" aria-label="Filter by store"><option value="">All stores</option></select></label><label class="sort-select"><span>SORT BY</span><select id="sort" aria-label="Sort products"><option value="az">Product A–Z</option><option value="page">Leaflet page</option></select></label></div>
+      <p class="notice"><span aria-hidden="true">ⓘ</span><span>Willys prices come from leaflets; Hemköp, Lidl and ICA prices come from their websites. Check dates, membership terms and final prices before you shop.</span></p>
+      <div class="results-bar"><p id="result-count" role="status" aria-live="polite">Loading products…</p><span>WILLYS <span class="retailer-dot"></span> HEMKÖP <span class="retailer-dot"></span> LIDL <span class="retailer-dot"></span> ICA</span></div>
+      <div id="message" class="message" hidden></div>
+      <div id="products" class="products" aria-busy="true"></div>
+    </section>
+    <section class="stores-section" aria-labelledby="stores-heading"><p class="eyebrow">AROUND THE CORNER</p><h2 id="stores-heading">Your local stores</h2><div id="stores" class="stores"></div></section>
+  </main>
+  <footer><a class="brand" href="/">matfynd<span class="brand-dot">•</span></a><p>Collected with care. Always check final prices and conditions with the store.</p><span>Starting local. Södertälje.</span></footer>
+  <template id="product-template"><article class="product"><div class="card-top"><span class="retailer">WILLYS</span><span class="page"></span></div><h3></h3><p class="description"></p><div class="price-block"><strong class="price"></strong><span class="price-note"></span></div><div class="availability"><span class="available-label">FIND IT AT</span><div class="store-links"></div></div><details><summary>Offer details &amp; source text</summary><p class="date-note"></p><p class="source-text"></p></details></article></template>
+</body>
+</html>

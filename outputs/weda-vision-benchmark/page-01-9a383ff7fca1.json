@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5vl:7b",
+  "created_at": "2026-12-23T18:56:32.4034644Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"offers\": [\n    {\n      \"title\": \"Bregott\",\n      \"amount_ore\": 3790,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Vörtbröd\",\n      \"amount_ore\": 2490,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Vörtbröd Utan Russin\",\n      \"amount_ore\": 5490,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Svenska Prinskorv\",\n      \"amount_ore\": 5490,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Gravad Lax\",\n      \"amount_ore\": 6990,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Sill i Smaglas\",\n      \"amount_ore\": 1490,\n      \"quantity\": 1,\n      \"unit\": \"kg\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Apelsiner\",\n      \"amount_ore\": 1490,\n      \"quantity\": 1,\n      \"unit\": \"kg\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Nötfärs\",\n      \"amount_ore\": 7990,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Gevalia Mellanrost\",\n      \"amount_ore\": 4990,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Arvid Nordquist Mellanrost\",\n      \"amount_ore\": 5990,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    },\n    {\n      \"title\": \"Zöega Mellanrost\",\n      \"amount_ore\": 5990,\n      \"quantity\": 1,\n      \"unit\": \"st\",\n      \"membership_required\": true,\n      \"deposit_additional\": null,\n      \"alternatives\": [],\n      \"uncertainty\": \"\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 118746238800,
+  "load_duration": 43216496600,
+  "prompt_eval_count": 2377,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 48504851000,
+  "eval_count": 753,
+  "eval_duration": 26929607000
+}

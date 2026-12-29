@@ -1,0 +1,1222 @@
+{
+  "snapshot_id": "62eb1eca464a8790adf3e5f917f49361f1b9538bd4ce2f0ce6b10e775351d42b",
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "reference_document": "outputs\\willys-hemma-v52-vision-reference.json",
+  "reference_source": "AI-assisted visual inventory of all six pages of Willys Hemma Stockholm Götgatan, iPaper 3087301. Recorded from the downloaded images before running Terra. Not a catalog import or human ground truth.",
+  "reference_note": "Only explicit AI image-review annotations are scored; not human ground truth. Title matches are heuristic and require inspection: unmatched does not necessarily mean missing. Missing annotations do not imply false conditions. Unscored offers are not automatically false positives.",
+  "pages": {
+    "1": {
+      "reference": [
+        {
+          "title": "VÖRTBRÖD PÅGEN",
+          "expected": {
+            "amount_ore": 2490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Vörtbröd Pågen",
+            "amount_ore": 2490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "KAFFE GEVALIA",
+          "expected": {
+            "amount_ore": 4990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Kaffe Gevalia",
+            "amount_ore": 4990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "KAFFE ARVID NORDQUIST ZOÉGAS",
+          "expected": {
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Kaffe Arvid Nordquist Zoégas",
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "BREGOTT BREGOTT",
+          "expected": {
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Bregott Bregott",
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "PRINSKORV GARANT",
+          "expected": {
+            "amount_ore": 1790,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Prinskorv Garant",
+            "amount_ore": 1790,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SILL I SMÅGLAS ABBA",
+          "expected": {
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Sill i småglas Abba",
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "NÖTFÄRS",
+          "expected": {
+            "amount_ore": 7990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Nötfärs",
+            "amount_ore": 7990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "APELSINER",
+          "expected": {
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Apelsiner",
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        }
+      ],
+      "unscored_offers": [],
+      "usage": {
+        "input_tokens": 2902,
+        "cached_input_tokens": 0,
+        "output_tokens": 423
+      },
+      "response_model": "gpt-6.1-terra",
+      "offer_count": 8,
+      "response": "outputs\\willys-hemma-v52-vision-openai\\page-01-87863facfd95.json",
+      "image": "data\\leaflet-images\\8ea6f28460568df55dc7618e12bd1ef8c98ef9002bea3fd3d909d647a620d849\\page-01.jpg"
+    },
+    "2": {
+      "reference": [
+        {
+          "title": "BREGOTT BREGOTT",
+          "expected": {
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Bregott Bregott",
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "RÖDBETSSALLAD RYDBERGS",
+          "expected": {
+            "amount_ore": 2400,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Rödbetssallad Rydbergs",
+            "amount_ore": 2400,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SKIVAD JULSKINKA GARANT",
+          "expected": {
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Skivad julskinka Garant",
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "MILD VANILJYOGHURT GARANT",
+          "expected": {
+            "amount_ore": 3200,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Mild vaniljyoghurt Garant",
+            "amount_ore": 3200,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "EKOLOGISKT BREGOTT BREGOTT",
+          "expected": {
+            "amount_ore": 4980,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Ekologiskt Bregott Bregott",
+            "amount_ore": 4980,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SKOGAHOLMSLIMPA SKOGAHOLM",
+          "expected": {
+            "amount_ore": 2190,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Skogaholmslimpa Skogaholm",
+            "amount_ore": 2190,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SKIVAT SMÖRGÅSPÅLÄGG GARANT",
+          "expected": {
+            "amount_ore": 3000,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Skivat smörgåspålägg Garant",
+            "amount_ore": 3000,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        }
+      ],
+      "unscored_offers": [],
+      "usage": {
+        "input_tokens": 2902,
+        "cached_input_tokens": 0,
+        "output_tokens": 351
+      },
+      "response_model": "gpt-6.1-terra",
+      "offer_count": 7,
+      "response": "outputs\\willys-hemma-v52-vision-openai\\page-02-fd9c5efc5b89.json",
+      "image": "data\\leaflet-images\\8ea6f28460568df55dc7618e12bd1ef8c98ef9002bea3fd3d909d647a620d849\\page-02.jpg"
+    },
+    "3": {
+      "reference": [
+        {
+          "title": "SKIVAT BACON 3-PACK SCAN",
+          "expected": {
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Skivat bacon 3-pack Scan",
+            "amount_ore": 3990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "TOMATKETCHUP HEINZ",
+          "expected": {
+            "amount_ore": 2690,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Tomatketchup Heinz",
+            "amount_ore": 2690,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SMÅ DELIKATESSKÖTTBULLAR FELIX",
+          "expected": {
+            "amount_ore": 4490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Små delikatessköttbullar Felix",
+            "amount_ore": 4490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "KÖTTBULLAR GARANT",
+          "expected": {
+            "amount_ore": 2290,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Köttbullar Garant",
+            "amount_ore": 2290,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SENAP JOHNNY'S",
+          "expected": {
+            "amount_ore": 1990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Senap Johnny’s",
+            "amount_ore": 1990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "MAYONNAISE HELLMANN'S",
+          "expected": {
+            "amount_ore": 2590,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Mayonnaise Hellmann’s",
+            "amount_ore": 2590,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SILL I SMÅGLAS ABBA",
+          "expected": {
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Sill i småglas Abba",
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        }
+      ],
+      "unscored_offers": [],
+      "usage": {
+        "input_tokens": 2902,
+        "cached_input_tokens": 0,
+        "output_tokens": 337
+      },
+      "response_model": "gpt-6.1-terra",
+      "offer_count": 7,
+      "response": "outputs\\willys-hemma-v52-vision-openai\\page-03-ecbf1ce6a85c.json",
+      "image": "data\\leaflet-images\\8ea6f28460568df55dc7618e12bd1ef8c98ef9002bea3fd3d909d647a620d849\\page-03.jpg"
+    },
+    "4": {
+      "reference": [
+        {
+          "title": "BRIE PRÉSIDENT",
+          "expected": {
+            "amount_ore": 2990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Brie Président",
+            "amount_ore": 2990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SAREK POLARBRÖD",
+          "expected": {
+            "amount_ore": 2190,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Sarek Polarbröd",
+            "amount_ore": 2190,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "HOVMÄSTARSÅS GARANT",
+          "expected": {
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Hovmästarsås Garant",
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "ANSJOVIS GREBBESTADS",
+          "expected": {
+            "amount_ore": 5500,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Ansjovis Grebbestads",
+            "amount_ore": 5500,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "FÄRSK GETOST SOIGNON",
+          "expected": {
+            "amount_ore": 2290,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Färsk getost Soignon",
+            "amount_ore": 2290,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "RISGRÖT FELIX",
+          "expected": {
+            "amount_ore": 2500,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Risgröt Felix",
+            "amount_ore": 2500,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        }
+      ],
+      "unscored_offers": [],
+      "usage": {
+        "input_tokens": 2902,
+        "cached_input_tokens": 0,
+        "output_tokens": 285
+      },
+      "response_model": "gpt-6.1-terra",
+      "offer_count": 6,
+      "response": "outputs\\willys-hemma-v52-vision-openai\\page-04-86f12c543e24.json",
+      "image": "data\\leaflet-images\\8ea6f28460568df55dc7618e12bd1ef8c98ef9002bea3fd3d909d647a620d849\\page-04.jpg"
+    },
+    "5": {
+      "reference": [
+        {
+          "title": "LÖSVIKTSGODIS SMÅTT & GOTT",
+          "expected": {
+            "amount_ore": 8990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Lösviktsgodis Smått & Gott",
+            "amount_ore": 8990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "JULMUST 12-PACK NYGÅRDA",
+          "expected": {
+            "amount_ore": 4680,
+            "quantity": 1,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": true,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Julmust 12-pack Nygårda",
+            "amount_ore": 4680,
+            "quantity": 1,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": true,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "GLASS SIA GLASS",
+          "expected": {
+            "amount_ore": 3490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Glass Sia Glass",
+            "amount_ore": 3490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "CHIPS OSTSNACKS OLW",
+          "expected": {
+            "amount_ore": 4500,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Chips, ostsnacks OLW",
+            "amount_ore": 4500,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "GODISBOXAR FAZER",
+          "expected": {
+            "amount_ore": 9900,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Godisboxar Fazer",
+            "amount_ore": 9900,
+            "quantity": 2,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "AFTER EIGHT NESTLÉ",
+          "expected": {
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "After Eight Nestlé",
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "KLASSIKER CHOKLADPRALINER FAZER",
+          "expected": {
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Klassiker chokladpraliner Fazer",
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        }
+      ],
+      "unscored_offers": [],
+      "usage": {
+        "input_tokens": 2902,
+        "cached_input_tokens": 0,
+        "output_tokens": 378
+      },
+      "response_model": "gpt-6.1-terra",
+      "offer_count": 7,
+      "response": "outputs\\willys-hemma-v52-vision-openai\\page-05-e1393af333ea.json",
+      "image": "data\\leaflet-images\\8ea6f28460568df55dc7618e12bd1ef8c98ef9002bea3fd3d909d647a620d849\\page-05.jpg"
+    },
+    "6": {
+      "reference": [
+        {
+          "title": "FAST MJÖLIG POTATIS 2KG GARANT",
+          "expected": {
+            "amount_ore": 1990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Fast, mjölig potatis 2kg Garant",
+            "amount_ore": 1990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "SVENSKA ÄPPLEN",
+          "expected": {
+            "amount_ore": 1990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Svenska äpplen",
+            "amount_ore": 1990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "CITRONER",
+          "expected": {
+            "amount_ore": 1000,
+            "quantity": 3,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Citroner",
+            "amount_ore": 1000,
+            "quantity": 3,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "GRANATÄPPLE",
+          "expected": {
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Granatäpple",
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "BRYSSELKÅL 400G",
+          "expected": {
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Brysselkål 400g",
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "RÖDKÅL",
+          "expected": {
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [
+              {
+                "amount_ore": 1490,
+                "quantity": 1,
+                "unit": "kg",
+                "membership_required": false,
+                "deposit_additional": false
+              }
+            ]
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Rödkål",
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [
+              {
+                "amount_ore": 1490,
+                "quantity": 1,
+                "unit": "kg",
+                "membership_required": false,
+                "deposit_additional": false
+              }
+            ],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "HYACINTER",
+          "expected": {
+            "amount_ore": 4900,
+            "quantity": 3,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Hyacinter",
+            "amount_ore": 4900,
+            "quantity": 3,
+            "unit": null,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "EKOLOGISKA RÖDBETOR 500G GARANT",
+          "expected": {
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Ekologiska rödbetor 500g Garant",
+            "amount_ore": 990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        },
+        {
+          "title": "DADLAR 550G",
+          "expected": {
+            "amount_ore": 2990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "matched": true,
+          "similarity": 1.0,
+          "actual": {
+            "title": "Dadlar 550g",
+            "amount_ore": 2990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "mismatches": [],
+          "amount_quantity_correct": true
+        }
+      ],
+      "unscored_offers": [],
+      "usage": {
+        "input_tokens": 2902,
+        "cached_input_tokens": 0,
+        "output_tokens": 496
+      },
+      "response_model": "gpt-6.1-terra",
+      "offer_count": 9,
+      "response": "outputs\\willys-hemma-v52-vision-openai\\page-06-2749c191aeb5.json",
+      "image": "data\\leaflet-images\\8ea6f28460568df55dc7618e12bd1ef8c98ef9002bea3fd3d909d647a620d849\\page-06.jpg"
+    }
+  },
+  "summary": {
+    "pages": 6,
+    "reference_offers": 44,
+    "title_matched": 44,
+    "amount_quantity_correct": 44,
+    "all_annotated_fields_correct": 44,
+    "usage": {
+      "input_tokens": 17412,
+      "cached_input_tokens": 0,
+      "output_tokens": 2270
+    }
+  }
+}

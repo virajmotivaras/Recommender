@@ -1,0 +1,728 @@
+{
+  "model": "qwen2.5vl:7b",
+  "snapshot_id": "aad50d2e576794eb17e016ffd0d322a4858e79b0ea4a9adeae9c0327ab27a75c",
+  "scope": "Three-page pilot, not the full 18-page leaflet.",
+  "method": "AI-assisted visual audit of page images and model output. Not human verification. Explicit associations replace heuristic title matching. Deposit absence and empty alternatives were also checked visually for these pages.",
+  "reference_document": "outputs\\weda-vision-pilot-reference.json",
+  "automatic_comparison": "outputs\\weda-vision-pilot-v2\\report.json",
+  "pages": {
+    "1": {
+      "image": "data\\leaflet-images\\4b88f4abca54fc647c625fd1928a1b3d37c18c77dc2b32eeb818de2a4ab21474\\page-01.jpg",
+      "response": "outputs\\weda-vision-pilot-v2\\page-01-80e815d6a311.json",
+      "cases": [
+        {
+          "title": "BREGOTT BREGOTT",
+          "expected": {
+            "amount_ore": 3790,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 0,
+          "actual": {
+            "title": "Bregott",
+            "amount_ore": 3790,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "KAFFE GEVALIA",
+          "expected": {
+            "amount_ore": 4990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": null,
+          "actual": null,
+          "amount_quantity_correct": false,
+          "mismatches": [
+            "amount_ore",
+            "quantity",
+            "unit",
+            "membership_required",
+            "deposit_additional",
+            "alternatives"
+          ]
+        },
+        {
+          "title": "KAFFE ARVID NORDQUIST ZOÉGAS",
+          "expected": {
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": null,
+          "actual": null,
+          "amount_quantity_correct": false,
+          "mismatches": [
+            "amount_ore",
+            "quantity",
+            "unit",
+            "membership_required",
+            "deposit_additional",
+            "alternatives"
+          ]
+        },
+        {
+          "title": "VÖRTBRÖD UTAN RUSSIN PÅGEN",
+          "expected": {
+            "amount_ore": 2490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 1,
+          "actual": {
+            "title": "Vörtbröd",
+            "amount_ore": 2490,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "PRINSKORV GARANT",
+          "expected": {
+            "amount_ore": 5490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 3,
+          "actual": {
+            "title": "Svenska Prinskorv",
+            "amount_ore": 5490,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "RÖKT LAX GRAVAD LAX FALKENBERG",
+          "expected": {
+            "amount_ore": 6990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 4,
+          "actual": {
+            "title": "Gravad Lax",
+            "amount_ore": 6990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "SILL I SMÅGLAS ABBA",
+          "expected": {
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 5,
+          "actual": {
+            "title": "Sill i Smaglas",
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "APELSINER SPANIEN",
+          "expected": {
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 6,
+          "actual": {
+            "title": "Apelsiner",
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": []
+        },
+        {
+          "title": "NÖTFÄRS",
+          "expected": {
+            "amount_ore": 7990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 7,
+          "actual": {
+            "title": "Nötfärs",
+            "amount_ore": 7990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        }
+      ],
+      "extra_offers": [
+        {
+          "output_index": 2,
+          "actual": {
+            "title": "Vörtbröd utan Russin",
+            "amount_ore": 5490,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": true,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          }
+        }
+      ],
+      "duration_seconds": 32.37
+    },
+    "7": {
+      "image": "data\\leaflet-images\\4b88f4abca54fc647c625fd1928a1b3d37c18c77dc2b32eeb818de2a4ab21474\\page-07.jpg",
+      "response": "outputs\\weda-vision-pilot-v2\\page-07-37d1514a300d.json",
+      "cases": [
+        {
+          "title": "KLASSIKER CHOKLADASK FAZER",
+          "expected": {
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 0,
+          "actual": {
+            "title": "Klassiker Chokladask",
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "AFTER EIGHT NESTLÉ",
+          "expected": {
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 1,
+          "actual": {
+            "title": "After Eight",
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "LINDORKULOR LINDT",
+          "expected": {
+            "amount_ore": 6990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 2,
+          "actual": {
+            "title": "Lindorkulor",
+            "amount_ore": 6990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "GLASSPINT HÄAGEN-DAZS",
+          "expected": {
+            "amount_ore": 4490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 3,
+          "actual": {
+            "title": "Glasspint",
+            "amount_ore": 4490,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "GLASS SIA GLASS",
+          "expected": {
+            "amount_ore": 3490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 4,
+          "actual": {
+            "title": "Svensk gräddglass",
+            "amount_ore": 3490,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "LÖSVIKTSGODIS SMÅTT GOTT",
+          "expected": {
+            "amount_ore": 8990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 5,
+          "actual": {
+            "title": "Lösviktsgodis",
+            "amount_ore": 8990,
+            "quantity": 1,
+            "unit": "kg",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": []
+        },
+        {
+          "title": "VÅFFELMIX KUNGSÖRNEN",
+          "expected": {
+            "amount_ore": 1290,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 6,
+          "actual": {
+            "title": "Vaffelmix",
+            "amount_ore": 1290,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "JULMUST 12-PACK NYGÅRDA",
+          "expected": {
+            "amount_ore": 4380,
+            "quantity": 1,
+            "deposit_additional": true,
+            "membership_required": false,
+            "alternatives": []
+          },
+          "output_index": 7,
+          "actual": {
+            "title": "Julmust 12-pack",
+            "amount_ore": 4380,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": true,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": []
+        },
+        {
+          "title": "TOMTEBLOSS PARTY PACK",
+          "expected": {
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 8,
+          "actual": {
+            "title": "Tomtebloss",
+            "amount_ore": 1490,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "CHIPS OSTSNACKS OLW",
+          "expected": {
+            "amount_ore": 4200,
+            "quantity": 2,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 9,
+          "actual": {
+            "title": "Chips, Ostsnacks",
+            "amount_ore": 4200,
+            "quantity": 2,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": []
+        }
+      ],
+      "extra_offers": [],
+      "duration_seconds": 26.91
+    },
+    "17": {
+      "image": "data\\leaflet-images\\4b88f4abca54fc647c625fd1928a1b3d37c18c77dc2b32eeb818de2a4ab21474\\page-17.jpg",
+      "response": "outputs\\weda-vision-pilot-v2\\page-17-479c43234092.json",
+      "cases": [
+        {
+          "title": "SMASH CHOCO CRUNCH SMASH OLW",
+          "expected": {
+            "amount_ore": 4800,
+            "quantity": 2,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 0,
+          "actual": {
+            "title": "Smash, Choco Crunch",
+            "amount_ore": 4800,
+            "quantity": 2,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": true,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "deposit_additional"
+          ]
+        },
+        {
+          "title": "GODISBOXAR FAZER",
+          "expected": {
+            "amount_ore": 9800,
+            "quantity": 2,
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 1,
+          "actual": {
+            "title": "Geisha",
+            "amount_ore": 9800,
+            "quantity": 2,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": true,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "deposit_additional"
+          ]
+        },
+        {
+          "title": "GULDASK ANTHON BERG",
+          "expected": {
+            "amount_ore": 11900,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 2,
+          "actual": {
+            "title": "Anthon Berg",
+            "amount_ore": 11900,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "KLASSIKER CHOKLADASK FAZER",
+          "expected": {
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "förp",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": []
+          },
+          "output_index": 3,
+          "actual": {
+            "title": "Klassiker Chokladask",
+            "amount_ore": 5990,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "unit"
+          ]
+        },
+        {
+          "title": "LÄSK PEPSI",
+          "expected": {
+            "amount_ore": 22900,
+            "quantity": 24,
+            "deposit_additional": true,
+            "membership_required": false,
+            "alternatives": []
+          },
+          "output_index": 4,
+          "actual": {
+            "title": "Pepsi Max",
+            "amount_ore": 22900,
+            "quantity": 24,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": true,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": []
+        },
+        {
+          "title": "PEPSI MAX JULMUST PEPSI APOTEKARNES",
+          "expected": {
+            "amount_ore": 9900,
+            "quantity": 1,
+            "deposit_additional": true,
+            "membership_required": false,
+            "alternatives": []
+          },
+          "output_index": 5,
+          "actual": {
+            "title": "Pepsi Max, Julmust",
+            "amount_ore": 9900,
+            "quantity": 1,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": false,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "deposit_additional"
+          ]
+        },
+        {
+          "title": "ALKOHOLFRI ÖL CARLSBERG",
+          "expected": {
+            "amount_ore": 21900,
+            "quantity": 24,
+            "deposit_additional": false,
+            "membership_required": false,
+            "alternatives": []
+          },
+          "output_index": 6,
+          "actual": {
+            "title": "Carlsberg Alcohol Free",
+            "amount_ore": 21900,
+            "quantity": 24,
+            "unit": "st",
+            "membership_required": false,
+            "deposit_additional": true,
+            "alternatives": [],
+            "uncertainty": ""
+          },
+          "amount_quantity_correct": true,
+          "mismatches": [
+            "deposit_additional"
+          ]
+        }
+      ],
+      "extra_offers": [],
+      "duration_seconds": 19.5
+    }
+  },
+  "safe_for_unattended_publication": false,
+  "summary": {
+    "pages": 3,
+    "reference_offers": 26,
+    "visually_associated_offers": 24,
+    "missing_offers": [
+      "KAFFE GEVALIA",
+      "KAFFE ARVID NORDQUIST ZOÉGAS"
+    ],
+    "amount_quantity_correct": 24,
+    "amount_quantity_recall_percent": 92.3,
+    "extra_incorrect_offers": 1,
+    "all_audited_fields_correct": 5,
+    "explicit_unit_cases": 19,
+    "explicit_units_correct": 2,
+    "deposit_errors_among_associated_offers": 4,
+    "flagged_uncertain_offers": 0,
+    "total_inference_seconds": 78.78
+  },
+  "findings": [
+    "Two coffee offers on page 1 were omitted in the revised-prompt run.",
+    "An extra Vortbrod utan Russin entry used 54.90, which belongs to Prinskorv; the actual bread offer at 24.90 was also emitted.",
+    "Most package price labels were output as per item; herring was incorrectly per kg.",
+    "Page 17 candy offers and the Carlsberg beer falsely acquired deposits; the 99 SEK Pepsi/Julmust pack lost its deposit.",
+    "The pilot reference originally marked Carlsberg as +pant. Rechecking its printed price badge and caption showed no +pant; both the reference and this audit were rescored. This scores the leaflet marking, not whether a deposit applies in store.",
+    "Every revised-run uncertainty field was empty despite these errors.",
+    "The initial prompt also produced historical/comparison prices as alternatives and read the page 7 chips multi-buy as 24 instead of 42 SEK; the revised prompt fixed those examples.",
+    "Recommend testing cropped offer regions or a stronger model before connecting autonomous extraction to published prices."
+  ]
+}

@@ -1,0 +1,94 @@
+const $ = (id) => document.getElementById(id);
+let catalog = {items: [], stores: []};
+const money = new Intl.NumberFormat('sv-SE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const retailers = {
+  willys: {name: 'WILLYS', membership: 'WillysPlus', host: 'reklamblad.willys.se'},
+  hemkop: {name: 'HEMKÖP', membership: 'Klubb Hemköp', host: 'hemkop.eo.se'},
+  lidl: {name: 'LIDL', membership: 'Lidl Plus', host: 'www.lidl.se'},
+  ica: {name: 'ICA', membership: 'Stammis', host: 'www.ica.se'},
+};
+function text(tag, value, className) { const el = document.createElement(tag); el.textContent = value; if (className) el.className = className; return el; }
+function render() {
+  const query = $('search').value.toLocaleLowerCase().trim();
+  const store = $('store').value;
+  const items = catalog.items.filter(item => (!query || `${item.title} ${item.description}`.toLocaleLowerCase().includes(query)) && (!store || item.stores.some(s => s.id === store)));
+  items.sort($('sort').value === 'page' ? (a,b) => (a.page ?? Infinity) - (b.page ?? Infinity) || a.title.localeCompare(b.title, 'sv') : (a,b) => a.title.localeCompare(b.title, 'sv'));
+  $('result-count').textContent = `${items.length} advertised product${items.length === 1 ? '' : 's'}${store ? ' at this store' : ' across your local stores'}`;
+  const fragment = document.createDocumentFragment();
+  items.forEach(item => {
+    const card = $('product-template').content.cloneNode(true);
+    const retailer = retailers[item.retailer] || retailers.willys;
+    const isCampaign = item.page === null;
+    const from = item.valid_from;
+    const until = item.valid_until?.slice(0, 10);
+    card.querySelector('.retailer').textContent = retailer.name;
+    card.querySelector('h3').textContent = item.title;
+    card.querySelector('.page').textContent = item.retailer === 'lidl' && from && until ? `${from} – ${until}`
+      : isCampaign ? 'In-store offer' : `Leaflet · p. ${item.page}`;
+    card.querySelector('.description').textContent = item.description || (isCampaign ? 'See the retailer for product details.' : 'See the leaflet for product details.');
+    const price = card.querySelector('.price');
+    if (item.price) {
+      price.textContent = isCampaign ? item.price_label : `${item.price.quantity > 1 ? item.price.quantity + ' for ' : ''}${money.format(item.price.amount_ore / 100)} kr${item.price.quantity === 1 && item.price.unit === 'kg' ? ' / kg' : ''}`;
+      const membership = item.price.membership_required === true ? ` · ${retailer.membership}` : '';
+      const deposit = item.price.deposit_additional === true ? ' · plus deposit' : '';
+      const alternatives = (item.price.alternatives || []).map(p => `${p.quantity} for ${money.format(p.amount_ore / 100)} kr${p.membership_required === true ? ' with WillysPlus' : ''}${p.deposit_additional === true ? ' plus deposit' : ''}`);
+      const source = {ai_image_reviewed: 'AI image review', ai_image_extracted: 'AI read from leaflet image', retailer_reported: 'Retailer-reported price'}[item.price.status] || 'Suggested price';
+      const limit = item.purchase_limit ? ` · ${item.purchase_limit}` : '';
+      card.querySelector('.price-note').textContent = `${source}${membership}${deposit}${limit} · confirm ${isCampaign ? 'in store' : 'in leaflet'}${alternatives.length ? ' · Also: ' + alternatives.join('; ') : ''}`;
+    } else if (item.price_status === 'pending') {
+      price.textContent = 'Price pending'; price.classList.add('unknown');
+      card.querySelector('.price-note').textContent = 'The price is still being read from the leaflet image';
+    } else {
+      price.textContent = isCampaign ? 'Check price in store' : 'See price in leaflet'; price.classList.add('unknown');
+      card.querySelector('.price-note').textContent = isCampaign ? 'See the offer details for the retailer’s wording' : 'The printed price needs a closer look';
+    }
+    item.stores.filter(s => !store || s.id === store).forEach(s => {
+      const link = text('a', s.name.replace(/^Willys\s+/i, '') + ' ↗');
+      // Only expected retailer HTTPS links are navigable.
+      try {const url = new URL(item.offer_url || s.leaflet_url); if (url.protocol === 'https:' && url.hostname === retailer.host) link.href = url.href;} catch {}
+      link.target = '_blank'; link.rel = 'noopener noreferrer';
+      const sourceLink = item.offer_url ? 'open retailer offer' : isCampaign ? 'open leaflet' : `open leaflet page ${item.page}`;
+      link.title = `${s.name} · ${s.address} · ${sourceLink}`;
+      card.querySelector('.store-links').append(link);
+    });
+    card.querySelector('.source-text').textContent = item.source_text;
+    if (isCampaign) {
+      const dates = [from && `From ${from}`, until && `Through ${until}`].filter(Boolean);
+      card.querySelector('.date-note').textContent = dates.length ? `Retailer dates: ${dates.join(' · ')}. Confirm availability in store.` : 'Confirm dates and availability in store.';
+    } else {
+      card.querySelector('.date-note').textContent = item.page_date_ranges.length ? `Dates printed on this page: ${item.page_date_ranges.map(r => r.from + ' – ' + r.to).join('; ')}. These may cover different campaigns. Check this item's dates, membership conditions and availability in the leaflet.` : 'Check the leaflet for dates, membership conditions and availability.';
+    }
+    fragment.append(card);
+  });
+  $('products').replaceChildren(fragment);
+  $('message').hidden = items.length > 0;
+  $('message').textContent = catalog.items.length ? 'No products match your search. Try another product or store.' : 'No offers to show. Run python -m grocery fetch to refresh offers.';
+}
+async function load() {
+  $('reload').disabled = true; $('products').setAttribute('aria-busy', 'true');
+  try {
+    const response = await fetch('/api/catalog');
+    if (!response.ok) throw new Error('Could not load offers');
+    catalog = await response.json();
+    const selected = $('store').value;
+    $('store').replaceChildren(new Option('All stores', ''));
+    catalog.stores.forEach(s => $('store').append(new Option(s.name, s.id)));
+    if (catalog.stores.some(s => s.id === selected)) $('store').value = selected;
+    $('store-count').textContent = catalog.stores.length;
+    const cities = [...new Set(catalog.stores.map(s => s.city))];
+    if (cities.length) document.querySelector('.location').firstChild.textContent = `${cities.join(', ')}, Sweden `;
+    const date = catalog.last_observed_at ? new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Stockholm'}).format(new Date(catalog.last_observed_at)) : 'Not collected yet';
+    $('observed').textContent = `Last collected: ${date}${catalog.last_run && ['failed','partial'].includes(catalog.last_run.status) ? '. Latest refresh incomplete; showing saved offers.' : ''}`;
+    $('stores').replaceChildren(...catalog.stores.map(s => { const el = text('article', '', 'store-card'); el.append(text('h3', s.name), text('p', s.address)); return el; }));
+    render();
+  } catch (error) {
+    $('message').hidden = false; $('message').textContent = 'Could not load products. Please try Refresh view again.';
+    $('result-count').textContent = 'Offers unavailable';
+    $('observed').textContent = 'Collection status unavailable';
+  } finally { $('reload').disabled = false; $('products').setAttribute('aria-busy', 'false'); }
+}
+$('search').addEventListener('input', render);
+$('store').addEventListener('change', render);
+$('sort').addEventListener('change', render);
+$('reload').addEventListener('click', load);
+load();
