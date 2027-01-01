@@ -163,6 +163,7 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python -m grocery fetch
 .\.venv\Scripts\python -m grocery serve --port 8765
+.\.venv\Scripts\python -m grocery serve --saved-catalog --host 0.0.0.0 --port 8765
 ```
 
 The local database defaults to `data/grocery.db`. Global flags come before the command:
