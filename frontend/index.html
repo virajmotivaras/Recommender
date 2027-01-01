@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matfynd — Grocery offers nearby</title>
   <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/filters.js" defer></script>
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
@@ -17,6 +18,13 @@
     <section class="browse" aria-labelledby="offers-heading">
       <div class="section-top"><div><p class="eyebrow">THE LOCAL ROUNDUP</p><h2 id="offers-heading">Latest advertised offers</h2></div><button id="reload" class="reload" type="button">↻ Refresh view</button></div>
       <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search products, brands…" aria-label="Search products or brands"></label><label class="store-select"><span>STORE</span><select id="store" aria-label="Filter by store"><option value="">All stores</option></select></label><label class="sort-select"><span>SORT BY</span><select id="sort" aria-label="Sort products"><option value="az">Product A–Z</option><option value="page">Leaflet page</option></select></label></div>
+      <div class="extra-filters">
+        <div class="category-select"><span id="category-label">CATEGORIES</span><details id="category-picker" class="category-picker"><summary id="category-summary" aria-labelledby="category-label category-selection"><span id="category-selection">All categories</span></summary><div class="category-panel"><button id="all-categories" class="reload" type="button">Show all categories</button><fieldset id="category-options"><legend class="sr-only">Choose categories to include</legend></fieldset><p>Choose any number. No selection shows all categories.</p></div></details></div>
+        <fieldset class="price-range"><legend>PRICE RANGE (KR)</legend><label><span class="sr-only">Minimum price in kronor</span><input id="price-min" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Min" aria-describedby="price-help price-error"></label><span aria-hidden="true">–</span><label><span class="sr-only">Maximum price in kronor</span><input id="price-max" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Max" aria-describedby="price-help price-error"></label></fieldset>
+        <button id="clear-filters" class="reload" type="button">Clear filters</button>
+      </div>
+      <p id="price-help" class="filter-help">Uses the displayed price: bundle total for multi-buy offers, or kr/kg for weighed products. Extra deposit is excluded. Offers without prices are hidden when a range is set.</p>
+      <p id="price-error" class="filter-error" role="status" aria-live="polite" hidden></p>
       <p class="notice"><span aria-hidden="true">ⓘ</span><span>Willys prices come from leaflets; Hemköp, Lidl and ICA prices come from their websites. Check dates, membership terms and final prices before you shop.</span></p>
       <div class="results-bar"><p id="result-count" role="status" aria-live="polite">Loading products…</p><span>WILLYS <span class="retailer-dot"></span> HEMKÖP <span class="retailer-dot"></span> LIDL <span class="retailer-dot"></span> ICA</span></div>
       <div id="message" class="message" hidden></div>

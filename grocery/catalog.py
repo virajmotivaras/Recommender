@@ -3,6 +3,7 @@ import json
 import re
 
 from .parser import digest
+from .categories import apply_categories
 
 
 def page_key(image_sha256, config_id):
@@ -187,7 +188,7 @@ def catalog(repo):
     last_run = {k: runs[0][k] for k in ("status", "finished_at") if k in runs[0]} if runs else None
     if last_run and len(runs) > 1 and any(run["status"] in {"failed", "partial"} for run in runs):
         last_run["status"] = "failed" if all(run["status"] == "failed" for run in runs) else "partial"
-    return {"items": sorted(items.values(), key=lambda item: item["title"]),
+    return apply_categories({"items": sorted(items.values(), key=lambda item: item["title"]),
             "stores": sorted(store_list, key=lambda s: s["name"]),
             "last_observed_at": max(observations) if observations else None,
-            "last_run": last_run}
+            "last_run": last_run})

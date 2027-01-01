@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 let catalog = {items: [], stores: []};
+const selectedCategories = new Set();
 const money = new Intl.NumberFormat('sv-SE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const retailers = {
   willys: {name: 'WILLYS', membership: 'WillysPlus', host: 'reklamblad.willys.se'},
@@ -8,10 +9,23 @@ const retailers = {
   ica: {name: 'ICA', membership: 'Stammis', host: 'www.ica.se'},
 };
 function text(tag, value, className) { const el = document.createElement(tag); el.textContent = value; if (className) el.className = className; return el; }
+function updateCategorySelection() {
+  const labels = [...selectedCategories].map(id => catalog.categories?.[id] || 'Uncategorized');
+  $('category-selection').textContent = labels.length === 0 ? 'All categories'
+    : labels.length <= 2 ? labels.join(', ') : `${labels.length} categories selected`;
+  $('category-summary').title = labels.join(', ') || 'All categories';
+  $('category-options').querySelectorAll('input').forEach(input => {input.checked = selectedCategories.has(input.value);});
+}
 function render() {
   const query = $('search').value.toLocaleLowerCase().trim();
   const store = $('store').value;
-  const items = catalog.items.filter(item => (!query || `${item.title} ${item.description}`.toLocaleLowerCase().includes(query)) && (!store || item.stores.some(s => s.id === store)));
+  const range = OfferFilters.priceRange($('price-min').value, $('price-max').value);
+  if (!range.error && (!$('price-min').validity.valid || !$('price-max').validity.valid)) range.error = 'Enter a valid price with up to two decimal places.';
+  $('price-error').textContent = range.error;
+  $('price-error').hidden = !range.error;
+  $('price-min').setAttribute('aria-invalid', String(Boolean(range.error)));
+  $('price-max').setAttribute('aria-invalid', String(Boolean(range.error)));
+  const items = catalog.items.filter(item => OfferFilters.matches(item, {query, store, categories: [...selectedCategories], range}));
   items.sort($('sort').value === 'page' ? (a,b) => (a.page ?? Infinity) - (b.page ?? Infinity) || a.title.localeCompare(b.title, 'sv') : (a,b) => a.title.localeCompare(b.title, 'sv'));
   $('result-count').textContent = `${items.length} advertised product${items.length === 1 ? '' : 's'}${store ? ' at this store' : ' across your local stores'}`;
   const fragment = document.createDocumentFragment();
@@ -23,6 +37,7 @@ function render() {
     const until = item.valid_until?.slice(0, 10);
     card.querySelector('.retailer').textContent = retailer.name;
     card.querySelector('h3').textContent = item.title;
+    card.querySelector('h3').after(text('span', catalog.categories?.[item.category] || 'Uncategorized', 'category-badge'));
     card.querySelector('.page').textContent = item.retailer === 'lidl' && from && until ? `${from} – ${until}`
       : isCampaign ? 'In-store offer' : `Leaflet · p. ${item.page}`;
     card.querySelector('.description').textContent = item.description || (isCampaign ? 'See the retailer for product details.' : 'See the leaflet for product details.');
@@ -62,7 +77,7 @@ function render() {
   });
   $('products').replaceChildren(fragment);
   $('message').hidden = items.length > 0;
-  $('message').textContent = catalog.items.length ? 'No products match your search. Try another product or store.' : 'No offers to show. Run python -m grocery fetch to refresh offers.';
+  $('message').textContent = range.error || (catalog.items.length ? 'No offers match these filters. Adjust the price range, category, store or search, or choose Clear filters.' : 'No offers to show. Run python -m grocery fetch to refresh offers.');
 }
 async function load() {
   $('reload').disabled = true; $('products').setAttribute('aria-busy', 'true');
@@ -70,6 +85,19 @@ async function load() {
     const response = await fetch('/api/catalog');
     if (!response.ok) throw new Error('Could not load offers');
     catalog = await response.json();
+    const counts = new Map();
+    catalog.items.forEach(item => {const id = item.category || 'uncategorized'; counts.set(id, (counts.get(id) || 0) + 1);});
+    const categoryLegend = text('legend', 'Choose categories to include', 'sr-only');
+    $('category-options').replaceChildren(categoryLegend);
+    [...counts].sort(([a], [b]) => (catalog.categories?.[a] || a).localeCompare(catalog.categories?.[b] || b)).forEach(([id, count]) => {
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox'; checkbox.value = id;
+      label.append(checkbox, text('span', `${catalog.categories?.[id] || 'Uncategorized'} (${count})`));
+      $('category-options').append(label);
+    });
+    for (const id of selectedCategories) if (!counts.has(id)) selectedCategories.delete(id);
+    updateCategorySelection();
     const selected = $('store').value;
     $('store').replaceChildren(new Option('All stores', ''));
     catalog.stores.forEach(s => $('store').append(new Option(s.name, s.id)));
@@ -90,5 +118,35 @@ async function load() {
 $('search').addEventListener('input', render);
 $('store').addEventListener('change', render);
 $('sort').addEventListener('change', render);
+['price-min', 'price-max'].forEach(id => $(id).addEventListener('input', render));
+$('category-options').addEventListener('change', event => {
+  const input = event.target;
+  if (input.type !== 'checkbox') return;
+  if (input.checked) selectedCategories.add(input.value); else selectedCategories.delete(input.value);
+  updateCategorySelection();
+  render();
+});
+$('all-categories').addEventListener('click', () => {
+  selectedCategories.clear();
+  updateCategorySelection();
+  render();
+});
+document.addEventListener('click', event => {
+  if (!$('category-picker').contains(event.target)) $('category-picker').open = false;
+});
+$('category-picker').addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    $('category-picker').open = false;
+    $('category-summary').focus();
+  }
+});
+$('clear-filters').addEventListener('click', () => {
+  ['search', 'store', 'price-min', 'price-max'].forEach(id => {$(id).value = '';});
+  selectedCategories.clear();
+  updateCategorySelection();
+  $('category-picker').open = false;
+  $('sort').value = 'az';
+  render();
+});
 $('reload').addEventListener('click', load);
 load();

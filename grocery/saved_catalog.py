@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 from .catalog import CATALOG_VERSION, catalog
+from .categories import apply_categories
 
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[1] / "shared" / "catalog.json"
 SAVED_CATALOG_VERSION = 1
@@ -25,7 +26,7 @@ def load_catalog(path):
     if any(not isinstance(store, dict) or not {"id", "name", "address", "city"}.issubset(store)
            for store in document["stores"]):
         raise ValueError("Saved catalog contains an invalid store")
-    return {**document, "catalog_source": "saved_file"}
+    return apply_categories({**document, "catalog_source": "saved_file"})
 
 
 def export_catalog(repo, path=DEFAULT_CATALOG_PATH):

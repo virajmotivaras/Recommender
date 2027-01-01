@@ -30,6 +30,23 @@ It includes retailer-reported and AI-extracted prices with their existing status
 unreadable or pending prices stay null. It is a browsing snapshot, not a backup of source
 HTML, page images, extraction caches or the full historical database.
 
+The browse page supports combined search, store, category and inclusive minimum/maximum
+price filters. Price bounds use kronor and the displayed main offer amount: a bundle
+total for multibuys, or the per-kilogram price for weighed goods. Alternative price tiers
+and extra deposit are not used in the filter. Offers with unknown prices remain visible
+until a price bound is entered. Clear filters resets all browsing controls.
+The category picker accepts several checkboxes at once: matching any selected category
+is sufficient. Leave all unchecked or choose Show all categories to remove this restriction.
+Category selections remain selected when refreshing the view.
+
+The current saved products were categorized once with AI-assisted review of their titles
+and available descriptions. Category IDs are saved on each offer in `shared/catalog.json`;
+the reviewed title-to-category assignments and labels are in `shared/categories.json`.
+Serving and exporting reuse those assignments without calling AI. Exact titles are
+matched ignoring case and surrounding whitespace; new titles appear as Uncategorized
+until their assignments are added. Normal database browsing also uses these assignments.
+Restart the service after editing the assignment file.
+
 After collection or image extraction finishes, update the file from your local database:
 
 ```powershell
