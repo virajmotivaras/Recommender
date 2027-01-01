@@ -18,6 +18,7 @@ FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
 FRONTEND_ASSETS = {
     "": ("index.html", "text/html; charset=utf-8"),
     "/assets/app.css": ("assets/app.css", "text/css; charset=utf-8"),
+    "/assets/views.css": ("assets/views.css", "text/css; charset=utf-8"),
     "/assets/app.js": ("assets/app.js", "text/javascript; charset=utf-8"),
     "/assets/filters.js": ("assets/filters.js", "text/javascript; charset=utf-8"),
 }

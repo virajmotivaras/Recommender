@@ -20,7 +20,14 @@
     }
     return true;
   }
-  const api = {priceRange, matches};
+  function paginate(items, requestedPage, pageSize = 24) {
+    const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+    const page = Math.max(0, Math.min(Number.isInteger(requestedPage) ? requestedPage : 0, totalPages - 1));
+    const start = page * pageSize;
+    return {items: items.slice(start, start + pageSize), page, totalPages,
+      first: items.length ? start + 1 : 0, last: Math.min(start + pageSize, items.length)};
+  }
+  const api = {priceRange, matches, paginate};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.OfferFilters = api;
 })(globalThis);

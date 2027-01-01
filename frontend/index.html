@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matfynd — Grocery offers nearby</title>
   <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/views.css">
   <script src="/assets/filters.js" defer></script>
   <script src="/assets/app.js" defer></script>
 </head>
@@ -27,12 +28,17 @@
       <p id="price-error" class="filter-error" role="status" aria-live="polite" hidden></p>
       <p class="notice"><span aria-hidden="true">ⓘ</span><span>Willys prices come from leaflets; Hemköp, Lidl and ICA prices come from their websites. Check dates, membership terms and final prices before you shop.</span></p>
       <div class="results-bar"><p id="result-count" role="status" aria-live="polite">Loading products…</p><span>WILLYS <span class="retailer-dot"></span> HEMKÖP <span class="retailer-dot"></span> LIDL <span class="retailer-dot"></span> ICA</span></div>
+      <div class="view-toolbar">
+        <fieldset class="view-switch"><legend>VIEW</legend><label><input type="radio" name="offer-view" value="cards" checked> Cards</label><label><input type="radio" name="offer-view" value="list"> List</label></fieldset>
+        <nav class="pagination" aria-label="Offer pages above results"><button type="button" class="reload previous-page" disabled>← Previous</button><span data-page-status>Loading…</span><button type="button" class="reload next-page" disabled>Next →</button></nav>
+      </div>
       <div id="message" class="message" hidden></div>
-      <div id="products" class="products" aria-busy="true"></div>
+      <div id="products" class="products" data-view="cards" aria-busy="true"></div>
+      <nav class="pagination pagination-bottom" aria-label="Offer pages below results"><button type="button" class="reload previous-page" disabled>← Previous</button><span data-page-status>Loading…</span><button type="button" class="reload next-page" disabled>Next →</button></nav>
     </section>
     <section class="stores-section" aria-labelledby="stores-heading"><p class="eyebrow">AROUND THE CORNER</p><h2 id="stores-heading">Your local stores</h2><div id="stores" class="stores"></div></section>
   </main>
   <footer><a class="brand" href="/">matfynd<span class="brand-dot">•</span></a><p>Collected with care. Always check final prices and conditions with the store.</p><span>Starting local. Södertälje.</span></footer>
-  <template id="product-template"><article class="product"><div class="card-top"><span class="retailer">WILLYS</span><span class="page"></span></div><h3></h3><p class="description"></p><div class="price-block"><strong class="price"></strong><span class="price-note"></span></div><div class="availability"><span class="available-label">FIND IT AT</span><div class="store-links"></div></div><details><summary>Offer details &amp; source text</summary><p class="date-note"></p><p class="source-text"></p></details></article></template>
+  <template id="product-template"><article class="product"><div class="card-top"><span class="retailer">WILLYS</span><span class="page"></span></div><div class="product-main"><h3></h3><p class="description"></p></div><div class="price-block"><strong class="price"></strong><span class="price-conditions"></span></div><details class="offer-details"><summary>Details &amp; stores</summary><p class="price-note"></p><div class="availability"><span class="available-label">FIND IT AT</span><div class="store-links"></div></div><p class="date-note"></p><p class="source-text"></p></details></article></template>
 </body>
 </html>

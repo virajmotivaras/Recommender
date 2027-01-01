@@ -1,10 +1,20 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {priceRange, matches} = require('../frontend/assets/filters.js');
+const {priceRange, matches, paginate} = require('../frontend/assets/filters.js');
 
 const offer = {title: 'Skivad ost', description: 'Arla', category: 'dairy',
   stores: [{id: 'willys:1'}], price: {amount_ore: 4990, quantity: 2, unit: null}};
 const filters = (min = '', max = '', extra = {}) => ({range: priceRange(min, max), ...extra});
+
+test('pagination covers every result once and clamps after filtering or empty results', () => {
+  const items = Array.from({length: 53}, (_, id) => ({id}));
+  const pages = [0, 1, 2].map(page => paginate(items, page));
+  assert.deepEqual(pages.flatMap(page => page.items), items);
+  assert.deepEqual(pages.map(page => [page.first, page.last]), [[1,24],[25,48],[49,53]]);
+  assert.equal(paginate(items.slice(0, 3), 2).page, 0);
+  assert.equal(paginate(items, -1).page, 0);
+  assert.deepEqual(paginate([], 10), {items: [], page: 0, totalPages: 1, first: 0, last: 0});
+});
 
 test('inclusive bounds use integer ore and the bundle total', () => {
   assert.equal(matches(offer, filters('49.90', '49.90')), true);

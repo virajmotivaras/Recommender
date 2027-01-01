@@ -1,6 +1,7 @@
 const $ = (id) => document.getElementById(id);
 let catalog = {items: [], stores: []};
 const selectedCategories = new Set();
+let currentPage = 0;
 const money = new Intl.NumberFormat('sv-SE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const retailers = {
   willys: {name: 'WILLYS', membership: 'WillysPlus', host: 'reklamblad.willys.se'},
@@ -16,7 +17,8 @@ function updateCategorySelection() {
   $('category-summary').title = labels.join(', ') || 'All categories';
   $('category-options').querySelectorAll('input').forEach(input => {input.checked = selectedCategories.has(input.value);});
 }
-function render() {
+function render({resetPage = true} = {}) {
+  if (resetPage) currentPage = 0;
   const query = $('search').value.toLocaleLowerCase().trim();
   const store = $('store').value;
   const range = OfferFilters.priceRange($('price-min').value, $('price-max').value);
@@ -28,8 +30,15 @@ function render() {
   const items = catalog.items.filter(item => OfferFilters.matches(item, {query, store, categories: [...selectedCategories], range}));
   items.sort($('sort').value === 'page' ? (a,b) => (a.page ?? Infinity) - (b.page ?? Infinity) || a.title.localeCompare(b.title, 'sv') : (a,b) => a.title.localeCompare(b.title, 'sv'));
   $('result-count').textContent = `${items.length} advertised product${items.length === 1 ? '' : 's'}${store ? ' at this store' : ' across your local stores'}`;
+  const page = OfferFilters.paginate(items, currentPage);
+  currentPage = page.page;
+  document.querySelectorAll('[data-page-status]').forEach(label => {
+    label.textContent = items.length ? `${page.first}–${page.last} of ${items.length} · Page ${page.page + 1}/${page.totalPages}` : '0 offers';
+  });
+  document.querySelectorAll('.previous-page').forEach(button => {button.disabled = page.page === 0 || !items.length;});
+  document.querySelectorAll('.next-page').forEach(button => {button.disabled = page.page === page.totalPages - 1 || !items.length;});
   const fragment = document.createDocumentFragment();
-  items.forEach(item => {
+  page.items.forEach(item => {
     const card = $('product-template').content.cloneNode(true);
     const retailer = retailers[item.retailer] || retailers.willys;
     const isCampaign = item.page === null;
@@ -40,7 +49,8 @@ function render() {
     card.querySelector('h3').after(text('span', catalog.categories?.[item.category] || 'Uncategorized', 'category-badge'));
     card.querySelector('.page').textContent = item.retailer === 'lidl' && from && until ? `${from} – ${until}`
       : isCampaign ? 'In-store offer' : `Leaflet · p. ${item.page}`;
-    card.querySelector('.description').textContent = item.description || (isCampaign ? 'See the retailer for product details.' : 'See the leaflet for product details.');
+    card.querySelector('.description').textContent = item.description || '';
+    card.querySelector('.description').hidden = !item.description;
     const price = card.querySelector('.price');
     if (item.price) {
       price.textContent = isCampaign ? item.price_label : `${item.price.quantity > 1 ? item.price.quantity + ' for ' : ''}${money.format(item.price.amount_ore / 100)} kr${item.price.quantity === 1 && item.price.unit === 'kg' ? ' / kg' : ''}`;
@@ -49,6 +59,10 @@ function render() {
       const alternatives = (item.price.alternatives || []).map(p => `${p.quantity} for ${money.format(p.amount_ore / 100)} kr${p.membership_required === true ? ' with WillysPlus' : ''}${p.deposit_additional === true ? ' plus deposit' : ''}`);
       const source = {ai_image_reviewed: 'AI image review', ai_image_extracted: 'AI read from leaflet image', retailer_reported: 'Retailer-reported price'}[item.price.status] || 'Suggested price';
       const limit = item.purchase_limit ? ` · ${item.purchase_limit}` : '';
+      const shortConditions = [item.price.membership_required === true ? retailer.membership : '',
+        item.price.deposit_additional === true ? '+ deposit' : '', item.purchase_limit || ''].filter(Boolean);
+      if (item.price.membership_required == null) shortConditions.push('Check membership terms');
+      card.querySelector('.price-conditions').textContent = shortConditions.join(' · ');
       card.querySelector('.price-note').textContent = `${source}${membership}${deposit}${limit} · confirm ${isCampaign ? 'in store' : 'in leaflet'}${alternatives.length ? ' · Also: ' + alternatives.join('; ') : ''}`;
     } else if (item.price_status === 'pending') {
       price.textContent = 'Price pending'; price.classList.add('unknown');
@@ -108,7 +122,7 @@ async function load() {
     const date = catalog.last_observed_at ? new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Stockholm'}).format(new Date(catalog.last_observed_at)) : 'Not collected yet';
     $('observed').textContent = `Last collected: ${date}${catalog.catalog_source === 'saved_file' ? '. Showing the shared saved catalog.' : ''}${catalog.last_run && ['failed','partial'].includes(catalog.last_run.status) ? '. Latest refresh incomplete; showing saved offers.' : ''}`;
     $('stores').replaceChildren(...catalog.stores.map(s => { const el = text('article', '', 'store-card'); el.append(text('h3', s.name), text('p', s.address)); return el; }));
-    render();
+    render({resetPage: false});
   } catch (error) {
     $('message').hidden = false; $('message').textContent = 'Could not load products. Please try Refresh view again.';
     $('result-count').textContent = 'Offers unavailable';
@@ -118,6 +132,16 @@ async function load() {
 $('search').addEventListener('input', render);
 $('store').addEventListener('change', render);
 $('sort').addEventListener('change', render);
+document.querySelectorAll('input[name="offer-view"]').forEach(input => input.addEventListener('change', () => {
+  if (input.checked) $('products').dataset.view = input.value;
+}));
+function changePage(direction) {
+  currentPage += direction;
+  render({resetPage: false});
+  document.querySelector('.view-toolbar').scrollIntoView({block: 'start'});
+}
+document.querySelectorAll('.previous-page').forEach(button => button.addEventListener('click', () => changePage(-1)));
+document.querySelectorAll('.next-page').forEach(button => button.addEventListener('click', () => changePage(1)));
 ['price-min', 'price-max'].forEach(id => $(id).addEventListener('input', render));
 $('category-options').addEventListener('change', event => {
   const input = event.target;

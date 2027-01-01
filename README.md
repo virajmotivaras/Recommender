@@ -38,6 +38,12 @@ until a price bound is entered. Clear filters resets all browsing controls.
 The category picker accepts several checkboxes at once: matching any selected category
 is sufficient. Leave all unchecked or choose Show all categories to remove this restriction.
 Category selections remain selected when refreshing the view.
+Compact cards are the default. The Cards / List radio buttons above the offers switch
+to a compact row layout without changing filters, page or expanded offer details.
+Both views show 24 offers per page, with Previous / Next controls above and below the
+results. Changing search, category, price, store or sort returns to the first page.
+Membership, deposit and purchase-limit notes stay visible next to prices; store links,
+source evidence and full conditions are available under Details & stores.
 
 The current saved products were categorized once with AI-assisted review of their titles
 and available descriptions. Category IDs are saved on each offer in `shared/catalog.json`;
