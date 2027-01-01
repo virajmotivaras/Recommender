@@ -4,11 +4,12 @@ from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
 from .catalog import catalog
+from .saved_catalog import load_catalog
 
 log = logging.getLogger(__name__)
 
 
-def make_api_handler(repo):
+def make_api_handler(repo, *, saved_catalog=None, catalog_fallback=None):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             parsed = urlparse(self.path)
@@ -18,7 +19,13 @@ def make_api_handler(repo):
                 offset = max(0, int(query.get("offset", ["0"])[0]))
                 path = parsed.path.rstrip("/")
                 if path == "/api/catalog":
-                    return self.send_json(catalog(repo))
+                    if saved_catalog is not None:
+                        return self.send_json(load_catalog(saved_catalog))
+                    document = catalog(repo)
+                    if (document["last_observed_at"] is None and catalog_fallback is not None
+                            and catalog_fallback.is_file()):
+                        document = load_catalog(catalog_fallback)
+                    return self.send_json(document)
                 if path == "/health":
                     with repo.connect() as db:
                         db.execute("SELECT 1").fetchone()

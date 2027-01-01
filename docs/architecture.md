@@ -61,6 +61,28 @@ The catalog is a browsing read model over the latest observed snapshot per store
 
 `serve --api-only` omits the bundled static routes but still runs scheduled collection. Independent browser clients can use a same-origin reverse proxy for `/api/`; the backend does not send CORS headers. For external clients, put the backend behind a gateway with TLS and appropriate access controls. Expose only the routes clients need: snapshot detail can include raw upstream data, and run records include operational errors.
 
+## Portable catalog for Git
+
+`python -m grocery catalog-export` atomically writes the current catalog read model to
+`shared/catalog.json`. The UTF-8 JSON has `saved_catalog_version: 1` and `catalog_version`
+alongside the regular `items`, `stores`, `last_observed_at` and `last_run` fields. Offers
+retain their original prices, alternative tiers, conditions, uncertainty and provenance.
+No new export timestamp is added, so unchanged catalog content produces identical bytes.
+An empty catalog is rejected before touching the destination file.
+
+`serve --saved-catalog [FILE]` serves a validated file through `/api/catalog`, adds
+`catalog_source: saved_file`, and skips both image-pricer initialization and scheduled
+collection. The frontend displays that source alongside the existing collection date.
+The file is reloaded on each request so replacing it becomes visible on Refresh view.
+Normal service mode uses `shared/catalog.json` only if no local snapshots are available;
+it never combines a partially collected local catalog with the shared catalog. Direct
+`catalog(repo)` and `export` still read the database alone. Snapshot/history endpoints
+and the change feed are not populated from a saved catalog.
+
+This is a portable browsing artifact: it does not include credentials, full upstream
+responses, downloaded images, spend records or historical snapshots. Updating it is an
+explicit export step after collection, followed by the normal Git commit/push workflow.
+
 ## Consumer procedure
 
 Hemköp's [campaign feed](https://www.hemkop.se/search/campaigns/offline?q=4640&type=PERSONAL_GENERAL&page=0&size=100) supplies store-specific promotions. The collector validates the whole paginated response before committing a snapshot. Snapshot detail uses `schema_version: 2` and `source_type: campaigns`, with `offers` and `raw_campaign_pages` instead of Willys' `pages` and `raw_html`. The catalog shows these offers with `page: null` and `price.status: retailer_reported` where the price can be normalized. `validUntil` from the feed supplies the expiry because the display `endDate` may contain an incorrect year. Neither Willys worksheet reviews nor OpenAI image pricing apply to Hemköp.

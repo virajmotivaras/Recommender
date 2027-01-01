@@ -78,7 +78,7 @@ async function load() {
     const cities = [...new Set(catalog.stores.map(s => s.city))];
     if (cities.length) document.querySelector('.location').firstChild.textContent = `${cities.join(', ')}, Sweden `;
     const date = catalog.last_observed_at ? new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Stockholm'}).format(new Date(catalog.last_observed_at)) : 'Not collected yet';
-    $('observed').textContent = `Last collected: ${date}${catalog.last_run && ['failed','partial'].includes(catalog.last_run.status) ? '. Latest refresh incomplete; showing saved offers.' : ''}`;
+    $('observed').textContent = `Last collected: ${date}${catalog.catalog_source === 'saved_file' ? '. Showing the shared saved catalog.' : ''}${catalog.last_run && ['failed','partial'].includes(catalog.last_run.status) ? '. Latest refresh incomplete; showing saved offers.' : ''}`;
     $('stores').replaceChildren(...catalog.stores.map(s => { const el = text('article', '', 'store-card'); el.append(text('h3', s.name), text('p', s.address)); return el; }));
     render();
   } catch (error) {

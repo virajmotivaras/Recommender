@@ -5,6 +5,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && useradd --uid 10001 --create-home collector && mkdir /data && chown collector:collector /data
 COPY grocery ./grocery
 COPY frontend ./frontend
+COPY --chown=collector:collector shared ./shared
 USER collector
 VOLUME ["/data"]
 EXPOSE 8080

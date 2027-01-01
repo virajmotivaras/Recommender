@@ -22,6 +22,54 @@ Sources: [store directory](https://www.willys.se/axfood/rest/store?online=false)
 
 **ICA:** One collector covers Maxi ICA Stormarknad, Kvantum, Supermarket and Nära. It reads each matching branch's public weekly offers, including advertised Stammis deals, and keeps offers separate by branch. Fixed prices, multibuys and deposit conditions are recorded as advertised; percentage discounts and buy-X-pay-Y offers retain their wording without an inferred price. Personalized, app-only and separate combo offers are not collected. No login or image processing is used.
 
+## Share saved prices through Git
+
+The repository includes [`shared/catalog.json`](shared/catalog.json), a portable copy of the
+displayed offers, prices, membership conditions, store/source links and collection dates.
+It includes retailer-reported and AI-extracted prices with their existing status labels;
+unreadable or pending prices stay null. It is a browsing snapshot, not a backup of source
+HTML, page images, extraction caches or the full historical database.
+
+After collection or image extraction finishes, update the file from your local database:
+
+```powershell
+python -m grocery catalog-export
+```
+
+The default output is `shared/catalog.json`; use `--output FILE` for another destination.
+This command runs offline. It exports the same catalog as `/api/catalog`, including saved
+image extraction results and imported catalog corrections. Formatting is deterministic;
+an empty database or a failed write cannot replace the previous file with an empty or
+partial file. A partial extraction can still be exported and retains its missing prices.
+
+If the database lives in Docker, export there and copy the result into the checkout:
+
+```powershell
+docker compose exec grocery python -m grocery catalog-export --output /data/catalog.json
+docker compose cp grocery:/data/catalog.json ./shared/catalog.json
+```
+
+Include `shared/catalog.json` with the application changes in your commit and push it.
+After pulling, another person can install the Python requirements and view that exact
+saved catalog without fetching retailers or providing an OpenAI key:
+
+```powershell
+python -m grocery serve --saved-catalog --port 8765
+```
+
+Open **[http://localhost:8765](http://localhost:8765)**. `--saved-catalog FILE` selects a different
+export; it also works with `--api-only`. In saved-file mode, `/api/catalog` reads the file
+on each request, and the scheduler is disabled. SQLite history endpoints still describe
+only the local database; the JSON file is not imported as collection history.
+
+Normal `serve` also falls back to the committed file while its local database has no
+snapshots; collection continues normally and local snapshots take precedence once present.
+The Docker image bundles the committed file too. To browse only the saved catalog in
+Docker, set the service command to `["serve", "--host", "0.0.0.0", "--saved-catalog"]`.
+The UI identifies the shared saved catalog and retains its collection dates. Saved offers
+can be expired; pulling code does not refresh their advertised validity. New collection
+results reach Git only after another export, commit and push.
+
 ## Run with Docker (recommended)
 
 Install Docker Desktop and start its **Linux containers** engine. From this directory:

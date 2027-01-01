@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from .api import make_api_handler
 from .ingest import ingest
+from .saved_catalog import DEFAULT_CATALOG_PATH
 
 log = logging.getLogger(__name__)
 FRONTEND_DIR = Path(__file__).resolve().parents[1] / "frontend"
@@ -29,8 +30,8 @@ def due_week(now, weekday=0, hour=6):
     return f"{iso.year}-W{iso.week:02}"
 
 
-def make_handler(repo, *, api_only=False):
-    api_handler = make_api_handler(repo)
+def make_handler(repo, *, api_only=False, saved_catalog=None, catalog_fallback=None):
+    api_handler = make_api_handler(repo, saved_catalog=saved_catalog, catalog_fallback=catalog_fallback)
     if api_only:
         return api_handler
 
@@ -55,7 +56,8 @@ def make_handler(repo, *, api_only=False):
     return BundledHandler
 
 
-def serve(repo, city, host, port, prices=None, *, retailers=("willys",), api_only=False):
+def serve(repo, city, host, port, prices=None, *, retailers=("willys",), api_only=False,
+          saved_catalog=None):
     zone = ZoneInfo(os.getenv("SCHEDULE_TIMEZONE", "Europe/Stockholm"))
     weekday, hour = int(os.getenv("FETCH_WEEKDAY", "0")), int(os.getenv("FETCH_HOUR", "6"))
     if not 0 <= weekday <= 6 or not 0 <= hour <= 23:
@@ -85,17 +87,22 @@ def serve(repo, city, host, port, prices=None, *, retailers=("willys",), api_onl
                     retry_at[retailer] = time.monotonic() + 3600
             stop.wait(30)
 
-    server = ThreadingHTTPServer((host, port), make_handler(repo, api_only=api_only))
+    server = ThreadingHTTPServer((host, port), make_handler(
+        repo, api_only=api_only, saved_catalog=saved_catalog, catalog_fallback=DEFAULT_CATALOG_PATH))
     server.timeout = 1
     def shutdown(*_):
         stop.set()
     signal.signal(signal.SIGTERM, shutdown)
     signal.signal(signal.SIGINT, shutdown)
-    worker = threading.Thread(target=scheduler, name="weekly-fetcher", daemon=True)
-    worker.start()
-    log.info("API listening at %s:%s; weekly fetch for %s, weekday=%s hour=%s %s",
-             host, port, ", ".join(retailers), weekday, hour, zone)
-    if "willys" in retailers:
+    worker = None
+    if saved_catalog is None:
+        worker = threading.Thread(target=scheduler, name="weekly-fetcher", daemon=True)
+        worker.start()
+        log.info("API listening at %s:%s; weekly fetch for %s, weekday=%s hour=%s %s",
+                 host, port, ", ".join(retailers), weekday, hour, zone)
+    else:
+        log.info("API listening at %s:%s; saved catalog %s; collection disabled", host, port, saved_catalog)
+    if saved_catalog is None and "willys" in retailers:
         log.info("Willys prices from %s", f"leaflet images ({prices.model}, ${prices.budget:.2f}/week cap)"
                  if prices else "page text suggestions")
     try:
@@ -103,4 +110,5 @@ def serve(repo, city, host, port, prices=None, *, retailers=("willys",), api_onl
             server.handle_request()
     finally:
         server.server_close()
-        worker.join(timeout=10)
+        if worker is not None:
+            worker.join(timeout=10)
