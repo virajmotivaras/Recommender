@@ -1,6 +1,6 @@
 # Fyndkollen
 
-Fyndkollen brings together local offers on groceries, household essentials, clothing, tools, and more. It collects Willys leaflets and Hemköp, Lidl, ICA, Rusta and ÖoB in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
+Fyndkollen brings together local offers on groceries, household essentials, clothing, tools, and more. It collects Willys leaflets and Hemköp, Lidl, ICA, Rusta, ÖoB and Jula in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
 
 ## What it collects
 
@@ -25,6 +25,8 @@ Sources: [store directory](https://www.willys.se/axfood/rest/store?online=false)
 **Rusta:** The collector discovers both Södertälje stores, Moraberg and Vasa, in Rusta's public directory. It reads the paginated weekly and Club Rusta product listings once and shares their in-store offers across both branches. Fixed bundle totals and member conditions are retained as advertised. For promotions such as `3 för 2`, the wording is shown and the numeric price stays empty. The listings describe sales channels. Branch stock and offer dates require confirmation with Rusta. [Weekly offers](https://www.rusta.com/sv-se/erbjudanden) and [Club Rusta offers](https://www.rusta.com/sv-se/club-rusta/medlemserbjudanden).
 
 **ÖoB:** The collector reads the public store directory and the featured cards in **Veckans bästa fynd**. With `PRICE_EXTRACTION=openai`, it also reads every page of the official weekly leaflet and adds the leaflet-only offers. A featured offer that also appears in the leaflet keeps its listing price and gets a link to the matching page. Leaflet-only prices are labeled as AI readings, and general percentage discounts retain their wording. Membership stays unknown when a featured card shows a shared member badge without identifying the tier. Local stock requires confirmation with ÖoB. [Featured offers](https://www.xn--ob-eka.se/) and [weekly leaflet](https://ipaper.ipapercms.dk/oob/).
+
+**Jula:** The collector reads both complete product listings and the public store directory. It links in-store offers to Jula Södertälje in Moraberg, merges the same article and offer terms across the two listings, and preserves distinct member prices and bundles. Where Jula publishes store stock, the catalog records it as observed during collection. The digital leaflet is linked for reference. [Weekly campaign](https://www.jula.se/erbjudanden/aktuell-kampanj/), [JulaClub offers](https://www.jula.se/erbjudanden/julaclub-erbjudanden/), and [Södertälje store](https://www.jula.se/vara-varuhus/sodertalje/).
 
 ## Share saved prices through Git
 
@@ -108,7 +110,7 @@ docker compose logs -f grocery
 
 Open **[http://localhost:8765](http://localhost:8765)** to browse advertised products, search by product or brand, filter by store, and open each store's leaflet. The frontend is served by Python and included in the same image; no Node.js or separate frontend container is needed. Identical leaflet entries are grouped across stores, with store addresses listed below the offers.
 
-Willys cards distinguish text suggestions and AI image prices. Hemköp, Lidl, ICA, Rusta and ÖoB cards show retailer-reported prices and conditions where available. Additional ÖoB leaflet offers are labeled as AI readings. Each store's latest observed offers are shown, including older saved data when a refresh fails. “Refresh view” reloads saved data and collection runs on its own schedule.
+Willys cards distinguish text suggestions and AI image prices. Hemköp, Lidl, ICA, Rusta, ÖoB and Jula cards show retailer-reported prices and conditions where available. Additional ÖoB leaflet offers are labeled as AI readings. Each store's latest observed offers are shown, including older saved data when a refresh fails. “Refresh view” reloads saved data and collection runs on its own schedule.
 
 The **Python app and SQLite database run in the same container**. SQLite is embedded, so there is no separate database server to supervise. A named Docker volume stores `/data/grocery.db` outside the disposable image. Rebuilding the image preserves data. SQLite with JSON documents was chosen over a separate NoSQL server to meet the single-container requirement with transactional writes and minimal operations.
 
@@ -184,8 +186,11 @@ Local `fetch` and `serve` collect all matching stores from all retailers by defa
 python -m grocery --retailer ica fetch
 python -m grocery --retailer rusta fetch
 python -m grocery --retailer oob fetch
+python -m grocery --retailer jula fetch
 python -m grocery --retailer willys serve --port 8765
 ```
+
+If Jula challenges direct HTTP requests, the CLI can read complete public pages saved from a browser. Save the store directory as `stores.html`. For each offer listing, click **Ladda fler produkter** until all products are visible, reload that URL, and save the HTML as `weekly.html` or `club.html`. Keep the three pages in one directory and run `python -m grocery --retailer jula fetch --jula-source DIRECTORY`.
 
 The only pip dependency is `tzdata` for IANA timezone support on Windows. HTTP, SQLite, API serving, scheduling and parsing use Python's standard library.
 
@@ -216,7 +221,7 @@ Set environment values in `compose.yaml`, then run `docker compose up -d` to rec
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `CITY` | Södertälje | Exact town name |
-| `RETAILER` | `all` | Collector selection for `fetch` and `serve`: `willys`, `hemkop`, `lidl`, `ica`, `rusta`, `oob`, or `all`; override with `--retailer` |
+| `RETAILER` | `all` | Collector selection for `fetch` and `serve`: `willys`, `hemkop`, `lidl`, `ica`, `rusta`, `oob`, `jula`, or `all`; override with `--retailer` |
 | `DATABASE_PATH` | `data/grocery.db` locally; `/data/grocery.db` in Docker | SQLite file |
 | `SCHEDULE_TIMEZONE` | Europe/Stockholm | IANA timezone |
 | `FETCH_WEEKDAY` | 0 | Monday=0 through Sunday=6 |
@@ -299,7 +304,7 @@ On a separate [six-page Willys Hemma leaflet](outputs/willys-hemma-v52-vision-op
 See [architecture and consumer contract](docs/architecture.md). The essentials:
 
 - Stores have namespaced identities such as `willys:2138`.
-- Willys snapshots retain original HTML, exact page text, and candidate evidence. Hemköp snapshots retain campaign JSON, Lidl, Rusta and ÖoB snapshots retain source card fields, and ICA snapshots retain public weekly offer records. All have source hashes and parser/schema versions, so reprocessing does not require a fresh fetch.
+- Willys snapshots retain original HTML, exact page text, and candidate evidence. Hemköp snapshots retain campaign JSON, Lidl, Rusta, ÖoB and Jula snapshots retain source card fields, and ICA snapshots retain public weekly offer records. All have source hashes and parser/schema versions, so reprocessing does not require a fresh fetch.
 - New source content or a new parser version creates a new snapshot. Repeated unchanged fetches update `last_seen` without creating duplicate change events. `first_seen` and `last_seen` are returned by the snapshot-detail endpoint.
 - `/api/changes?after=0&limit=100` is a durable ordered feed. Process each referenced snapshot, then checkpoint its sequence. Delivery is at least once when the consumer retries; use snapshot IDs for idempotency. Advance only after successful processing.
 - History is retained, including expired offers. A latest snapshot is not evidence that every candidate remains valid today. Product-specific dates and long-running campaigns coexist in the same leaflet.

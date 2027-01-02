@@ -10,6 +10,7 @@ const retailers = {
   ica: {name: 'ICA', membership: 'Stammis', host: 'www.ica.se'},
   rusta: {name: 'RUSTA', membership: 'Club Rusta', host: 'www.rusta.com'},
   oob: {name: 'ÖOB', membership: 'ÖoB member price', host: 'www.xn--ob-eka.se'},
+  jula: {name: 'JULA', membership: 'JulaClub', host: 'www.jula.se'},
 };
 function text(tag, value, className) { const el = document.createElement(tag); el.textContent = value; if (className) el.className = className; return el; }
 function updateCategorySelection() {
@@ -70,7 +71,7 @@ function render({resetPage = true} = {}) {
       price.textContent = 'Price pending'; price.classList.add('unknown');
       card.querySelector('.price-note').textContent = 'The price is still being read from the leaflet image';
     } else {
-      price.textContent = ['rusta', 'oob'].includes(item.retailer) && item.price_label ? item.price_label
+      price.textContent = ['rusta', 'oob', 'jula'].includes(item.retailer) && item.price_label ? item.price_label
         : isCampaign ? 'Check price in store' : 'See price in leaflet';
       price.classList.add('unknown');
       if (item.membership_required === true) card.querySelector('.price-conditions').textContent = retailer.membership;
@@ -99,7 +100,9 @@ function render({resetPage = true} = {}) {
         }
       } catch {}
     }
-    card.querySelector('.source-text').textContent = item.source_text;
+    const stockText = item.in_stock_at_store === true ? 'Listed in stock when collected.'
+      : item.in_stock_at_store === false ? 'Listed out of stock when collected.' : '';
+    card.querySelector('.source-text').textContent = [item.source_text, stockText].filter(Boolean).join(' · ');
     if (isCampaign) {
       const dates = [from && `From ${from}`, until && `Through ${until}`].filter(Boolean);
       card.querySelector('.date-note').textContent = dates.length ? `Retailer dates: ${dates.join(' · ')}. Confirm availability in store.` : 'Confirm dates and availability in store.';

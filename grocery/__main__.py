@@ -5,7 +5,7 @@ import os
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import image_prices
+from . import image_prices, jula
 from .ingest import STORE_URLS, ingest
 from .service import due_week, serve
 from .storage import Repository
@@ -22,7 +22,8 @@ def main():
     parser.add_argument("--retailer", choices=retailer_choices, default=os.getenv("RETAILER", "all"),
                         help="Retailer to collect in fetch or serve (default: all)")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("fetch", help="Fetch all matching stores now")
+    fetch = commands.add_parser("fetch", help="Fetch all matching stores now")
+    fetch.add_argument("--jula-source", metavar="PATH", help="Use complete public Jula pages saved from a browser")
     api = commands.add_parser("serve", help="Run read API and weekly scheduler")
     api.add_argument("--host", default="127.0.0.1")
     api.add_argument("--port", type=int, default=8080)
@@ -85,10 +86,19 @@ def main():
             parser.exit(2, str(error) + "\n")
         return 0
     if args.command == "fetch":
+        if args.jula_source and "jula" not in retailers:
+            fetch.error("--jula-source requires selecting Jula")
+        try:
+            jula_source = jula.load_capture(args.jula_source) if args.jula_source else None
+        except (ValueError, OSError) as error:
+            parser.exit(2, str(error) + "\n")
         week = due_week(datetime.now(ZoneInfo(os.getenv("SCHEDULE_TIMEZONE", "Europe/Stockholm"))),
                         int(os.getenv("FETCH_WEEKDAY", "0")), int(os.getenv("FETCH_HOUR", "6")))
         prices = image_prices.from_settings(repo) if {"willys", "oob"}.intersection(retailers) else None
-        runs = [ingest(repo, args.city, week, prices=prices, retailer=retailer) for retailer in retailers]
+        runs = []
+        for retailer in retailers:
+            options = {"get": jula_source} if retailer == "jula" and jula_source is not None else {}
+            runs.append(ingest(repo, args.city, week, prices=prices, retailer=retailer, **options))
         if len(runs) == 1:
             result = runs[0]
         else:

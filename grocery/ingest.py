@@ -8,13 +8,13 @@ import uuid
 from datetime import datetime, timezone
 from functools import partial
 
-from . import hemkop, ica, lidl, oob, oob_leaflet, rusta
+from . import hemkop, ica, jula, lidl, oob, oob_leaflet, rusta
 from .parser import digest, parse_leaflet
 
 STORES_URL = "https://www.willys.se/axfood/rest/store?online=false"
 LEAFLET_URL = "https://reklamblad.willys.se/willys/{store_id}/"
 STORE_URLS = {"willys": STORES_URL, "hemkop": hemkop.STORES_URL, "lidl": lidl.STORES_URL, "ica": ica.STORES_URL,
-              "rusta": rusta.STORES_URL, "oob": oob.STORES_URL}
+              "rusta": rusta.STORES_URL, "oob": oob.STORES_URL, "jula": jula.STORES_URL}
 log = logging.getLogger(__name__)
 
 
@@ -90,6 +90,9 @@ def ingest(repo, city, week=None, get=None, prices=None, *, retailer="willys"):
             campaign_pages = lidl.campaigns(get)
         elif retailer == "ica":
             stores = ica.discover(get, city, normalize)
+        elif retailer == "jula":
+            stores = jula.discover(get, city, normalize)
+            campaign_pages = jula.collect(get)
         elif retailer == "rusta":
             stores = rusta.discover(get, city, normalize)
             shared_campaign = rusta.collect(get)
@@ -114,6 +117,8 @@ def ingest(repo, city, week=None, get=None, prices=None, *, retailer="willys"):
                     doc = lidl.collect(store, campaign_pages)
                 elif retailer == "ica":
                     doc = ica.collect(store, get)
+                elif retailer == "jula":
+                    doc = jula.for_store(store, campaign_pages)
                 elif retailer in {"rusta", "oob"}:
                     doc = dict(shared_campaign)
                 else:
@@ -152,7 +157,11 @@ def ingest(repo, city, week=None, get=None, prices=None, *, retailer="willys"):
     except Exception as error:
         log.exception("Discovery failed")
         run["status"] = "failed"
-        run["errors"].append({"error": str(error)})
+        message = str(error)
+        if (retailer == "jula" and isinstance(error, urllib.error.HTTPError) and error.code == 403
+                and error.headers is not None and error.headers.get("Cf-Mitigated") == "challenge"):
+            message = "Jula challenged the HTTP request. Fetch with --jula-source using the public browser pages."
+        run["errors"].append({"error": message})
     finally:
         run["finished_at"] = utcnow()
         try:

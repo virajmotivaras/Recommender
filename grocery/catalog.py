@@ -106,7 +106,7 @@ def campaign_items(doc):
                **({"offer_url": offer["offer_url"]} if "offer_url" in offer else {}),
                **({"image_extraction": ai} if ai else {}),
                **({"leaflet_pages": leaflet_pages} if leaflet_pages else {}),
-               **{k: offer[k] for k in ("membership_required", "buyable_online") if k in offer},
+               **{k: offer[k] for k in ("membership_required", "buyable_online", "in_stock_at_store") if k in offer},
                "price_label": offer["price_label"], "page": None, "page_date_ranges": [], "stores": [],
                "valid_from": offer["valid_from"], "valid_until": offer["valid_until"],
                "purchase_limit": offer["purchase_limit"],

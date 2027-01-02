@@ -55,6 +55,8 @@
   .products[data-view="list"] .offer-details { grid-column: 1 / -1; }
 }
 @media(max-width: 650px) {
+  .results-bar { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .results-bar > span { flex-wrap: wrap; }
   .hero { padding: 22px 0; }
   .hero h1 { font-size: 28px; }
   .hero .edition { margin-top: 18px; }
