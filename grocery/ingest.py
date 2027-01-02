@@ -6,14 +6,15 @@ import urllib.error
 import urllib.request
 import uuid
 from datetime import datetime, timezone
+from functools import partial
 
-from . import hemkop, ica, lidl, rusta
+from . import hemkop, ica, lidl, oob, oob_leaflet, rusta
 from .parser import digest, parse_leaflet
 
 STORES_URL = "https://www.willys.se/axfood/rest/store?online=false"
 LEAFLET_URL = "https://reklamblad.willys.se/willys/{store_id}/"
 STORE_URLS = {"willys": STORES_URL, "hemkop": hemkop.STORES_URL, "lidl": lidl.STORES_URL, "ica": ica.STORES_URL,
-              "rusta": rusta.STORES_URL}
+              "rusta": rusta.STORES_URL, "oob": oob.STORES_URL}
 log = logging.getLogger(__name__)
 
 
@@ -49,10 +50,12 @@ def discover(raw, city, *, retailer="willys"):
     return stores
 
 
-def fetch(url):
+def fetch(url, *, headers=None):
+    request_headers = {"User-Agent": "GroceryLeafletCollector/0.1", "Accept": "application/json,text/html"}
+    request_headers.update(headers or {})
     for attempt in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "GroceryLeafletCollector/0.1", "Accept": "application/json,text/html"})
+            req = urllib.request.Request(url, headers=request_headers)
             with urllib.request.urlopen(req, timeout=30) as response:
                 data = response.read(10_000_001)
                 if len(data) > 10_000_000:
@@ -66,11 +69,14 @@ def fetch(url):
             time.sleep(2 ** attempt)
 
 
-def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
-    """Collect one retailer; optional image pricing applies only to Willys."""
+def ingest(repo, city, week=None, get=None, prices=None, *, retailer="willys"):
+    """Collect one retailer, with optional image pricing for Willys and ÖoB."""
     stores_url = STORE_URLS[retailer]
-    if retailer != "willys":
+    if get is None:
+        get = partial(fetch, headers=oob.PAGE_HEADERS) if retailer == "oob" else fetch
+    if retailer not in {"willys", "oob"}:
         prices = None
+    willys_prices = prices if retailer == "willys" else None
     if not repo.acquire(time.time()):
         raise RuntimeError("Another fetch is running (lease expires after one hour)")
     run = {"id": str(uuid.uuid4()), "retailer": retailer, "city": city, "week": week,
@@ -87,6 +93,16 @@ def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
         elif retailer == "rusta":
             stores = rusta.discover(get, city, normalize)
             shared_campaign = rusta.collect(get)
+        elif retailer == "oob":
+            stores = oob.discover(get, city, normalize)
+            shared_campaign = oob.collect(get)
+            if prices:
+                publication, image_summary, results = oob_leaflet.read_leaflet(get(oob.LEAFLET_URL), prices)
+                run["image_prices"] = image_summary
+                if image_summary["status"] != "complete":
+                    raise ValueError(f"Incomplete ÖoB leaflet extraction ({image_summary['pages_extracted']}/"
+                                     f"{image_summary['pages']} pages)")
+                shared_campaign = oob_leaflet.merge(shared_campaign, publication, results)
         else:
             stores = discover(json.loads(get(stores_url)), city, retailer=retailer)
         for store in stores:
@@ -98,7 +114,7 @@ def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
                     doc = lidl.collect(store, campaign_pages)
                 elif retailer == "ica":
                     doc = ica.collect(store, get)
-                elif retailer == "rusta":
+                elif retailer in {"rusta", "oob"}:
                     doc = dict(shared_campaign)
                 else:
                     url = LEAFLET_URL.format(store_id=store["store_id"])
@@ -120,11 +136,11 @@ def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
                         for offer in page["offers"]:
                             offer["id"] = digest([doc["id"], page["number"], offer["ordinal"]])
                     counts = {"pages": len(doc["pages"]), "offers": sum(len(p["offers"]) for p in doc["pages"])}
-                created = repo.save_snapshot(doc, utcnow(), prices.marker() if prices else None)
+                created = repo.save_snapshot(doc, utcnow(), willys_prices.marker() if willys_prices else None)
                 run["stores"].append({"store_id": store["id"], "snapshot_id": doc["id"], "created": created,
                                       **counts})
                 log.info("Fetched %s: %s", store["name"], run["stores"][-1])
-                image = prices.process(doc, doc["raw_html"]) if prices else None
+                image = willys_prices.process(doc, doc["raw_html"]) if willys_prices else None
                 if image:
                     run["stores"][-1]["image_prices"] = {k: v for k, v in image.items() if k != "retryable"}
                     if image["retryable"]:

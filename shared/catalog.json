@@ -236,6 +236,171 @@
       "valid_until": null
     },
     {
+      "category": "snacks",
+      "description": "Ahlgrens bilar · 100–125 g. Flera sorter. Original, Sursockrade, Fruktkombi, Syrlig frukt, Lakritsdäck och Trocadero.",
+      "id": "715877a97ba3dd57ab5b5657c32764c641945f438b050ab0fa3ee54df1886870",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 35:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 35:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "AHLGRENS BILAR",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Ajax · Flera sorter, 750 ml–1,25 liter. Mix.",
+      "id": "b5fb589714c03ef632d1eea4c8d522bbce94ddedc5371ea76d9e9ebdf28d53b3",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 FÖR 55:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 FÖR 55:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "AJAX ALLRENGÖRING/SPRAY",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "10 liter, 27,5x21x30 cm.",
+      "id": "31a790b2338e4e51f071e04e964ee61f4111bea412aab80a642d3365265c62f9",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 6990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "69,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "69,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "ALLHINK MED LOCK",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "6 liter, 25x18x25 cm, 49,90; 10 liter, 27,5x21x30 cm, 69,90.",
+      "id": "e7d2bc9ff719febd7c4e4e0e134eadae58985e80a6da1425b4778ba4799226e0",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "FR. 49⁹⁰",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "FR. 49⁹⁰",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "ALLHINK MED LOCK",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "produce",
       "description": "",
       "id": "ff957618b5ce07ffc130fc7ef8f8bc3fa171244fcb732561931f40f0cee242ca",
@@ -3883,6 +4048,222 @@
       "valid_until": "2027-01-03"
     },
     {
+      "category": "home",
+      "description": "Stort urval, bland annat rosett 30 cm, hus 27 cm och granar 26 cm.",
+      "id": "211d747cffb2437e87924a8ea9ed654a710d5ed2dc510900efb4115c9a54b225",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-40%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-40%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "All juldekor",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Stort urval.",
+      "id": "378c0f51541f04deb35aa7d155435e52b15a30d0ebd339f88c00621fb0fcebec",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-40%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-40%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Alla jul-ljushållare",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Stort urval.",
+      "id": "aecc6360bb1ea6d56e74a9b1a7681cc28803241b88364a48cc50f49e07b6a63d",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-40%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-40%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Alla julfigurer",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Vic · Olika julljus, bland annat kronljus och blockljus.",
+      "id": "75e0f63f338a5a2d74fdf683a1a5f79b61227278556b57634a56990aed80446b",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-40%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-40%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Alla julljus",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Stort urval. Gäller på ordinarie pris.",
+      "id": "4eba83dd19e84169641b8a73762fde6ae7e775c2bb2e29c2bc88930b0d29ba42",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-30%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-30%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Alla presentförpackningar",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "essentii",
+      "id": "e3a61ef84dae8937292ae0d8ba9e3d1ae32a3a331d134afcafd4829685968389",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-50%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-50%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Alla tillbehör från essentii",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "buyable_online": false,
       "category": "cleaning",
       "description": "1250 ml Citron",
@@ -4163,6 +4544,42 @@
       "title": "Allrengöring Ajax",
       "valid_from": null,
       "valid_until": null
+    },
+    {
+      "category": "home",
+      "description": "Stort urval, bland annat julgranskulor i 40-pack, pynt i 9-pack och fåglar i 3-pack.",
+      "id": "9a94966192e8f0a678ebedeb02f11b061cba7681212cd741dbe6f3f7bb3785a7",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-40%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-40%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Allt julgranspynt",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "leisure",
@@ -5578,6 +5995,135 @@
       "valid_until": "2027-01-10T23:59:59+01:00"
     },
     {
+      "category": "snacks",
+      "description": "Baileys · 128 g. Flera sorter, mix, inklusive Strawberries & Cream.",
+      "id": "9f0511ee4fef7cc7f22c8af3f0fd4f7cc0c04f76d5f98e9a2c0a1edd5b431ced",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 39:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 39:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "BAILEYS KAKOR",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "8 liter / 10 liter.",
+      "id": "2347f59b8ee70744d06e18771f9b773daf04360067c1172f95e7b408b2fb8156",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "49⁹⁰/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "49⁹⁰/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "BALJA",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "leisure",
+      "description": "20-pack. Svart/vit/guld.",
+      "id": "104667b860027ed75b1ae728567dd39c2b5b930bfe4d561c6a3ec76cef542262",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "39,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "39,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "BALLONGER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "pantry",
       "description": "",
       "id": "e9741bf57b01c87074becc73007bbcd2fc2ca996d6f8d28e44a76487cf47f6df",
@@ -5634,6 +6180,135 @@
         }
       ],
       "title": "BEARNAISESÅS, AIOLI LOHMANDERS"
+    },
+    {
+      "category": "snacks",
+      "description": "200 g. Ostkex, 6 sorter.",
+      "id": "8ca828e97eff75bb4235674a591119f72020aba4f88eda01b3bac527249caeb9",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2390,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "23,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "23,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "BISCUITS KEX",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Vie · 6-pack, 5,7x11 cm. Paraffin, vit/röd. Brinntid ca 32 h.",
+      "id": "8cba8aee948dbba9be63ba9ca83235f6c204ff14b6e8f1c9d9f246e1b22a86b4",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 9990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "förp"
+      },
+      "price_label": "99,90/förp.",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "99,90/förp.",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "BLOCKLJUS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "leisure",
+      "description": "6-pack. Svart/silver/guld.",
+      "id": "b2508c96c526cc0d4be8885d366c2e84a3acdc47a37f8976d8598f5694836879",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "29,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "BLÅSHORN",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "flowers",
@@ -8417,6 +9092,42 @@
           "name": "Rusta Södertälje - Moraberg",
           "observed_at": "2027-01-02T18:42:38.246596+00:00",
           "snapshot_id": "a6bf730024e4f3e74d195fe18adee604195be040ce522d1fc8d8ddd3dda651e8"
+        }
+      ],
+      "title": "Blockljus",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "category": "home",
+      "description": "32 h, Ø5.7 cm, 6 styck · Endast i varuhus",
+      "id": "2379a642444f187c143bc636bc73df478f718bd4869afc418b8e0d6c2e190682",
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/heminredning/ljus--lyktor/doftfria-ljus/blockljus-3112959/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 15000,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "2 för 150:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 150:-",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
         }
       ],
       "title": "Blockljus",
@@ -12775,6 +13486,92 @@
       "valid_until": null
     },
     {
+      "category": "cleaning",
+      "description": "Cif · 750 ml. Lemon eller Original.",
+      "id": "21d3c5dbb3fb23352ddaa3b293a24d1cac649ebdc22e9e95168dbdb241bf6dbe",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "NU 29:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "NU 29:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "CIF CREAM",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Cif · 750 ml. Flera sorter. Mix.",
+      "id": "bc55a1574ed2fbe8d9ffea9cb1358a0dc05437266779a766bb1408f594cf68af",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 FÖR 49:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 FÖR 49:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "CIF STÄDSPRAY",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "snacks",
       "description": "Den Lille Nøttefabrikken · 250g",
       "id": "6d26a1ac00a884ce1f0738d1d2eed918c9621f4c333edb12f93996f3ddb6e811",
@@ -13451,6 +14248,45 @@
     },
     {
       "category": "snacks",
+      "description": "OLW · 375 g, sourcream & onion · Endast i varuhus",
+      "id": "df4ea09feac98c3d8c3a9410ff28a65783dc182eb39b3d59bdb26bf5f1a87df4",
+      "leaflet_pages": [
+        1
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/godis--snacks/chips--snacks/chips-olw-maxi-pack-6010041/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2900,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "29:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29:- · ÖoB leaflet p. 1 · Nu 29:-/st",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Chips OLW Maxi Pack",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "category": "snacks",
       "description": "",
       "id": "4e1c72ee9a82f27835985bfd26ea4f9e03b502728873841b3788c53d76ec19e7",
       "image_extraction": {
@@ -13506,6 +14342,45 @@
         }
       ],
       "title": "Chips Pringles"
+    },
+    {
+      "category": "snacks",
+      "description": "Svenska LantChips · 350 g, saltade · Endast i varuhus",
+      "id": "ef191f4a8afae6673f2a21471378f08f246bf19387cf00b0788a125659ffd879",
+      "leaflet_pages": [
+        1
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/godis--snacks/chips--snacks/chips-svenska-lantchips-salted-350g-partybag-4009788/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2900,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "29:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29:- · ÖoB leaflet p. 1 · Nu 29:-/st",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Chips Svenska LantChips Salted 350g Partybag",
+      "valid_from": null,
+      "valid_until": null
     },
     {
       "category": "snacks",
@@ -14011,6 +14886,84 @@
       "title": "Chokladask",
       "valid_from": null,
       "valid_until": "2027-01-04"
+    },
+    {
+      "category": "snacks",
+      "description": "Anthon Berg · 305 g · Endast i varuhus",
+      "id": "fa9701529798f409c55d8b51decfd5180b8b78f7de8b04ebc4463062ec5c79d0",
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/godis--snacks/chokladaskar--godisaskar/chokladask-anthon-berg-guldask-6007076/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7900,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "79:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "79:- · ÖoB leaflet p. 2 · Nu 79:-",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Chokladask Anthon Berg Guldask",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "category": "snacks",
+      "description": "Twix · 333 g · Endast i varuhus",
+      "id": "11abad83f278bf1c135507606b987039662bfd2728415e342b60c2a5d667a2c3",
+      "leaflet_pages": [
+        1
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/godis--snacks/choklad--marsipan/chokladgodis-twix-minis-4009534/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 10000,
+        "membership_required": false,
+        "quantity": 3,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "3 för 100:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 100:- · ÖoB leaflet p. 1 · 3 för 100:- mix",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Chokladgodis Twix Minis",
+      "valid_from": null,
+      "valid_until": null
     },
     {
       "category": "snacks",
@@ -14902,6 +15855,135 @@
       "valid_until": "2027-01-03"
     },
     {
+      "category": "personal",
+      "description": "Depend · Nagellack 5 g, flera färger. Remover 100 ml.",
+      "id": "e60e51839d6283518b064c87f720d48d3d0f7d30cd1642f741320db1df6c01ee",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "29,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "DEPEND NAGELLACK/REMOVER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "clothing",
+      "description": "Silver/guld.",
+      "id": "0c31560d801484029341aeaee0d9cdfaa2ceab9269b33b05598d8d58dd062e61",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "39,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "39,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "DIADEM",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "clothing",
+      "description": "Silver, guld.",
+      "id": "83417225697f93abf7f06f31b7cb8a3cee3cd939ba0d192ac2c65549340e012d",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "49,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "49,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "DIADEM",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "buyable_online": false,
       "category": "leisure",
       "description": "Paint your own mug",
@@ -15041,6 +16123,92 @@
       "title": "DIY-bok Papperspyssel Besties",
       "valid_from": null,
       "valid_until": null
+    },
+    {
+      "category": "home",
+      "description": "4-pack. Gäller serier Lyngen, Myken, High ball och Tumbler. Mixa förpackningar.",
+      "id": "eaacc605c33a0b0841c1935675fd7a0d499148a4e258d4ea4f07fc809e8482a5",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": true,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 15000,
+        "deposit_additional": false,
+        "membership_required": true,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 150:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 150:- mix · Medlemspris",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "DRICKSGLAS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Duck, Effekt · Duck Gel 750 ml eller Effekt WC-block, 2-pack. Mix.",
+      "id": "72aac315c2bfb991a8752f9a16fa678d136b4de067944ce7dcbeb4a8e30466db",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 FÖR 35:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 FÖR 35:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "DUCK/EFFEKT TOALETRENGÖRING",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "produce",
@@ -25001,6 +26169,178 @@
       "valid_until": null
     },
     {
+      "category": "cleaning",
+      "description": "Effekt · 1 liter. Original eller Citron.",
+      "id": "337a5f33eb51b545e7f8c84d62e0b162b9f82369057f5a321fb55948a5a5a3b9",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 1690,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "16⁹⁰",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "16⁹⁰",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "EFFEKT DISKMEDEL",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Effekt · 2 liter. Ger upp till 100 tvättar. Flera sorter.",
+      "id": "0967f5d95591dd5489b5b02e67f90633debf15888e660e75efac727a983018c6",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "29⁹⁰/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29⁹⁰/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "EFFEKT SKÖLJMEDEL",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Effekt · 100-pack. M/L/XL.",
+      "id": "ebcda337974fe4da9c60634e4fcf7864ab1d3a889c64a9506f2f5b28f0b33e23",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "79⁹⁰",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "79⁹⁰",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "EFFEKT VINYLHANDSKAR",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Estrella · 180 g. Flera sorter. Mixa fritt.",
+      "id": "239629eb8114f3d3e941e5aff973d9ac4d72a74bf16b1f17241efc6f5b1b045d",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5000,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 50:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 50:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "ESTRELLA VÄSTKUSTCHIPS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "buyable_online": false,
       "category": "personal",
       "description": "50 ml Pure",
@@ -26130,6 +27470,49 @@
       "valid_until": null
     },
     {
+      "category": "snacks",
+      "description": "Elvan · 500 g. Hasselnöt, karamell.",
+      "id": "174ad7799b2c90d5800cefa3c97972c991a33192afa120670634a91084c83e2f",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3790,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "37,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "37,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Elvan tryffel",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "drinks",
       "description": "Red Bull · 250 ml · Flera olika sorter",
       "id": "b03c967e577d592505c88e0a75a1bdc2403e7c7990df96aa32fe2c14a6369587",
@@ -26543,6 +27926,49 @@
       "valid_until": null
     },
     {
+      "category": "snacks",
+      "description": "Extra · 84 g. Flera sorter.",
+      "id": "f906eba77502cea87dc8a314c248cd2ed49c206d11f07103faf323d304b4570c",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3690,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "36,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "36,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Extra tuggummi",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "buyable_online": false,
       "category": "home",
       "description": "350 ml",
@@ -26588,6 +28014,49 @@
       "title": "Extraflaska Blender Sport",
       "valid_from": null,
       "valid_until": null
+    },
+    {
+      "category": "snacks",
+      "description": "Grahn · 600–725 g. Franska fruktkarameller, franska fruktkolor och franska mintkolor.",
+      "id": "de369fda9f1a2ed90562d83922f9e04d58066afa96a1f1ade11ca86c4266536b",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5300,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "53:-/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "53:-/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "FRANSKA KOLOR",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "vegetarian",
@@ -26691,6 +28160,92 @@
       ],
       "title": "Fast potatis i påse",
       "valid_from": null,
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Fazer, Tyrkisk Peber, Skolekridt · 280–300 g. Mixa.",
+      "id": "8b65618a9814e4d45a12190e65509edb58b0b1e7f2f95d0610932959beef9d5d",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 55:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 55:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Fazer Tyrkisk Peber Original/Skolkritor",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Fazer, Kina, Dumle, Marianne · Flera sorter. 140–200 g. Mixa.",
+      "id": "30db89b8331c2a4598255172a5affd3440db3388522b107a603d1c21b1b9cd10",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 55:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 55:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Fazer godis",
+      "valid_from": "2026-12-28",
       "valid_until": "2027-01-03"
     },
     {
@@ -27253,6 +28808,49 @@
       "title": "Finstickad tröja",
       "valid_from": "2027-01-04",
       "valid_until": "2027-01-10T23:59:59+01:00"
+    },
+    {
+      "category": "snacks",
+      "description": "Fisherman’s Friend · 3 x 25 g. Bland annat Citrus, Salmiak och Mint.",
+      "id": "1956ea3c2880d04e5f2f1eb1c0c87512aec7d26bad79cc6303c87d1b75332a3e",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3490,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "34,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "34,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Fisherman’s Friend halspastiller",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "leisure",
@@ -32320,6 +33918,92 @@
       "valid_until": null
     },
     {
+      "category": "home",
+      "description": "15x22 cm.",
+      "id": "82f79c03bf6d3eaf1c393bfb0f03421337cba98b06ddfff41bf8adb484b7094f",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 9990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "99,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "99,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "GLASLYKTA",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "12x16 cm.",
+      "id": "de69fa5c7b5d8132546166bc4fb0574116c42b2238f3d1c424f04edcf0090463",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "59,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "59,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "GLASLYKTA",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "produce",
       "description": "RYNECZEK LIDLA · Ursprung: Se i butik · Lösvikt",
       "id": "33606ac0c43670f1a850e8235e85aff9d34ce4cc4d5f8c6820b969155ffab3ff",
@@ -35585,6 +37269,49 @@
       "valid_until": "2027-01-03"
     },
     {
+      "category": "drinks",
+      "description": "Gevalia · 450 g. Brygg, kok.",
+      "id": "0fd8698a10f34dfdb5df56ab93a0e0252b5667d79e8187c6498e652d87ca1f1e",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 69900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 12,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "12 för 699:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "12 för 699:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Gevalia kaffe mellanrost",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "snacks",
       "description": "SANTA MARIA · 160 g",
       "id": "aaeb9c888df0d16cae761ea2b8563d1349cb39586f4fac9391f997c30e610d9c",
@@ -38370,6 +40097,49 @@
       "title": "Gravljus med lock",
       "valid_from": null,
       "valid_until": null
+    },
+    {
+      "category": "pantry",
+      "description": "Green Giant · 3-pack, 3 x 198 g.",
+      "id": "44186499cda62662c3aa1be5918a2521669ec81248d20df65aac309cc70d1169",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2790,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "27,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "27,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Green Giant majs i konserv",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "buyable_online": false,
@@ -41424,6 +43194,49 @@
       "title": "HAVREDRYCK GARANT"
     },
     {
+      "category": "drinks",
+      "description": "Ramlösa · 20 x 33 cl. Flera sorter. Mixa fritt.",
+      "id": "9597e0c3aae9fcb3a11bf1396683a65ca254559ce61036c1ab6486ac66a82353",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 9900,
+        "deposit_additional": true,
+        "membership_required": false,
+        "quantity": 20,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "20 för 99:- mix +pant",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "20 för 99:- mix +pant",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "HEL PLATTA RAMLÖSA",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "flowers",
       "description": "",
       "id": "a131970b1093f1c93b1650c790758d71067091b9c63c301b673c9e525fe7cf88",
@@ -41480,6 +43293,49 @@
         }
       ],
       "title": "HELGBUKETT"
+    },
+    {
+      "category": "drinks",
+      "description": "Herrljunga · 1,5 liter.",
+      "id": "44b436d053b18fa7e149298bd289d54919627f39c9eea1e0fabcb53175456cda",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4290,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "42,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "42,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "HERRLJUNGA ÄPPELCIDER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "produce",
@@ -54450,6 +56306,171 @@
       "title": "KAFFEKAPSLAR 10-PACK SEGAFREDO"
     },
     {
+      "category": "snacks",
+      "description": "Göteborgs, Tom & Jerry, Brago · 175–225 g.",
+      "id": "ec88d94618964e22a4e888d694cbdbe9a0fcecfcac9f5d98af6268097f4435bf",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 1500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "NU 15:-/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "NU 15:-/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "KEX TOM & JERRY / BRAGO ORIGINAL",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "8-pack, 24 cm, stearin. Brinntid ca 8 h. Mixa färger.",
+      "id": "79cd9bba2048bc060a78a848d5e6a61bf13e5867e6c43c0de431be79eb208dc8",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 10000,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 100:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 100:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "KRONLJUS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Vie · 20-pack, 19 cm.",
+      "id": "450d9534f61cca95e1141fcdb56cec92ef3d49b82a294e95e8d1c0b1b84ac642",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "Fr. 69,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Fr. 69,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "KRONLJUS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Vie · 24-pack, 24 cm.",
+      "id": "1bd95b78c01975038fd1716ec246dc42bc4469f40e9d6b699cded65de09ad3ce",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 9990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "99,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "99,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "KRONLJUS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "buyable_online": false,
       "category": "home",
       "description": "Svart",
@@ -56836,6 +58857,42 @@
       ],
       "title": "Konfettikanon",
       "valid_from": null,
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Stort urval, bland annat kransar och konstgjorda grenar.",
+      "id": "255e8316c1b3ce8c4a5f38359f0fd33e727ff4482d63134864dbb3a0053532f1",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "-40%",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "-40%",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Konst-juldekoration",
+      "valid_from": "2026-12-28",
       "valid_until": "2027-01-03"
     },
     {
@@ -68990,6 +71047,49 @@
     },
     {
       "category": "drinks",
+      "description": "Hammars Bryggeri, Three Hearts · 1 liter. Flera sorter.",
+      "id": "ff9dec7066e66ff9dcd4da9d1e7980de8f2766dea43be366b893a2d598baf53b",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2500,
+        "deposit_additional": true,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 25:- mix +pant",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 25:- mix +pant",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "LÄSK",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "drinks",
       "description": "Coca-Cola, Fanta, Sprite · 1,5l · flera sorter",
       "id": "2392bb9c44f236cbd55e31a5a2ae6a1a0fa2675381508b71090e0a28834ab758",
       "page": null,
@@ -69454,6 +71554,49 @@
     },
     {
       "category": "drinks",
+      "description": "Coca-Cola, Fanta, Sprite · 1,5 liter. Coca-Cola, Fanta, Sprite. Mixa.",
+      "id": "43341369ac2cc9d69f418dac28d931a317292679d22cd4d511e64671f9375251",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4000,
+        "deposit_additional": true,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 40:- +pant",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 40:- +pant",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Läsk 1,5 liter",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "drinks",
       "description": "Mino · 4x33cl · flera sorter",
       "id": "17f870556c34fdeb5af6eabfd0ae8e75ab0728318e4266fae2e3f445f0df9b9f",
       "page": null,
@@ -69485,6 +71628,45 @@
       "title": "Läsk 4-pack",
       "valid_from": "2027-12-28",
       "valid_until": "2027-01-03T23:59:59+01:00"
+    },
+    {
+      "category": "drinks",
+      "description": "Coca Cola · 9.9 liter · Endast i varuhus",
+      "id": "d143fef61265e093dca0b256cc5d5463467669117f6ab698194277f81129e1b5",
+      "leaflet_pages": [
+        1
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/dryck/lask/lask-coca-cola-original-taste-30p-6008450/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 13900,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "139:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "139:- · ÖoB leaflet p. 1 · Nu 139:-/st",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Läsk Coca Cola Original taste 30p",
+      "valid_from": null,
+      "valid_until": null
     },
     {
       "category": "drinks",
@@ -69550,6 +71732,81 @@
         }
       ],
       "title": "Läsk Coca-Cola, Fanta, Sprite"
+    },
+    {
+      "category": "drinks",
+      "description": "Pepsi · 1.5 liter · Endast i varuhus",
+      "id": "973f5a9400e879f038f276406bdb32374a15b30493ac5a39cc71c84f7dad75f2",
+      "membership_required": null,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/dryck/lask/lask-pepsi-6008048/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 14900,
+        "membership_required": null,
+        "quantity": 8,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "8 för 149:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "8 för 149:- · Medlemsvillkor anges för varan",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Läsk Pepsi",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "category": "drinks",
+      "description": "Pepsi · 1.5 liter · Endast i varuhus",
+      "id": "a9f201d89ddeec5a43aa1c4be0bd259f2c1d66d2b06096de54950fac44e240b7",
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": null,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/dryck/lask/lask-pepsi-6008048/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 11900,
+        "membership_required": null,
+        "quantity": 8,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "8 för 119:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "8 för 119:- · Medlemsvillkor anges för varan · ÖoB leaflet p. 3 · 8 för 119:- mix +pant",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Läsk Pepsi",
+      "valid_from": null,
+      "valid_until": null
     },
     {
       "category": "drinks",
@@ -70466,6 +72723,45 @@
       "valid_until": "2027-01-03T23:59:59+01:00"
     },
     {
+      "category": "snacks",
+      "description": "Candy Collection · Över 100 sorter · Endast i varuhus",
+      "id": "2f599127f2499714faa366e38a8d8d92291320a6d596427154faf29a9e3399dc",
+      "leaflet_pages": [
+        1
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/godis--snacks/godispasar/losviktsgodis-candy-collection-2001750/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7990,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": "kg"
+      },
+      "price_label": "Lösgodis 79.90kr/kg max 4",
+      "purchase_limit": "max 4",
+      "retailer": "oob",
+      "source_text": "Lösgodis 79.90kr/kg max 4 · max 4 · ÖoB leaflet p. 1 · Nu 7,99/hg · Max 4 kg/kund",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Lösviktsgodis Candy Collection",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
       "buyable_online": false,
       "category": "home",
       "description": "2-pack PP-plast Green",
@@ -70571,6 +72867,135 @@
       "title": "MANGO"
     },
     {
+      "category": "snacks",
+      "description": "Marabou, Daim, Japp, Fransk Nougat, Coco · 40–60 g. Flera sorter. Mixa fritt.",
+      "id": "ec9d76de1a331e6a603e3be3287bfe8556c9ba8de044d89742400f48162ba449",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 25:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 25:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MARABOU STYCKSAKER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Marabou, Twist · 300 g.",
+      "id": "9fb7f44f92996d57d6b914c34e762deedb1109a372ccd2b0ca1c41dda681aeed",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 6490,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "Nu 64,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 64,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MARABOU TWIST",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Snickers, Twix, Mars, Bounty · 36,5–57 g. Flera sorter. Mixa fritt.",
+      "id": "73d4bad8ca2239c7d45b3a3ead9f61e924dac75fc64c2faface9e126cb0d36d2",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 25:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 25:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MARS STYCKSAKER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "dairy",
       "description": "",
       "id": "246ea677720ccbec5f482b86c49bdcaaf445c9edb786fd0d0f9c7fb8c72235cf",
@@ -70629,6 +73054,92 @@
       "title": "MASCARPONE GARANT"
     },
     {
+      "category": "home",
+      "description": "6-pack. Klar kopp. Brinntid ca 20 h.",
+      "id": "3551015aab42ae0006bdfaf3f54e78020edc474eff820b2842a84c26878912a0",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "49,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "49,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MAXILJUS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "McVitie’s, Hobnobs, Digestive · 255–400 g. Flera sorter, mix.",
+      "id": "3039ee001a85422244bb8fdcefd6d22df098dac58eb79262cbb64afe4d65ff23",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2600,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 26:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 26:- mix",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MCVITIE’S KEX",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "dairy",
       "description": "",
       "id": "c7ae62d0b46db666277ee821e3648dd02364a67040a143a0d0532d6b8f481425",
@@ -70685,6 +73196,128 @@
         }
       ],
       "title": "MJUKOST KAVLI"
+    },
+    {
+      "category": "drinks",
+      "description": "Monster Energy · 50 cl. Flera sorter.",
+      "id": "0d9e8d607a927247e7e618f529326c5c750bd998ebd5b8466f727cd01d2eac21",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4500,
+        "deposit_additional": true,
+        "membership_required": false,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 45:- mix +pant",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 45:- mix +pant",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MONSTER ENERGY",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Mr. Chomp · Salt/smör. 10-pack.",
+      "id": "917e35e6aa02ec31061f51bc0182b6c47d110e6883a1068d5585e3539a2f666b",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5290,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "10-pack 52,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "10-pack 52,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MR.CHOMP MICROPOPCORN",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Mr. Chomp · Salt/smör. 3-pack.",
+      "id": "36ca8da40029ae90f09e2b2e68c45518f40521feacbba476f37bcf8596acbc09",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "Fr. 18,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Fr. 18,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "MR.CHOMP MICROPOPCORN",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "bakery",
@@ -71117,6 +73750,49 @@
       ],
       "title": "Majonnäs på tub",
       "valid_from": null,
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Malaco, Gott & Blandat · 480–600 g. Flera smaker.",
+      "id": "da615261749f1f6aa360daac4fcc0dbeb54196fdcf03059e1e5c48e0d0ef4fc1",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4790,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "47,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "47,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Malaco Gott & Blandat",
+      "valid_from": "2026-12-28",
       "valid_until": "2027-01-03"
     },
     {
@@ -71771,6 +74447,45 @@
       "title": "Maskindiskmedel",
       "valid_from": "2027-12-28",
       "valid_until": "2027-01-03T23:59:59+01:00"
+    },
+    {
+      "category": "cleaning",
+      "description": "Yes · 70 styck · Tillgänglig för hämtning i varuhus",
+      "id": "3061dd5d93643b050bf474520a1c51a341429a3fc1dbcf418239be4925b99597",
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/hushall/stada--diska/maskindiskmedel/maskindisktabletter-yes-original-3610820/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 8900,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "89:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "89:- · ÖoB leaflet p. 6 · NU 89:-/st",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Maskindisktabletter Yes Original",
+      "valid_from": null,
+      "valid_until": null
     },
     {
       "category": "personal",
@@ -72846,6 +75561,45 @@
       "valid_until": null
     },
     {
+      "category": "home",
+      "description": "Home · 220 cm, 160 cm, ljusgrå · Tillgänglig för hämtning i varuhus",
+      "id": "a2e3749783fc8175c81244416b7414a7e378f3fdb147159a211752c73a6e08c6",
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/heminredning/mattor/sov--och-vardagsrumsmattor/matta-home-madrid-3116515/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 59950,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "599,50:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "599,50:- · ÖoB leaflet p. 7 · NU 599,-",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Matta Home Madrid",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
       "buyable_online": false,
       "category": "home",
       "description": "133x185 cm Rost Polyamid",
@@ -73596,6 +76350,135 @@
       "title": "Matta Lizette",
       "valid_from": null,
       "valid_until": null
+    },
+    {
+      "category": "home",
+      "description": "I love my carpet · 80x150 cm.",
+      "id": "edc6de218fd86234fbfddea0f36d7b97c5f161b79bba406636e401b8698a4985",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 19900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "NU 199,-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "NU 199,-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Matta Madrid",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "I love my carpet · 200x290 cm.",
+      "id": "3ded8c27557ef69ecd3ebf10c9cddabbdf48c9f19141b82e61307f5a152156eb",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 84900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "NU 849,-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "NU 849,-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Matta Madrid",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "I love my carpet · Ø 160 cm.",
+      "id": "9fa655822f063ca09afdf9cdde0c1815d4fab6da5dc59d65e2f40516c55d815f",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        7
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 39900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "NU 399,-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "NU 399,-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Matta Madrid",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "buyable_online": false,
@@ -74793,6 +77676,49 @@
       "title": "Mellanmjölk med längre hållbarhet",
       "valid_from": "2026-12-28",
       "valid_until": "2027-01-03T23:59:59+01:00"
+    },
+    {
+      "category": "snacks",
+      "description": "Merci · 400 g",
+      "id": "acf6d6dd9ca3a14da22f32ca969369ec4fc6aa3b760992d8f60f0b9c4f37c314",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 11200,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "112:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "112:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Merci chokladask",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "pantry",
@@ -77593,6 +80519,92 @@
       "valid_until": "2027-01-10T23:59:59+01:00"
     },
     {
+      "category": "drinks",
+      "description": "Norrlands Ljus · 12-pack, 33 cl, 0,5 %. Ljus alkoholfri öl.",
+      "id": "36f6ace71c6d7c6e8976481d51c8054de13b7a10e60204337fa2592782e7ed3e",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 9900,
+        "deposit_additional": true,
+        "membership_required": false,
+        "quantity": 12,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "12 för 99:- +pant",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "12 för 99:- +pant",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "NORRLANDS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "leisure",
+      "description": "Banner 2-pack, 2 m.",
+      "id": "3c370592f10b8e792b07ceaa195589447d03f2ebde4d3d82cadf2a90e2f4b716",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "39,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "39,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "NYÅRSGIRLANGER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "home",
       "description": "LIVARNO · Av polyester; fyllning: 100 % polyuretan · Kärna av memory foam · 60x36x13 cm",
       "id": "65ce9d454c494cd22f98ff21b0e493efe3eaa328595bb29f1190e4d839a946c9",
@@ -78210,6 +81222,49 @@
       ],
       "title": "Noblesse",
       "valid_from": null,
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Nordthy · 800–900 g. Engelsk vingummi Sur och Classic samt lakritskonfekt.",
+      "id": "40f159091676adf2225cd622399afeab915994235a2d0e8b52fea3d236636804",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 6290,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "62,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "62,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Nordthy vingummi/lakritskonfekt",
+      "valid_from": "2026-12-28",
       "valid_until": "2027-01-03"
     },
     {
@@ -79040,6 +82095,49 @@
       "title": "Nötmix",
       "valid_from": "2027-01-04",
       "valid_until": "2027-01-10T23:59:59+01:00"
+    },
+    {
+      "category": "snacks",
+      "description": "OLW · 300 g. Salta.",
+      "id": "9addcced61e88b68d9601d12e2df8e5ca4771412e3493bef43a24795623ac6f6",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2490,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "24,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "24,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "OLW JORDNÖTTER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "pantry",
@@ -80104,6 +83202,178 @@
       "valid_until": "2027-01-03T23:59:59+01:00"
     },
     {
+      "category": "leisure",
+      "description": "6-pack. Svart/beige/guld.",
+      "id": "c43c559d1cbb962c6bd15fe50770130b58a8091055919b9fe6ccff175a3509cd",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "79,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "79,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PAPPERSDEKORATION",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "leisure",
+      "description": "Plast. Olika modeller.",
+      "id": "5bc026094202029f79c07f4215c22b8198030e456c2447b58d84847ceebf4774",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "39,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "39,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PARTYBRILLOR",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "leisure",
+      "description": "",
+      "id": "f346b4c8842ba158946a3e9def8f61b01525ad12c976841c6e8c473de4212e7e",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "29,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PARTYBRILLOR",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "leisure",
+      "description": "20-pack. Svart/guld.",
+      "id": "f6a8800f9a9276f998005542efbed69461f8bb629b3ffe7e576b5688ee6b4bb2",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "79,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "79,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PARTYSET",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "produce",
       "description": "",
       "id": "f78ff8a4b26eb53f81a3c0309744686e543dd8133cef62f7492c950fad8e7f2e",
@@ -80160,6 +83430,300 @@
         }
       ],
       "title": "PASSIONSFRUKT"
+    },
+    {
+      "category": "leisure",
+      "description": "20-pack.",
+      "id": "e775be1b45dc6ceba17a6f857ba1dadf9d5ee2ff7f3488cfaf7359384a07043d",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        4
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "39,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "39,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PHOTO PROPS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "9,5 liter.",
+      "id": "b9ede19ba7077f646d1d8e673b5cce9c88a33c7fb23629d13443e09104899f06",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "29,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PLASTHINK",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "4 liter 19,90; lock 9,90; 9,5 liter 29,90.",
+      "id": "2a50bd90081ab96143fb0468dd182384010f227efb59c53adddea5c2d3d2af41",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "FR. 19⁹⁰",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "FR. 19⁹⁰",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PLASTHINK",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Lock.",
+      "id": "5278e8d4c25367ad4c5a8bb30f816677729d826fcccf43556534b5772bc2093a",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "9,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "9,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PLASTHINK",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Proffs · Spray 80 ml.",
+      "id": "546b8789644c41ff3328c40ea24b2a2fe1a620152d6eebb93dba08c04952b6db",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2490,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "24,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "24,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PROFFS HÅRSTYLING",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Proffs · Mousse 300 ml eller spray 400 ml.",
+      "id": "86d3929c271b28b36ef850b694595edd3684cf8580d3fe359ab24e52f76186cf",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "39,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "39,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PROFFS HÅRSTYLING",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Proffs · Gel 200 ml.",
+      "id": "8f97e4f596cc2ec7abcaad0f2e06df86690b6a6d98f7335a49d6a0cdba9091bd",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "29,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "29,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "PROFFS HÅRSTYLING",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "buyable_online": false,
@@ -84785,6 +88349,45 @@
       "valid_until": null
     },
     {
+      "category": "personal",
+      "description": "Nivea · 500 ml · Endast i varuhus",
+      "id": "86b9c31354b28bbb7bedb15ec7f12560b4ea708bae73c19b0e80ef9fcda7288f",
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/skonhet--halsa/presentforpackningar/till-henne/presentask-nivea-fresh-care-6007070/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 6993,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "69,93:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "69,93:- · ÖoB leaflet p. 5 · Nu 69,93/st",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentask Nivea Fresh Care",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
       "buyable_online": false,
       "category": "leisure",
       "description": "10-pack Blandade färger",
@@ -84924,6 +88527,522 @@
       "title": "Presentförpackning",
       "valid_from": null,
       "valid_until": null
+    },
+    {
+      "category": "personal",
+      "description": "Nivea Men Cool Kick · 2 delar.",
+      "id": "9faaa3ac491d59bf203707ac93426b883364b85d2f3bb3d2488bfff7565b5928",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4893,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 48,93/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 48,93/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Nivea Men Energy Boost · 3 delar.",
+      "id": "f094ddd4342887d98deff5912473501aed0425b286e1d07d8da2dbd3a2343dd4",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 6993,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 69,93/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 69,93/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Små presentförpackningar med kroppsvård i olika varianter.",
+      "id": "817ab25e779cdada53ad362eb4e6a70a52ee808c5911fd1e9589fe27b60880f8",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 1393,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 13,93/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 13,93/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Kroppsvårdsset i olika förpackningar.",
+      "id": "f6adb5674aa791a348470f0fc34186924ed26e83e9132b33a9117e2a84b48ed1",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 6993,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 69,93/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 69,93/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Depend · Sminkset eller läpprodukter.",
+      "id": "652b507d641d6287e5282506dfa1a375a2b283b87283ccf2fe45bcbdcf2ab72d",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 6993,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 69,93/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 69,93/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Nivea Time to Glow · 3 delar.",
+      "id": "b6aa0cf709d3ed96d1f671f299a1bef882d9cabaacd058d8b9adbd6c1922b7c6",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 13900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "Nu 139:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 139:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Badkar med kroppsvårdsprodukter, 6 delar.",
+      "id": "89fff77e5e3599e5aecab0ac7699a66a95ed6f99b3d6855ed361a1c3acf04d30",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 12500,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "Nu 125:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 125:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Nivea Pink Bliss · 2 delar.",
+      "id": "bfbd993dc0cd53d805f2c94af37e4d0fc31fa60e354e77d999d7a1bbfc0bcb1d",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4893,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 48,93/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 48,93/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Axe · 2 delar.",
+      "id": "8a068e4f4b8b842abf30a1d719cb631440e015131ac099c8934158370030dac8",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4893,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 48,93/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 48,93/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "David Beckham · 2 delar.",
+      "id": "5f77330bddb87f33a17c06d1f4444d674f69132ceffa17608ae6ea2043fab9eb",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 10400,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "Nu 104:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 104:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Kroppsvårdsset i påse.",
+      "id": "09f42e37037982ce4e4a082fc8c05ee38eaf5ff0f0a9d42e5ab8211fc8073970",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4193,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "Nu 41,93",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 41,93",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Depend · Necessär med 4 delar eller nagellack i 15-pack.",
+      "id": "700a951f3cc143ee9a60a7d03b0ca52e6491956706c257e0741049fd654e2552",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 10400,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 104:-/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 104:-/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Presentförpackning",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "buyable_online": false,
@@ -89293,6 +93412,49 @@
       "valid_until": "2027-01-03T23:59:59+01:00"
     },
     {
+      "category": "drinks",
+      "description": "Red Bull · 24 x 25 cl. Flera smaker. Mixa fritt.",
+      "id": "54a750f70b7ca472b831bf37588dba76b0aa330dc8fe33b21d122be509f34bea",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 22900,
+        "deposit_additional": true,
+        "membership_required": false,
+        "quantity": 24,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "24 för 229:- +pant",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "24 för 229:- +pant",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Red Bull",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "buyable_online": false,
       "category": "home",
       "description": "425 g",
@@ -92892,6 +97054,393 @@
       "title": "Rökt, kokt skinka Garant"
     },
     {
+      "category": "home",
+      "description": "100-pack, 40x40 cm. 3-lags.",
+      "id": "6f610ec0f2147a20d030292ec0b00cbc13d4a6ff7ec51b7f8befe86e3ffb2a0b",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4000,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "40:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "40:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SERVETTER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Cuisine · Sand. Mixa delar ur servisen.",
+      "id": "62f9354c46dcb3e183df6831f950765006adb9fa7a544db2502c4c9fa33e207f",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": true,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 10000,
+        "deposit_additional": false,
+        "membership_required": true,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 100:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 100:- mix · Medlemspris",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SERVIS VIDDA",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Cuisine · Porslin. Mixa delar ur servisen.",
+      "id": "abede1acd7f3168c2dd601145ecff90e049694ef27a565a32ca6d2aa9e51306b",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": true,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5000,
+        "deposit_additional": false,
+        "membership_required": true,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 50:- mix",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 50:- mix · Medlemspris",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SERVIS VIT",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Soft · 25-pack. Parfymfri. Svanenmärkt.",
+      "id": "e9060e371e62b4cb57d479c66a162f65da1ddc193b507580831d76ef4f0c9db9",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": true,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 2000,
+        "deposit_additional": false,
+        "membership_required": true,
+        "quantity": 2,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "2 för 20:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "2 för 20:- · Medlemspris",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SOFT ANSIKTS-SERVETT",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Soft · 72-pack. Svanenmärkt. Mix.",
+      "id": "4b1b98c51f1a5124f7c1f67f65dc488c880078c20aa5d7e460eece2794253761",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": true,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3000,
+        "deposit_additional": false,
+        "membership_required": true,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 30:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 30:- · Medlemspris",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SOFT BABY WIPES",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Soft · 3 liter. Gardenia eller Cotton Flower.",
+      "id": "71a8de0a5e588d568e7eead4d1382e4b5d1392c9fe03545dd10c802977ae4c77",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "49,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "49,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SOFT HANDTVÅL REFILL",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Soft · 64-pack. Svanenmärkt.",
+      "id": "018758bb586deddacc00a77b43b51b97789cc57977d786ab9f65c80d13c77959",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": true,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 10000,
+        "deposit_additional": false,
+        "membership_required": true,
+        "quantity": 4,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "4 för 100:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "4 för 100:- · Medlemspris",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SOFT VÅTSERVETT XL",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "personal",
+      "description": "Staywell · Flera varianter. Mix.",
+      "id": "1af2be511e117f4145c4c0568986f7cf87d924cd8509b721be294264fb164133",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": true,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3000,
+        "deposit_additional": false,
+        "membership_required": true,
+        "quantity": 3,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "3 för 30:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "3 för 30:- · Medlemspris",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "STAYWELL ANSIKTSMASK",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Super soft · 24-pack, 3-lags.",
+      "id": "21abb8ec50b200a3fae01f50be0c65407e6625bdae5e70714ef712b4fb7bd706",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 9900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "NU 99:-/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "NU 99:-/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "SUPERSOFT TOALETTPAPPER",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "pantry",
       "description": "ICA · 0,5 g",
       "id": "738e81843320ebe4758ff8ab4653efd5b278b68d671fee4badbacca018bee365",
@@ -93671,6 +98220,85 @@
       "title": "Sandwich Protein",
       "valid_from": "2027-01-04",
       "valid_until": "2027-01-10T23:59:59+01:00"
+    },
+    {
+      "category": "pantry",
+      "description": "Santa Maria · 28–800 g. Bland annat tacoskal, Taco Tubs, tacosås, salsa och dip.",
+      "id": "05707a7ae97ef2af022c148656980b70fc7ae0d976734cd8fc9368470d9f8f5c",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": null,
+      "price_label": "Fr. 15,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Fr. 15,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Santa Maria",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "snacks",
+      "description": "Santa Maria · Stort urval. Bland annat tortilla, tortilla chips och nacho chips.",
+      "id": "807b24b490600383f1e7b058a7f24ca92e3dc0b2383cb54bed2e03b0d2ab45d6",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        2
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 1100,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "Nu 11:-/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "Nu 11:-/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Santa Maria chips/bröd",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "bakery",
@@ -97455,6 +102083,45 @@
       "valid_until": "2027-01-10T23:59:59+01:00"
     },
     {
+      "category": "cleaning",
+      "description": "Softlan · 1.7 liter, fräscht och frisk · Tillgänglig för hämtning i varuhus",
+      "id": "02a6399c6c37a5f9941c37fff07da63ff1f6914a4587956a2cdd6135988c46d4",
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/hushall/tvatt--kladvard/skoljmedel/skoljmedel-softlan-outdoor-fresh-3610563/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 3900,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "39:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "39:- · ÖoB leaflet p. 6 · NU 39:-/st",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Sköljmedel Softlan Outdoor Fresh",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
       "category": "home",
       "description": "SILVERCREST · För slipning av knivar och saxar · 21x9x5,7 cm · Välj mellan: · Kornstorlek: 1000/4000 · Kornstorlek: 3000/8000",
       "id": "d2f4d87ec7333baf6ebc983e99d0f6e6e4ca0084e2ed0ba219dfcfe80a303678",
@@ -98742,6 +103409,45 @@
       "title": "Smördegsknyten",
       "valid_from": "2026-12-28",
       "valid_until": "2027-01-03T23:59:59+01:00"
+    },
+    {
+      "category": "drinks",
+      "description": "Gevalia · 200 g · Endast i varuhus",
+      "id": "3dd7c0f5173fa8fe344d2a7eaccb054b23a4371e59413d495f0b84754f27b97f",
+      "leaflet_pages": [
+        1
+      ],
+      "membership_required": false,
+      "offer_url": "https://www.xn--ob-eka.se/mat--dryck/dryck/kaffe-te--choklad/snabbkaffe-gevalia-morkrost-dark-4009614/",
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 5990,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "retailer_reported",
+        "unit": null
+      },
+      "price_label": "59,90:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "59,90:- · ÖoB leaflet p. 1 · Nu 59,90/st · Max 3/kund",
+      "status": "retailer_reported",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "Snabbkaffe Gevalia Dark Mörkrost",
+      "valid_from": null,
+      "valid_until": null
     },
     {
       "category": "drinks",
@@ -103945,6 +108651,92 @@
         }
       ],
       "title": "TULPANER 7-PACK"
+    },
+    {
+      "category": "snacks",
+      "description": "Tutti Frutti · 500 g. Original, Sour, Passion.",
+      "id": "154bd3ce7506eb7c487e99692724034e68e1d891794b166710b3e943eb69750e",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        3
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 4190,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "41,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "41,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "TUTTI FRUTTI",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "56x41x20,5 cm.",
+      "id": "aa7abe55b5feb684b2a70d88a617f8a5ecd1b94d882740b6a34fb649afe63d24",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 12900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "129:-/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "129:-/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "TVÄTTKORG",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "category": "pantry",
@@ -115283,6 +120075,92 @@
       "valid_until": "2027-01-03"
     },
     {
+      "category": "personal",
+      "description": "Vaseline · 200 ml. Gluta-Hya, Dewy Radiance eller Flawless Glow.",
+      "id": "7d8f60ebb436056f222f9b6362c34f84e8c7ff04f1002207088c089a5c3c80de",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        5
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": "st"
+      },
+      "price_label": "79,90/st",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "79,90/st",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "VASELINE BODY LOTION",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "cleaning",
+      "description": "Verasoft · 18-pack, 3-lags.",
+      "id": "b3c84302d351af916584d921821839ea096719c870d64b492b8ed9591568d82f",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        6
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 15900,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "NU 159:-",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "NU 159:-",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "VERASOFT TOAPAPPER XXL",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
       "category": "home",
       "description": "SILVERCREST · Vakuumförpackar och försluter i ett enda arbetssteg · \"Soft“-funktion för känsliga livsmedel · Lämplig för folierullar med en bredd på upp till 30 cm",
       "id": "6f3093927c59774b9a4cfd782acbc644927f3ad6ab7cc733e8adf9ef86518e2c",
@@ -117228,6 +122106,92 @@
       "title": "Vriesea- och guzmaniamix",
       "valid_from": "2027-01-07",
       "valid_until": "2027-01-10T23:59:59+01:00"
+    },
+    {
+      "category": "home",
+      "description": "Vie · 75-pack. Brinntid ca 6 h.",
+      "id": "f2673a5071761743f061f1fcaab6d59579d6688afbb9eab48ddb1992c7787bed",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "79,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "79,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "VÄRMELJUS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
+    },
+    {
+      "category": "home",
+      "description": "Vie · 40-pack. Av raps. Brinntid ca 8 h.",
+      "id": "f9e9fe450ef7612e4414145c195965df7614f06ff256f7c614ea6ec3a8db69e1",
+      "image_extraction": {
+        "method": "ai_image",
+        "model": "gpt-6.1-terra"
+      },
+      "leaflet_pages": [
+        8
+      ],
+      "membership_required": false,
+      "page": null,
+      "page_date_ranges": [],
+      "price": {
+        "amount_ore": 7990,
+        "deposit_additional": false,
+        "membership_required": false,
+        "quantity": 1,
+        "status": "ai_image_extracted",
+        "unit": null
+      },
+      "price_label": "79,90",
+      "purchase_limit": null,
+      "retailer": "oob",
+      "source_text": "79,90",
+      "status": "needs_review",
+      "stores": [
+        {
+          "address": "Morabergsvägen 27, 152 42 Södertälje",
+          "city": "Södertälje",
+          "id": "oob:34620",
+          "leaflet_title": "ÖoB · Veckans bästa fynd",
+          "leaflet_url": "https://ipaper.ipapercms.dk/oob/",
+          "name": "ÖoB Södertälje",
+          "observed_at": "2027-01-02T19:55:03.337330+00:00",
+          "snapshot_id": "486d557a228208ebc082b8dfc678df273b7211417295b98a8a41eede9a3b6814"
+        }
+      ],
+      "title": "VÄRMELJUS",
+      "valid_from": "2026-12-28",
+      "valid_until": "2027-01-03"
     },
     {
       "buyable_online": false,
@@ -122636,9 +127600,9 @@
       "valid_until": "2027-01-03T23:59:59+01:00"
     }
   ],
-  "last_observed_at": "2027-01-02T18:42:38.323923+00:00",
+  "last_observed_at": "2027-01-02T19:55:03.337330+00:00",
   "last_run": {
-    "finished_at": "2027-01-02T18:42:38.377429+00:00",
+    "finished_at": "2027-01-02T19:55:03.349785+00:00",
     "status": "success"
   },
   "saved_catalog_version": 1,
@@ -122720,6 +127684,12 @@
       "city": "Södertälje",
       "id": "willys:2229",
       "name": "Willys Södertälje Weda"
+    },
+    {
+      "address": "Morabergsvägen 27, 152 42 Södertälje",
+      "city": "Södertälje",
+      "id": "oob:34620",
+      "name": "ÖoB Södertälje"
     }
   ]
 }

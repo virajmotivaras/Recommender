@@ -73,14 +73,26 @@ class ImagePricer:
         record = self.repo.image_extraction(doc["id"])
         if record is None:
             return None
+
+        def checkpoint(state):
+            self.repo.save_image_extraction(doc["id"], state)
+
+        settings = extract_settings(html) if len(record["pages"]) < len(doc["pages"]) else None
+        summary, _ = self.extract_pages(doc, settings, record, request=self.request,
+                                        validate=vision.validate_output, checkpoint=checkpoint)
+        return summary
+
+    def extract_pages(self, doc, settings, record, *, request, validate, checkpoint=None):
+        """Read all pages using the shared image cache, retry limits and weekly budget."""
         if self.deadline is None:
             self.begin()
         saved = {p["page"]: p for p in record["pages"]}
         errors = []
         if len(saved) < len(doc["pages"]):
-            errors += self.download(doc, extract_settings(html), saved)
+            errors += self.download(doc, settings, saved)
             record["pages"] = [saved[n] for n in sorted(saved)]
-            self.repo.save_image_extraction(doc["id"], record)
+            if checkpoint:
+                checkpoint(record)
         week = "{0}-W{1:02}".format(*self.clock().isocalendar())
         retryable = len(saved) < len(doc["pages"])
         stopped = None
@@ -104,10 +116,10 @@ class ImagePricer:
                 raise ValueError(f"Saved image for page {info['page']} changed on disk")
             response, cost = None, 0.0
             try:
-                response = self.request(record["model"], image)
+                response = request(record["model"], image)
                 extracted, usage = vision.read_openai_response(response)
                 cost = self.cost(usage)
-                vision.validate_output(extracted)
+                validate(extracted)
                 result = {"status": "complete", "offers": extracted["offers"], "usage": usage,
                           "cost_usd": cost, "model": response.get("model", record["model"]),
                           "config_id": record["config_id"], "extracted_at": self.clock().isoformat()}
@@ -132,10 +144,12 @@ class ImagePricer:
         if stopped:
             errors.append(stopped)
         record["errors"] = errors
-        self.repo.save_image_extraction(doc["id"], record)
-        return {"status": record["status"], "pages": len(doc["pages"]), "pages_extracted": extracted,
-                "retryable": retryable and record["status"] != "complete",
-                "week_spend_usd": round(self.repo.ai_spend(week), 6), "errors": errors}
+        if checkpoint:
+            checkpoint(record)
+        summary = {"status": record["status"], "pages": len(doc["pages"]), "pages_extracted": extracted,
+                   "retryable": retryable and record["status"] != "complete",
+                   "week_spend_usd": round(self.repo.ai_spend(week), 6), "errors": errors}
+        return summary, dict(zip((p["page"] for p in record["pages"]), results))
 
 
 def from_settings(repo, setting=vision.setting):

@@ -9,6 +9,7 @@ const retailers = {
   lidl: {name: 'LIDL', membership: 'Lidl Plus', host: 'www.lidl.se'},
   ica: {name: 'ICA', membership: 'Stammis', host: 'www.ica.se'},
   rusta: {name: 'RUSTA', membership: 'Club Rusta', host: 'www.rusta.com'},
+  oob: {name: 'ÖOB', membership: 'ÖoB member price', host: 'www.xn--ob-eka.se'},
 };
 function text(tag, value, className) { const el = document.createElement(tag); el.textContent = value; if (className) el.className = className; return el; }
 function updateCategorySelection() {
@@ -57,23 +58,24 @@ function render({resetPage = true} = {}) {
       price.textContent = isCampaign ? item.price_label : `${item.price.quantity > 1 ? item.price.quantity + ' for ' : ''}${money.format(item.price.amount_ore / 100)} kr${item.price.quantity === 1 && item.price.unit === 'kg' ? ' / kg' : ''}`;
       const membership = item.price.membership_required === true ? ` · ${retailer.membership}` : '';
       const deposit = item.price.deposit_additional === true ? ' · plus deposit' : '';
-      const alternatives = (item.price.alternatives || []).map(p => `${p.quantity} for ${money.format(p.amount_ore / 100)} kr${p.membership_required === true ? ' with WillysPlus' : ''}${p.deposit_additional === true ? ' plus deposit' : ''}`);
+      const alternatives = (item.price.alternatives || []).map(p => `${p.quantity} for ${money.format(p.amount_ore / 100)} kr${p.membership_required === true ? ' with ' + retailer.membership : ''}${p.deposit_additional === true ? ' plus deposit' : ''}`);
       const source = {ai_image_reviewed: 'AI image review', ai_image_extracted: 'AI read from leaflet image', retailer_reported: 'Retailer-reported price'}[item.price.status] || 'Suggested price';
       const limit = item.purchase_limit ? ` · ${item.purchase_limit}` : '';
       const shortConditions = [item.price.membership_required === true ? retailer.membership : '',
         item.price.deposit_additional === true ? '+ deposit' : '', item.purchase_limit || ''].filter(Boolean);
       if (item.price.membership_required == null) shortConditions.push('Check membership terms');
       card.querySelector('.price-conditions').textContent = shortConditions.join(' · ');
-      card.querySelector('.price-note').textContent = `${source}${membership}${deposit}${limit} · confirm ${isCampaign ? 'in store' : 'in leaflet'}${alternatives.length ? ' · Also: ' + alternatives.join('; ') : ''}`;
+      card.querySelector('.price-note').textContent = `${source}${membership}${deposit}${limit} · confirm ${isCampaign && !item.image_extraction ? 'in store' : 'in leaflet'}${alternatives.length ? ' · Also: ' + alternatives.join('; ') : ''}`;
     } else if (item.price_status === 'pending') {
       price.textContent = 'Price pending'; price.classList.add('unknown');
       card.querySelector('.price-note').textContent = 'The price is still being read from the leaflet image';
     } else {
-      price.textContent = item.retailer === 'rusta' && item.price_label ? item.price_label
+      price.textContent = ['rusta', 'oob'].includes(item.retailer) && item.price_label ? item.price_label
         : isCampaign ? 'Check price in store' : 'See price in leaflet';
       price.classList.add('unknown');
       if (item.membership_required === true) card.querySelector('.price-conditions').textContent = retailer.membership;
-      card.querySelector('.price-note').textContent = isCampaign ? 'See the offer details for the retailer’s wording' : 'The printed price needs a closer look';
+      card.querySelector('.price-note').textContent = item.image_extraction ? 'AI read from leaflet image · confirm in leaflet'
+        : isCampaign ? 'See the offer details for the retailer’s wording' : 'The printed price needs a closer look';
     }
     item.stores.filter(s => !store || s.id === store).forEach(s => {
       const link = text('a', s.name.replace(/^Willys\s+/i, '') + ' ↗');
@@ -84,6 +86,19 @@ function render({resetPage = true} = {}) {
       link.title = `${s.name} · ${s.address} · ${sourceLink}`;
       card.querySelector('.store-links').append(link);
     });
+    if (item.retailer === 'oob') {
+      try {
+        const leaflet = new URL(item.stores[0]?.leaflet_url);
+        if (leaflet.protocol === 'https:' && leaflet.hostname === 'ipaper.ipapercms.dk' && leaflet.pathname === '/oob/') {
+          (item.leaflet_pages?.length ? item.leaflet_pages : [null]).forEach(page => {
+            const link = text('a', page === null ? 'ÖoB weekly leaflet ↗' : `ÖoB leaflet · p. ${page} ↗`);
+            if (page !== null) leaflet.searchParams.set('page', page);
+            link.href = leaflet.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+            card.querySelector('.store-links').append(link);
+          });
+        }
+      } catch {}
+    }
     card.querySelector('.source-text').textContent = item.source_text;
     if (isCampaign) {
       const dates = [from && `From ${from}`, until && `Through ${until}`].filter(Boolean);

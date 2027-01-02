@@ -27,6 +27,7 @@ from grocery.parser import extract_settings, parse_leaflet, parse_page
 from grocery.review import export_review
 from grocery.service import due_week, make_handler
 from grocery.storage import Repository
+from tests.fixtures.oob import oob_pages
 from tests.fixtures.rusta import rusta_pages
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -346,7 +347,7 @@ class CollectorTests(unittest.TestCase):
 
     def test_fetch_command_collects_all_matching_stores_by_default(self):
         hemkop_get = self.hemkop_get([self.hemkop_product("42", "Risgröt", "2 för 25 kr")])
-        pages = {**self.lidl_pages(), **self.ica_pages(self.ica_offers()), **rusta_pages()}
+        pages = {**self.lidl_pages(), **self.ica_pages(self.ica_offers()), **rusta_pages(), **oob_pages()}
 
         def get(url):
             if url in pages:
@@ -362,9 +363,9 @@ class CollectorTests(unittest.TestCase):
 
         self.assertEqual({store["id"] for store in self.repo.documents("stores")},
                          {"willys:2138", "willys:2229", "willys:2284", "hemkop:4640", "lidl:SE00253", "lidl:SE00315",
-                            "ica:16034", "ica:1356", "rusta:26", "rusta:100"})
+                            "ica:16034", "ica:1356", "rusta:26", "rusta:100", "oob:34620"})
         self.assertEqual({run["retailer"] for run in json.loads(output.getvalue())["runs"]},
-                           {"willys", "hemkop", "lidl", "ica", "rusta"})
+                           {"willys", "hemkop", "lidl", "ica", "rusta", "oob"})
 
     def test_lidl_collects_regional_prices_and_keeps_unpriced_items(self):
         pages = self.lidl_pages()

@@ -1,6 +1,6 @@
 # Grocery discount collector
 
-Python application for collecting Willys leaflets and Hemköp, Lidl, ICA and Rusta in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
+Python application for collecting Willys leaflets and Hemköp, Lidl, ICA, Rusta and ÖoB in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
 
 ## What it collects
 
@@ -23,6 +23,8 @@ Sources: [store directory](https://www.willys.se/axfood/rest/store?online=false)
 **ICA:** One collector covers Maxi ICA Stormarknad, Kvantum, Supermarket and Nära. It reads each matching branch's public weekly offers, including advertised Stammis deals, and keeps offers separate by branch. Fixed prices, multibuys and deposit conditions are recorded as advertised; percentage discounts and buy-X-pay-Y offers retain their wording without an inferred price. Personalized, app-only and separate combo offers are not collected. No login or image processing is used.
 
 **Rusta:** The collector discovers both Södertälje stores, Moraberg and Vasa, in Rusta's public directory. It reads the paginated weekly and Club Rusta product listings once and shares their in-store offers across both branches. Fixed bundle totals and member conditions are retained as advertised. For promotions such as `3 för 2`, the wording is shown and the numeric price stays empty. The listings describe sales channels. Branch stock and offer dates require confirmation with Rusta. [Weekly offers](https://www.rusta.com/sv-se/erbjudanden) and [Club Rusta offers](https://www.rusta.com/sv-se/club-rusta/medlemserbjudanden).
+
+**ÖoB:** The collector reads the public store directory and the featured cards in **Veckans bästa fynd**. With `PRICE_EXTRACTION=openai`, it also reads every page of the official weekly leaflet and adds the leaflet-only offers. A featured offer that also appears in the leaflet keeps its listing price and gets a link to the matching page. Leaflet-only prices are labeled as AI readings, and general percentage discounts retain their wording. Membership stays unknown when a featured card shows a shared member badge without identifying the tier. Local stock requires confirmation with ÖoB. [Featured offers](https://www.xn--ob-eka.se/) and [weekly leaflet](https://ipaper.ipapercms.dk/oob/).
 
 ## Share saved prices through Git
 
@@ -106,7 +108,7 @@ docker compose logs -f grocery
 
 Open **[http://localhost:8765](http://localhost:8765)** to browse advertised products, search by product or brand, filter by store, and open each store's leaflet. The frontend is served by Python and included in the same image; no Node.js or separate frontend container is needed. Identical leaflet entries are grouped across stores, with store addresses listed below the offers.
 
-Willys cards distinguish text suggestions and AI image prices. Hemköp, Lidl, ICA and Rusta cards show retailer-reported prices and conditions. Each store's latest observed offers are shown, including older saved data when a refresh fails. “Refresh view” reloads saved data and collection runs on its own schedule.
+Willys cards distinguish text suggestions and AI image prices. Hemköp, Lidl, ICA, Rusta and ÖoB cards show retailer-reported prices and conditions where available. Additional ÖoB leaflet offers are labeled as AI readings. Each store's latest observed offers are shown, including older saved data when a refresh fails. “Refresh view” reloads saved data and collection runs on its own schedule.
 
 The **Python app and SQLite database run in the same container**. SQLite is embedded, so there is no separate database server to supervise. A named Docker volume stores `/data/grocery.db` outside the disposable image. Rebuilding the image preserves data. SQLite with JSON documents was chosen over a separate NoSQL server to meet the single-container requirement with transactional writes and minimal operations.
 
@@ -181,6 +183,7 @@ Local `fetch` and `serve` collect all matching stores from all retailers by defa
 ```powershell
 python -m grocery --retailer ica fetch
 python -m grocery --retailer rusta fetch
+python -m grocery --retailer oob fetch
 python -m grocery --retailer willys serve --port 8765
 ```
 
@@ -213,14 +216,14 @@ Set environment values in `compose.yaml`, then run `docker compose up -d` to rec
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `CITY` | Södertälje | Exact town name |
-| `RETAILER` | `all` | Collector selection for `fetch` and `serve`: `willys`, `hemkop`, `lidl`, `ica`, `rusta`, or `all`; override with `--retailer` |
+| `RETAILER` | `all` | Collector selection for `fetch` and `serve`: `willys`, `hemkop`, `lidl`, `ica`, `rusta`, `oob`, or `all`; override with `--retailer` |
 | `DATABASE_PATH` | `data/grocery.db` locally; `/data/grocery.db` in Docker | SQLite file |
 | `SCHEDULE_TIMEZONE` | Europe/Stockholm | IANA timezone |
 | `FETCH_WEEKDAY` | 0 | Monday=0 through Sunday=6 |
 | `FETCH_HOUR` | 6 | Local hour, 0–23 |
 | `FETCH_ON_START` | true | Immediate startup refresh; weekly catch-up still runs if false |
 | `LOG_LEVEL` | INFO | Python logging level |
-| `PRICE_EXTRACTION` | text | Willys only: `openai` reads prices for new leaflets from page images (see below) |
+| `PRICE_EXTRACTION` | text | `openai` reads Willys leaflets and adds ÖoB leaflet offers from page images (see below) |
 | `OPENAI_API_KEY` | — | Required when `PRICE_EXTRACTION=openai`; keep it in the ignored `.env` |
 | `OPENAI_MODEL` | gpt-6.1-terra | Vision model for image prices |
 | `OPENAI_WEEKLY_BUDGET_USD` | 3 | Hard weekly spending cap; extraction stops before a request could exceed it |
@@ -230,13 +233,15 @@ The `PRICE_EXTRACTION` and `OPENAI_*` values are read from the process environme
 
 ### Image-only prices
 
-With `PRICE_EXTRACTION=openai`, every **new** snapshot saved by `fetch` or the scheduler is image-priced:
+With `PRICE_EXTRACTION=openai`, every **new Willys** snapshot saved by `fetch` or the scheduler is image-priced:
 
 1. Page `Zoom.jpg` images are downloaded during the fetch, because iPaper's signed links expire. They are saved under `data/leaflet-images/<source_hash>/`.
 2. Each unique page image is sent once to OpenAI with the same prompt and schema as the benchmark (`store: false`). Results are cached by image hash and configuration, so stores sharing artwork are charged once.
 3. `/api/catalog` lists the offers read from the image with `price.status: ai_image_extracted`. Text-derived prices are never used for these snapshots. Pages not yet extracted list their text titles with `price: null` and `price_status: pending`.
 
 A failed page is retried on the hourly retry of a partial run, at most three times. One attempt is made per run even when several stores share the page. Retries use the saved images. Per-store progress and spend are in `/api/runs` (`image_prices`). Snapshots saved before enabling keep their earlier text suggestions or imported reviews. The extracted prices are AI readings, not human-verified; confirm them in the leaflet.
+
+ÖoB uses the same page cache and weekly budget with an ÖoB-specific prompt. It saves the combined snapshot after every leaflet page has completed. An incomplete extraction keeps the previous snapshot available. Use `python -m grocery --retailer oob fetch` to fetch just ÖoB with the configured extraction mode.
 
 The container listens on port 8080 and Compose publishes it to localhost:8765. Set `HOST_PORT` before running Compose to choose a different host port. Local `serve` defaults to port 8080; the example uses `--port 8765` because Windows reserves port 8080 on the development machine. `serve --host` and `serve --port` override the listener. Compose publishes only to localhost. This small API has no authentication and is intended for local or trusted-network use.
 
@@ -294,7 +299,7 @@ On a separate [six-page Willys Hemma leaflet](outputs/willys-hemma-v52-vision-op
 See [architecture and consumer contract](docs/architecture.md). The essentials:
 
 - Stores have namespaced identities such as `willys:2138`.
-- Willys snapshots retain original HTML, exact page text, and candidate evidence. Hemköp snapshots retain campaign JSON, Lidl and Rusta snapshots retain source card fields and URLs, and ICA snapshots retain public weekly offer records. All have source hashes and parser/schema versions, so reprocessing does not require a fresh fetch.
+- Willys snapshots retain original HTML, exact page text, and candidate evidence. Hemköp snapshots retain campaign JSON, Lidl, Rusta and ÖoB snapshots retain source card fields, and ICA snapshots retain public weekly offer records. All have source hashes and parser/schema versions, so reprocessing does not require a fresh fetch.
 - New source content or a new parser version creates a new snapshot. Repeated unchanged fetches update `last_seen` without creating duplicate change events. `first_seen` and `last_seen` are returned by the snapshot-detail endpoint.
 - `/api/changes?after=0&limit=100` is a durable ordered feed. Process each referenced snapshot, then checkpoint its sequence. Delivery is at least once when the consumer retries; use snapshot IDs for idempotency. Advance only after successful processing.
 - History is retained, including expired offers. A latest snapshot is not evidence that every candidate remains valid today. Product-specific dates and long-running campaigns coexist in the same leaflet.

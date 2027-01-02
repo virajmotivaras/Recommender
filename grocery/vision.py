@@ -101,17 +101,17 @@ def load_openai_key(dotenv=Path(".env")):
     return key
 
 
-def request_openai(model, image_bytes):
+def request_openai(model, image_bytes, *, prompt=PROMPT, schema=OPENAI_SCHEMA):
     payload = {
         **OPENAI_OPTIONS,
         "model": model,
         "input": [{"role": "user", "content": [
-            {"type": "input_text", "text": PROMPT},
+            {"type": "input_text", "text": prompt},
             {"type": "input_image", "detail": OPENAI_DETAIL,
              "image_url": "data:image/jpeg;base64," + base64.b64encode(image_bytes).decode()},
         ]}],
         "text": {"format": {"type": "json_schema", "name": "leaflet_offers",
-                            "strict": True, "schema": OPENAI_SCHEMA}},
+                            "strict": True, "schema": schema}},
     }
     try:
         body, _ = fetch("https://api.openai.com/v1/responses", payload, api_key=load_openai_key())

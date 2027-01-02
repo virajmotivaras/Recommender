@@ -87,7 +87,7 @@ def main():
     if args.command == "fetch":
         week = due_week(datetime.now(ZoneInfo(os.getenv("SCHEDULE_TIMEZONE", "Europe/Stockholm"))),
                         int(os.getenv("FETCH_WEEKDAY", "0")), int(os.getenv("FETCH_HOUR", "6")))
-        prices = image_prices.from_settings(repo) if "willys" in retailers else None
+        prices = image_prices.from_settings(repo) if {"willys", "oob"}.intersection(retailers) else None
         runs = [ingest(repo, args.city, week, prices=prices, retailer=retailer) for retailer in retailers]
         if len(runs) == 1:
             result = runs[0]
@@ -98,7 +98,8 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["status"] == "success" else 1
     if args.command == "serve":
-        prices = image_prices.from_settings(repo) if "willys" in retailers and args.saved_catalog is None else None
+        prices = (image_prices.from_settings(repo)
+                  if {"willys", "oob"}.intersection(retailers) and args.saved_catalog is None else None)
         serve(repo, args.city, args.host, args.port, prices, retailers=retailers, api_only=args.api_only,
               saved_catalog=args.saved_catalog)
         return 0

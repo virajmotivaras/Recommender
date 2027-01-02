@@ -86,17 +86,26 @@ def campaign_items(doc):
     for offer in doc["offers"]:
         price = offer["price"]
         retailer = doc["retailer"]
-        # Rusta's public campaign is shared across stores. Keep store-specific snapshot IDs below.
-        item_id = (digest([retailer, {k: v for k, v in offer.items() if k != "id"}])
-                   if retailer == "rusta" else offer["id"])
-        terms = dict.fromkeys(p for p in (offer["price_label"], offer["condition_label"], offer["purchase_limit"])
-                              if p)
-        yield {"id": item_id, "retailer": retailer, "status": "retailer_reported",
+        # Public chain campaigns share display items while keeping store-specific snapshots.
+        item_id = (digest([retailer, {k: v for k, v in offer.items() if k not in {"id", "leaflet_matches"}}])
+                   if retailer in {"rusta", "oob"} else offer["id"])
+        matches = offer.get("leaflet_matches", [])
+        leaflet_terms = [" · ".join(p for p in (f"ÖoB leaflet p. {match['leaflet_page']}", match["price_label"],
+                                                  match["purchase_limit"], match["condition_label"]) if p)
+                         for match in matches]
+        terms = dict.fromkeys(p for p in (offer["price_label"], offer["condition_label"], offer["purchase_limit"],
+                                          *leaflet_terms) if p)
+        ai = offer.get("image_extraction")
+        leaflet_pages = sorted({match["leaflet_page"] for match in matches}
+                               | ({offer["leaflet_page"]} if "leaflet_page" in offer else set()))
+        yield {"id": item_id, "retailer": retailer, "status": "needs_review" if ai else "retailer_reported",
                "title": offer["title"],
                "description": " · ".join(p for p in (", ".join(offer["brands"]), offer["volume"],
                                                      offer["description"]) if p),
-               "price": {**price, "status": "retailer_reported"} if price is not None else None,
+               "price": {**price, "status": "ai_image_extracted" if ai else "retailer_reported"} if price is not None else None,
                **({"offer_url": offer["offer_url"]} if "offer_url" in offer else {}),
+               **({"image_extraction": ai} if ai else {}),
+               **({"leaflet_pages": leaflet_pages} if leaflet_pages else {}),
                **{k: offer[k] for k in ("membership_required", "buyable_online") if k in offer},
                "price_label": offer["price_label"], "page": None, "page_date_ranges": [], "stores": [],
                "valid_from": offer["valid_from"], "valid_until": offer["valid_until"],
