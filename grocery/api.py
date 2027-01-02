@@ -3,7 +3,7 @@ import logging
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
 
-from .catalog import catalog
+from .catalog import catalog, without_expired_offers
 from .saved_catalog import load_catalog
 
 log = logging.getLogger(__name__)
@@ -24,8 +24,8 @@ def make_api_handler(repo, *, saved_catalog=None, catalog_fallback=None):
                     document = catalog(repo)
                     if (document["last_observed_at"] is None and catalog_fallback is not None
                             and catalog_fallback.is_file()):
-                        document = load_catalog(catalog_fallback)
-                    return self.send_json(document)
+                        return self.send_json(load_catalog(catalog_fallback))
+                    return self.send_json(without_expired_offers(document))
                 if path == "/health":
                     with repo.connect() as db:
                         db.execute("SELECT 1").fetchone()

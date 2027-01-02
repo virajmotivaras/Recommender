@@ -30,7 +30,7 @@ def main():
     api.add_argument("--api-only", action="store_true", help="Serve the JSON API without the bundled UI")
     api.add_argument("--saved-catalog", nargs="?", const=str(DEFAULT_CATALOG_PATH), metavar="FILE",
                      help="Browse a saved catalog without collection or API credentials (default: shared/catalog.json)")
-    catalog_export = commands.add_parser("catalog-export", help="Save all displayed offers and prices for sharing in Git")
+    catalog_export = commands.add_parser("catalog-export", help="Save offers and prices for sharing in Git, omitting expired offers")
     catalog_export.add_argument("--output", default=str(DEFAULT_CATALOG_PATH), help="Destination JSON file (default: shared/catalog.json)")
     export = commands.add_parser("export", help="Export snapshot documents as JSON Lines")
     export.add_argument("--store-id", help="Namespaced ID, e.g. willys:2138")

@@ -1,6 +1,8 @@
 """Read model for browsing the latest offers observed for each store."""
 import json
 import re
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 
 from .parser import digest
 from .categories import apply_categories
@@ -14,6 +16,27 @@ COUNTRY_LABELS = {"SVERIGE", "DANMARK", "NORGE", "FINLAND", "SPANIEN", "EGYPTEN"
 
 
 CATALOG_VERSION = "1.5.0"
+
+
+def without_expired_offers(document, *, now=None):
+    """Keep offers unless their own advertised end date has passed."""
+    now = datetime.now(timezone.utc) if now is None else now.astimezone(timezone.utc)
+    today = now.astimezone(ZoneInfo("Europe/Stockholm")).date()
+
+    def expired(item):
+        end = item.get("valid_until")
+        if not isinstance(end, str):
+            return False
+        try:
+            return date.fromisoformat(end) < today
+        except ValueError:
+            try:
+                cutoff = datetime.fromisoformat(end)
+            except ValueError:
+                return False
+        return cutoff.utcoffset() is not None and cutoff < now
+
+    return {**document, "items": [item for item in document["items"] if not expired(item)]}
 
 
 def image_page_items(page, result, key):

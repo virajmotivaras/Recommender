@@ -67,9 +67,11 @@ python -m grocery catalog-export
 
 The default output is `shared/catalog.json`; use `--output FILE` for another destination.
 This command runs offline. It exports the same catalog as `/api/catalog`, including saved
-image extraction results and imported catalog corrections. Formatting is deterministic;
-an empty database or a failed write cannot replace the previous file with an empty or
-partial file. A partial extraction can still be exported and retains its missing prices.
+image extraction results and imported catalog corrections. It omits offers whose advertised
+end date has passed and reports the count as `expired_omitted`. Formatting is deterministic.
+A database with no offers leaves the previous file in place. If every collected offer has
+expired, the export writes an empty offer list. A failed write leaves the previous file intact.
+A partial extraction can still be exported and retains its missing prices.
 
 If the database lives in Docker, export there and copy the result into the checkout:
 
@@ -95,9 +97,11 @@ Normal `serve` also falls back to the committed file while its local database ha
 snapshots; collection continues normally and local snapshots take precedence once present.
 The Docker image bundles the committed file too. To browse only the saved catalog in
 Docker, set the service command to `["serve", "--host", "0.0.0.0", "--saved-catalog"]`.
-The UI identifies the shared saved catalog and retains its collection dates. Saved offers
-can be expired; pulling code does not refresh their advertised validity. New collection
-results reach Git only after another export, commit and push.
+The UI identifies the shared saved catalog and retains its collection dates. Each catalog
+request filters out expired offers, including offers that expired after the last export.
+Date-only offers remain visible through the advertised day in Europe/Stockholm. Offers
+without a confirmed end date remain visible for shoppers to check with the retailer.
+New collection results reach Git only after another export, commit and push.
 
 ## Run with Docker (recommended)
 

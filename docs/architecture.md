@@ -68,7 +68,13 @@ The catalog is a browsing read model over the latest observed snapshot per store
 alongside the regular `items`, `stores`, `last_observed_at` and `last_run` fields. Offers
 retain their original prices, alternative tiers, conditions, uncertainty and provenance.
 No new export timestamp is added, so unchanged catalog content produces identical bytes.
-An empty catalog is rejected before touching the destination file.
+If the source catalog has no offers, export stops before touching the destination file.
+An export with only expired offers writes an empty `items` array.
+
+Export and `/api/catalog` share an expiry rule. A date-only `valid_until` is inclusive in
+`Europe/Stockholm`. An end timestamp with an offset is compared as an instant. Missing
+or unparseable offer dates and page-level validity ranges leave an offer visible.
+Snapshot history keeps the original offers.
 
 `serve --saved-catalog [FILE]` serves a validated file through `/api/catalog`, adds
 `catalog_source: saved_file`, and skips both image-pricer initialization and scheduled

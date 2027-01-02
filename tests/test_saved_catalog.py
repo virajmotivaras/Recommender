@@ -4,13 +4,14 @@ import threading
 import unittest
 import urllib.request
 from contextlib import redirect_stdout
+from datetime import datetime
 from http.server import ThreadingHTTPServer
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 from grocery.__main__ import main
-from grocery.catalog import catalog, page_key
+from grocery.catalog import catalog, page_key, without_expired_offers
 from grocery.parser import parse_page
 from grocery.saved_catalog import export_catalog, load_catalog
 from grocery.service import make_handler, serve
@@ -93,6 +94,50 @@ class SavedCatalogTests(unittest.TestCase):
                 export_catalog(self.repo, self.path)
         self.assertEqual(self.path.read_bytes(), original)
         self.assertEqual(list(self.path.parent.glob(".catalog-*.tmp")), [])
+
+    def test_expiry_uses_stockholm_day_and_respects_timestamp_offsets(self):
+        items = [
+            {"id": "yesterday", "valid_until": "2027-01-03"},
+            {"id": "today", "valid_until": "2027-01-04"},
+            {"id": "ended", "valid_until": "2027-01-03T23:59:59+01:00"},
+            {"id": "still valid", "valid_until": "2027-01-03T23:00:00Z"},
+            {"id": "page date only", "page_date_ranges": [{"to": "2027-01-03"}]},
+            {"id": "unknown", "valid_until": None},
+            {"id": "invalid", "valid_until": "unavailable"},
+        ]
+        result = without_expired_offers({"items": items},
+                                       now=datetime.fromisoformat("2027-01-03T23:00:00Z"))
+        self.assertEqual([item["id"] for item in result["items"]],
+                         ["today", "still valid", "page date only", "unknown", "invalid"])
+
+    def test_export_omits_expired_offers_even_when_none_remain(self):
+        self.seed_image_prices()
+        document = catalog(self.repo)
+        document["items"][0]["valid_until"] = "2000-01-01"
+        with patch("grocery.saved_catalog.catalog", return_value=document):
+            result = export_catalog(self.repo, self.path)
+            self.assertEqual((result["items"], result["expired_omitted"]), (1, 1))
+            self.assertEqual(json.loads(self.path.read_text(encoding="utf-8"))["items"], document["items"][1:])
+            document["items"][1]["valid_until"] = "2000-01-01T23:59:59+01:00"
+            result = export_catalog(self.repo, self.path)
+        self.assertEqual((result["items"], result["expired_omitted"]), (0, 2))
+        self.assertEqual(load_catalog(self.path)["items"], [])
+        self.assertIsNotNone(self.repo.snapshot("snapshot-1"))
+
+    def test_existing_saved_and_live_catalogs_hide_expired_offers_on_read(self):
+        self.seed_image_prices()
+        export_catalog(self.repo, self.path)
+        saved = json.loads(self.path.read_text(encoding="utf-8"))
+        saved["items"][0]["valid_until"] = "2000-01-01"
+        self.path.write_text(json.dumps(saved), encoding="utf-8")
+        for options in ({"saved_catalog": self.path}, {"catalog_fallback": self.path}, {}):
+            with self.subTest(options=options):
+                document = saved if not options else {**saved, "last_observed_at": None}
+                with patch("grocery.api.catalog", return_value=document):
+                    base = self.start_server(**options)
+                    with urllib.request.urlopen(base + "/api/catalog") as response:
+                        self.assertEqual(json.load(response)["items"], saved["items"][1:])
+        self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), saved)
 
     def test_saved_mode_skips_credentials_and_scheduler(self):
         self.seed_image_prices()

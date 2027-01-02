@@ -13081,40 +13081,6 @@
     },
     {
       "category": "dairy",
-      "description": "Zeta · 275/100g",
-      "id": "73188785d67792f95e365d101199d2e9beb11a81d0cb0d3babbf4a045431330b",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 2200,
-        "membership_required": true,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "22 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "22 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Burrata",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
-      "category": "dairy",
       "description": "ICA · 100 g",
       "id": "67eb495aa4be22ace72e3feaee2a4d33d38311aa7a083aa2346f30757b54932a",
       "offer_url": "https://www.ica.se/erbjudanden/ica-supermarket-kringlan-1004256/",
@@ -32701,40 +32667,6 @@
       "title": "Fuet Garant"
     },
     {
-      "category": "meat",
-      "description": "Garant · 170g",
-      "id": "3bca9c3c4ce904273a396bcc1d82c0c04079941e696b4742c71bbb7c617ecf12",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 3000,
-        "membership_required": true,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "30 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "30 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Fuet Tradicional",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
       "category": "clothing",
       "description": "CRIVIT · Av polyester och elastan (LYCRA®) · Snabbtorkande och fuktavledande · Stl. 36/38–44/46",
       "id": "22023d1581c9a1e4feb10ca8cda31fc025199286bc3b18ee8f77f3d82f240b16",
@@ -46388,40 +46320,6 @@
       "valid_until": "2027-01-03T23:59:59+01:00"
     },
     {
-      "category": "bakery",
-      "description": "Bonjour · 400g",
-      "id": "375893255ce4c8e11dfbcbe640297662eb4cdfd1db2234b5cead27d7360601d6",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 1000,
-        "membership_required": false,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "10 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "10 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Hel baguette",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
       "category": "meat",
       "description": "Fine cuts. Hacksta köttdisk. Ursprung Irland/UK · Ca 1,5 kg",
       "id": "79e65f2b1ef14c9d4fee4c66372447b13d36546e9c4e63e498f900d24800b33c",
@@ -47010,40 +46908,6 @@
       "title": "Hotelltäcke",
       "valid_from": null,
       "valid_until": "2027-01-10"
-    },
-    {
-      "category": "seafood",
-      "description": "Star of the Sea · 300g · djupfryst",
-      "id": "35ba41f183363bf51b7e2431b4b8ce5d062d63fc6c9073455416fa4cdcfb1608",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 7900,
-        "membership_required": true,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "79 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "79 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Hummer",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
     },
     {
       "category": "seafood",
@@ -55889,42 +55753,6 @@
     },
     {
       "category": "drinks",
-      "description": "1,5 liter",
-      "id": "95f9bde861361b730c3773e33abee573babd217212a29ce6d13d2bc85fc342f8",
-      "offer_url": "https://www.ica.se/erbjudanden/ica-nara-orren-1004351/",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 3000,
-        "deposit_additional": true,
-        "membership_required": false,
-        "quantity": 3,
-        "status": "retailer_reported",
-        "unit": null
-      },
-      "price_label": "3 för 30 kr +pant",
-      "purchase_limit": "Max 1 köp/hushåll",
-      "retailer": "ica",
-      "source_text": "3 för 30 kr +pant · Max 1 köp/hushåll",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Orrstigen 1, 15163 Södertälje",
-          "city": "Södertälje",
-          "id": "ica:1356",
-          "leaflet_title": "ICA in-store offers",
-          "leaflet_url": "https://www.ica.se/erbjudanden/ica-nara-orren-1004351/",
-          "name": "ICA Nära Orren",
-          "observed_at": "2026-12-29T08:22:10.891735+00:00",
-          "snapshot_id": "b1841180227e6bb1b61e4e3f9b2540f5382cb5c3d1ac4c4d122d8f3f70527b30"
-        }
-      ],
-      "title": "Julmust",
-      "valid_from": null,
-      "valid_until": "2026-12-31"
-    },
-    {
-      "category": "drinks",
       "description": "Redhead · 33 cl",
       "id": "6a5c967c700b09bb0027a0bcd734c1c7a8714a92df1214bc5552f6274dd08e93",
       "offer_url": "https://www.ica.se/erbjudanden/ica-nara-jatten-1004448/",
@@ -60575,40 +60403,6 @@
       "title": "Knivset",
       "valid_from": null,
       "valid_until": "2027-01-03"
-    },
-    {
-      "category": "seafood",
-      "description": "Leröy · 380g · Homarus americanus, Nordvästatlanten, trålar, i tråg",
-      "id": "daa934f559ce8fc7304fbe5dd5e13fc4931e77c765a3aea1d1c67c0b3854c483",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 16900,
-        "membership_required": true,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "169 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "169 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Kokt hummer",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
     },
     {
       "category": "seafood",
@@ -75167,40 +74961,6 @@
       "valid_until": "2027-01-03T23:59:59+01:00"
     },
     {
-      "category": "seafood",
-      "description": "Ullmo · 80g · djupfryst",
-      "id": "69869d01659e50e9fb945a419dcfde8fd234015e4ee60a3e01b521fc11ef4f68",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 9900,
-        "membership_required": false,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "99 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "99 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Löjrom",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
       "category": "meals",
       "description": "LET'S HAVE A PARTY! · 450 g",
       "id": "08197346da81cbe40f1ba27679d3c807dfa5e7d87dafc7f9a0e9b093acdce4e8",
@@ -85170,40 +84930,6 @@
       "valid_until": "2027-01-03"
     },
     {
-      "category": "pantry",
-      "description": "Garant · 500ml · extra jungfru",
-      "id": "d6b8515f332b643fc95fd87e8635c3a02c569efaf931651f73271a0e1c658e8c",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 3995,
-        "membership_required": false,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "39,95 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "39,95 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Olivolja Classico",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
       "buyable_online": false,
       "category": "home",
       "description": "Ø5x9 cm",
@@ -86056,40 +85782,6 @@
       "title": "Oversize tröja i velour",
       "valid_from": "2026-12-28",
       "valid_until": "2027-01-03T23:59:59+01:00"
-    },
-    {
-      "category": "meat",
-      "description": "Premium Butcher · ca 1-2kg · Irland",
-      "id": "e22a0c80b5adf2e0c663944b6f0034c84cca1a1a04581a6a138f8fd6aff6267b",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 37900,
-        "membership_required": false,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "kg"
-      },
-      "price_label": "379 kr/kg",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "379 kr/kg",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Oxfilé",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
     },
     {
       "category": "meat",
@@ -87489,40 +87181,6 @@
       "title": "Parkeringsgarage",
       "valid_from": null,
       "valid_until": "2027-01-10"
-    },
-    {
-      "category": "dairy",
-      "description": "Garant · 150g · lagrad minst 12 månader",
-      "id": "8b7b6e16b1568ea72361cf56dc485be18fd7116f3d639eb257f12f5803bd36cc",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 3500,
-        "membership_required": true,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "35 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "35 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Parmigiano Reggiano",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
     },
     {
       "category": "pantry",
@@ -97538,35 +97196,6 @@
       "valid_until": null
     },
     {
-      "category": "home",
-      "description": "Välj mellan tre olika storlekar",
-      "id": "750a27f9ca44ca8770793e3d7f91560ba6c89c173666f718db0ddeeb7cf4f184",
-      "offer_url": "https://www.ica.se/erbjudanden/maxi-ica-stormarknad-vasa-handelsplats-1004109/",
-      "page": null,
-      "page_date_ranges": [],
-      "price": null,
-      "price_label": "50% rabatt",
-      "purchase_limit": null,
-      "retailer": "ica",
-      "source_text": "50% rabatt",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Genetaleden 9, 15159 Södertälje",
-          "city": "Södertälje",
-          "id": "ica:11690",
-          "leaflet_title": "ICA in-store offers",
-          "leaflet_url": "https://www.ica.se/erbjudanden/maxi-ica-stormarknad-vasa-handelsplats-1004109/",
-          "name": "Maxi ICA Stormarknad Vasa Handelsplats",
-          "observed_at": "2026-12-29T08:22:10.310440+00:00",
-          "snapshot_id": "659c5dcf6407506bbf3eed97cd192a5cbd8b12f47afefc7b203437732d78e6ad"
-        }
-      ],
-      "title": "Resväskor",
-      "valid_from": null,
-      "valid_until": "2026-12-31"
-    },
-    {
       "category": "meat",
       "description": "Ca 1100 g · Tjocka. Knäckta. Har varit fryst",
       "id": "3a9803346fa1e6b832dd69378a56b2cafa859951f25883f67bbf36513fa7d86b",
@@ -100548,41 +100177,6 @@
       "title": "Saffran Malen",
       "valid_from": null,
       "valid_until": "2027-01-17"
-    },
-    {
-      "category": "pantry",
-      "description": "ICA · 0,5 g",
-      "id": "c0656cad05ea70376cf4550da8057e3da0839153288f84c81ab31eb585abfc39",
-      "offer_url": "https://www.ica.se/erbjudanden/ica-nara-orren-1004351/",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 4500,
-        "membership_required": false,
-        "quantity": 3,
-        "status": "retailer_reported",
-        "unit": null
-      },
-      "price_label": "3 för 45 kr",
-      "purchase_limit": null,
-      "retailer": "ica",
-      "source_text": "3 för 45 kr",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Orrstigen 1, 15163 Södertälje",
-          "city": "Södertälje",
-          "id": "ica:1356",
-          "leaflet_title": "ICA in-store offers",
-          "leaflet_url": "https://www.ica.se/erbjudanden/ica-nara-orren-1004351/",
-          "name": "ICA Nära Orren",
-          "observed_at": "2026-12-29T08:22:10.891735+00:00",
-          "snapshot_id": "b1841180227e6bb1b61e4e3f9b2540f5382cb5c3d1ac4c4d122d8f3f70527b30"
-        }
-      ],
-      "title": "Saffran Malen",
-      "valid_from": null,
-      "valid_until": "2026-12-31"
     },
     {
       "category": "bakery",
@@ -111033,74 +110627,6 @@
       "valid_until": "2027-01-03T23:59:59+01:00"
     },
     {
-      "category": "meat",
-      "description": "Lönneberga · 620g · Sverige • färsk",
-      "id": "eee7f80cea04ff016c22f30cb2944d6cc953d4a134a01a476b5a904cb3955c36",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 5995,
-        "membership_required": false,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "59,95 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "59,95 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Svensk kycklinglårfilé",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
-      "category": "meat",
-      "description": "Scan, Dalsjöfors · ca 1-2,1kg · Sverige",
-      "id": "e03a36aba0543843f6ad7c211f0e1956d16cec69afc6b8a590a0338ffd0f4269",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 44900,
-        "membership_required": true,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "kg"
-      },
-      "price_label": "449 kr/kg",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "449 kr/kg",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Svensk oxfilé",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
       "category": "produce",
       "description": "ICA · Klass 1. Flera sorter",
       "id": "3a0304eff3935eb1f8f9f4804dd9ee89e60abe5a46ca16dea9587d629b7064ce",
@@ -118314,40 +117840,6 @@
       "valid_until": null
     },
     {
-      "category": "snacks",
-      "description": "Santa Maria · 185g · flera sorter",
-      "id": "60a89301eee2462b78da7c07e95200abeecef4b2c8a222c8241d620278383989",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 1000,
-        "membership_required": false,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "10 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "10 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Tex Mex chips",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
-    },
-    {
       "category": "pantry",
       "description": "Santa Maria · 28g · flera sorter",
       "id": "73aa9592ce7ef69506cc742353175bcaaf89d1d3c03505dbdce81d229df89a26",
@@ -120451,40 +119943,6 @@
       "title": "Toppstjärna",
       "valid_from": null,
       "valid_until": null
-    },
-    {
-      "category": "snacks",
-      "description": "Exotic Snacks · 100g",
-      "id": "cbe3d04c8b93abb5767cb0d07c424294bcdd1b7e99fbdbf799c562903ca7b38e",
-      "page": null,
-      "page_date_ranges": [],
-      "price": {
-        "amount_ore": 1400,
-        "membership_required": true,
-        "quantity": 1,
-        "status": "retailer_reported",
-        "unit": "st"
-      },
-      "price_label": "14 kr/st",
-      "purchase_limit": "",
-      "retailer": "hemkop",
-      "source_text": "14 kr/st",
-      "status": "retailer_reported",
-      "stores": [
-        {
-          "address": "Bragevägen 14, 152 49 Södertälje",
-          "city": "Södertälje",
-          "id": "hemkop:4640",
-          "leaflet_title": "Hemköp in-store offers",
-          "leaflet_url": "https://hemkop.eo.se/hkp/4640.pdf",
-          "name": "Hemköp Södertälje Ellbe Livs",
-          "observed_at": "2026-12-29T08:21:26.377526+00:00",
-          "snapshot_id": "baeee1e5b5284fbae59d5513ef073a04141d10000bf1290e431a9da3418e53a5"
-        }
-      ],
-      "title": "Torkad mango",
-      "valid_from": "2026-12-25",
-      "valid_until": "2026-12-31T23:59:59+01:00"
     },
     {
       "buyable_online": true,

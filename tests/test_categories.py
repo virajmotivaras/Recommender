@@ -19,7 +19,8 @@ class CategoryTests(unittest.TestCase):
         labels, assignments = category_definitions()
         self.assertTrue(all(i["category"] in labels and i["category"] != "uncategorized" for i in raw["items"]))
         self.assertTrue(all(i["title"].casefold().strip() in assignments for i in raw["items"]))
-        self.assertEqual([i["price"] for i in raw["items"]], [i["price"] for i in loaded["items"]])
+        prices = {i["id"]: i["price"] for i in raw["items"]}
+        self.assertTrue(all(i["price"] == prices[i["id"]] for i in loaded["items"]))
         self.assertEqual(raw["categories"], loaded["categories"])
 
     def test_existing_explicit_category_survives_without_a_title_assignment(self):

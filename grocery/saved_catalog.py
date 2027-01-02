@@ -4,7 +4,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from .catalog import CATALOG_VERSION, catalog
+from .catalog import CATALOG_VERSION, catalog, without_expired_offers
 from .categories import apply_categories
 
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[1] / "shared" / "catalog.json"
@@ -26,13 +26,15 @@ def load_catalog(path):
     if any(not isinstance(store, dict) or not {"id", "name", "address", "city"}.issubset(store)
            for store in document["stores"]):
         raise ValueError("Saved catalog contains an invalid store")
-    return apply_categories({**document, "catalog_source": "saved_file"})
+    return apply_categories(without_expired_offers({**document, "catalog_source": "saved_file"}))
 
 
 def export_catalog(repo, path=DEFAULT_CATALOG_PATH):
     document = catalog(repo)
-    if not document["items"]:
+    total = len(document["items"])
+    if not total:
         raise ValueError("No offers to export; the existing saved catalog was not changed")
+    document = without_expired_offers(document)
     document.update(saved_catalog_version=SAVED_CATALOG_VERSION, catalog_version=CATALOG_VERSION)
     # Stable formatting avoids changing the file when the catalog is unchanged.
     body = json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
@@ -51,4 +53,5 @@ def export_catalog(repo, path=DEFAULT_CATALOG_PATH):
             temporary.unlink(missing_ok=True)
     return {"file": str(path), "items": len(document["items"]),
             "priced_items": sum(item.get("price") is not None for item in document["items"]),
+            "expired_omitted": total - len(document["items"]),
             "stores": len(document["stores"]), "last_observed_at": document["last_observed_at"]}
