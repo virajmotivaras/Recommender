@@ -1,15 +1,38 @@
 import json
 import logging
+import threading
 from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from .catalog import catalog, without_expired_offers
+from .catalog import catalog, for_municipality, without_expired_offers
 from .saved_catalog import load_catalog
 
 log = logging.getLogger(__name__)
 
 
 def make_api_handler(repo, *, saved_catalog=None, catalog_fallback=None):
+    # Building the catalog reads every latest snapshot, so reuse it until the stored data changes.
+    lock, cache = threading.Lock(), {}
+
+    def cached(key, token, build):
+        with lock:
+            if cache.get(key, (None,))[0] != token:
+                cache[key] = (token, build())
+            return cache[key][1]
+
+    def saved(path):
+        stat = Path(path).stat()
+        return cached(("saved", str(path)), (stat.st_mtime_ns, stat.st_size), lambda: load_catalog(path))
+
+    def current_catalog():
+        if saved_catalog is not None:
+            return without_expired_offers(saved(saved_catalog))
+        document = cached("live", repo.catalog_state(), lambda: catalog(repo))
+        if document["last_observed_at"] is None and catalog_fallback is not None and catalog_fallback.is_file():
+            return without_expired_offers(saved(catalog_fallback))
+        return without_expired_offers(document)
+
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             parsed = urlparse(self.path)
@@ -19,13 +42,9 @@ def make_api_handler(repo, *, saved_catalog=None, catalog_fallback=None):
                 offset = max(0, int(query.get("offset", ["0"])[0]))
                 path = parsed.path.rstrip("/")
                 if path == "/api/catalog":
-                    if saved_catalog is not None:
-                        return self.send_json(load_catalog(saved_catalog))
-                    document = catalog(repo)
-                    if (document["last_observed_at"] is None and catalog_fallback is not None
-                            and catalog_fallback.is_file()):
-                        return self.send_json(load_catalog(catalog_fallback))
-                    return self.send_json(without_expired_offers(document))
+                    document = current_catalog()
+                    municipality = query.get("municipality", [""])[0].strip()
+                    return self.send_json(for_municipality(document, municipality) if municipality else document)
                 if path == "/health":
                     with repo.connect() as db:
                         db.execute("SELECT 1").fetchone()
@@ -44,7 +63,7 @@ def make_api_handler(repo, *, saved_catalog=None, catalog_fallback=None):
                                  if k not in {"pages", "raw_html", "offers", "raw_campaign_pages",
                                               "raw_offer_cards"}} for row in rows]
                     return self.send_json({"items": rows, "limit": limit, "offset": offset})
-                return self.send_json({"error": "Not found", "routes": ["/health", "/api/stores", "/api/snapshots", "/api/snapshots/{id}", "/api/runs", "/api/changes?after=0"]}, 404)
+                return self.send_json({"error": "Not found", "routes": ["/health", "/api/catalog?municipality=Nacka", "/api/stores", "/api/snapshots", "/api/snapshots/{id}", "/api/runs", "/api/changes?after=0"]}, 404)
             except ValueError as error:
                 self.send_json({"error": str(error)}, 400)
             except Exception:

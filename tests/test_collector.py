@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 from grocery.__main__ import main
 from grocery.ingest import STORES_URL, discover, ingest
-from grocery.catalog import catalog
+from grocery.catalog import catalog, for_municipality
 from grocery.catalog_review import import_catalog_review
 from grocery.hemkop import STORES_URL as HEMKOP_STORES_URL
 from grocery.ica import STORES_URL as ICA_STORES_URL
@@ -332,6 +332,41 @@ class CollectorTests(unittest.TestCase):
         self.assertTrue(all(not s["created"] for s in second["stores"]))
         self.assertEqual(len(self.repo.changes()), 2)
 
+    def test_county_collection_groups_stores_by_postcode_municipality(self):
+        offers = self.ica_offers()[:1]
+        rows, pages = [], {}
+        for sid, slug, town, postal in [
+            (16034, "maxi-moraberg-1003735", "Södertälje", "152 42"),
+            (991, "ica-supermarket-jarna-1234567", "Järna", "15331"),
+            (500, "ica-nacka-forum-1000500", "Nacka", "131 34"),
+            (700, "ica-goteborg-1000700", "Göteborg", "41101"),
+        ]:
+            rows.append({"storeId": str(sid), "storeName": slug, "profile": "Maxi",
+                         "address": {"street": "Storgatan 1", "city": town, "postalCode": postal},
+                         "bhsUrl": f"https://www.ica.se/butiker/maxi/ort/{slug}/"})
+            pages[f"https://www.ica.se/erbjudanden/{slug}/"] = self.ica_offer_page(sid, offers)
+        rows.append({"storeId": "13418", "storeName": "ica-kvantum-liljeholmen", "profile": "Kvantum",
+                     "address": {"street": "Liljeholmen", "city": "Stockholm", "postalCode": "11761"},
+                     "bhsUrl": "https://icaliljeholmen.se/"})
+        pages[ICA_STORES_URL] = ("<script>window.__INITIAL_DATA__ = "
+                                 f"{json.dumps({'SlimStores': {'slimStores': rows}})};</script>")
+
+        with self.assertLogs("grocery.ingest", level="WARNING"):
+            result = ingest(self.repo, "Stockholms län", get=pages.__getitem__, retailer="ica")
+        self.assertEqual(result["status"], "success")
+        self.assertEqual([s["store"] for s in result["skipped_stores"]], ["ica:13418"])
+        self.assertEqual({s["id"]: s["municipality"] for s in self.repo.documents("stores")},
+                         {"ica:16034": "Södertälje", "ica:991": "Södertälje", "ica:500": "Nacka"})
+
+        document = catalog(self.repo)
+        self.assertEqual({m["name"]: m["stores"] for m in document["municipalities"]}, {"Nacka": 1, "Södertälje": 2})
+        local = for_municipality(document, "Södertälje")
+        self.assertEqual({s["id"] for s in local["stores"]}, {"ica:16034", "ica:991"})
+        self.assertTrue(local["items"])
+        self.assertTrue(all(s["municipality"] == "Södertälje" for i in local["items"] for s in i["stores"]))
+        with self.assertRaises(ValueError):
+            for_municipality(document, "Göteborg")
+
     def test_ica_incomplete_or_wrong_branch_page_preserves_previous_snapshots(self):
         pages = self.ica_pages(self.ica_offers())
         self.assertEqual(ingest(self.repo, "Södertälje", get=pages.__getitem__, retailer="ica")["status"], "success")
@@ -356,7 +391,7 @@ class CollectorTests(unittest.TestCase):
             return hemkop_get(url) if urlsplit(url).hostname == "www.hemkop.se" else self.get(url)
 
         output = StringIO()
-        with (patch("sys.argv", ["grocery", "--db", self.repo.path, "fetch"]),
+        with (patch("sys.argv", ["grocery", "--db", self.repo.path, "--city", "Södertälje", "fetch"]),
               patch.dict("os.environ", {"PRICE_EXTRACTION": "text"}, clear=True),
               patch("grocery.__main__.ingest", partial(ingest, get=get)),
               redirect_stdout(output)):
@@ -389,7 +424,8 @@ class CollectorTests(unittest.TestCase):
             self.repo, "Södertälje", get=pages.__getitem__, retailer="lidl")["stores"]))
         latest = catalog(self.repo)["items"]
         oranges = [i for i in latest if i["title"] == "Apelsiner"]
-        self.assertEqual(len(oranges), 4)
+        self.assertEqual(len(oranges), 2)
+        self.assertTrue(all({s["id"] for s in i["stores"]} == {"lidl:SE00253", "lidl:SE00315"} for i in oranges))
         self.assertEqual({(i["price"]["amount_ore"], i["price"]["unit"], i["price"]["membership_required"])
                           for i in oranges}, {(1390, "kg", False), (990, None, True)})
         self.assertTrue(all(i["valid_from"] == "2026-12-21" and i["offer_url"].endswith("/p123")

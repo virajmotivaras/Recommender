@@ -10,7 +10,7 @@
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="/" aria-label="Fyndkollen home"><span class="brand-icon" aria-hidden="true">f.</span>Fyndkollen<span class="brand-dot" aria-hidden="true">•</span></a><span class="location">Södertälje, Sweden <span class="live-dot"></span></span></header>
+  <header class="topbar"><a class="brand" href="/" aria-label="Fyndkollen home"><span class="brand-icon" aria-hidden="true">f.</span>Fyndkollen<span class="brand-dot" aria-hidden="true">•</span></a><label class="location"><span class="sr-only">Municipality</span><select id="municipality" aria-label="Choose municipality"><option value="">Loading…</option></select><span class="location-region">Stockholm County</span><span class="live-dot"></span></label></header>
   <main>
     <section class="hero">
       <div><h1>Weekly offers near you</h1><p class="intro">Browse offers on groceries, household essentials, clothing, tools, and more.</p></div>
@@ -38,7 +38,7 @@
     </section>
     <section class="stores-section" aria-labelledby="stores-heading"><p class="eyebrow">AROUND THE CORNER</p><h2 id="stores-heading">Your local stores</h2><div id="stores" class="stores"></div></section>
   </main>
-  <footer><a class="brand" href="/">Fyndkollen<span class="brand-dot" aria-hidden="true">•</span></a><p>Check final prices and conditions with the store.</p><span>Södertälje, Sweden</span></footer>
+  <footer><a class="brand" href="/">Fyndkollen<span class="brand-dot" aria-hidden="true">•</span></a><p>Check final prices and conditions with the store.</p><span id="footer-location">Stockholm County, Sweden</span></footer>
   <template id="product-template"><article class="product"><div class="card-top"><span class="retailer">WILLYS</span><span class="page"></span></div><div class="product-main"><h3></h3><p class="description"></p></div><div class="price-block"><strong class="price"></strong><span class="price-conditions"></span></div><details class="offer-details"><summary>Details &amp; stores</summary><p class="price-note"></p><div class="availability"><span class="available-label">FIND IT AT</span><div class="store-links"></div></div><p class="date-note"></p><p class="source-text"></p></details></article></template>
 </body>
 </html>

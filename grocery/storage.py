@@ -133,6 +133,17 @@ class Repository:
         with self.connect() as db:
             return [dict(r) for r in db.execute("SELECT * FROM changes WHERE sequence>? ORDER BY sequence LIMIT ?", (after, limit))]
 
+    def catalog_state(self):
+        """Cheap token that changes whenever the browsing catalog could change."""
+        with self.connect() as db:
+            return tuple(db.execute("""SELECT
+                (SELECT COUNT(*) || ':' || COALESCE(MAX(last_seen), '') FROM snapshots),
+                (SELECT COUNT(*) || ':' || COALESCE(SUM(LENGTH(document)), 0) FROM stores),
+                (SELECT COUNT(*) || ':' || COALESCE(SUM(LENGTH(document)), 0) FROM runs),
+                (SELECT COUNT(*) || ':' || COALESCE(SUM(LENGTH(document)), 0) FROM image_extractions),
+                (SELECT COUNT(*) || ':' || COALESCE(SUM(LENGTH(document)), 0) FROM page_extractions),
+                (SELECT COUNT(*) || ':' || COALESCE(SUM(LENGTH(document)), 0) FROM catalog_reviews)""").fetchone())
+
     def successful_week(self, week, city, *, retailer="willys"):
         with self.connect() as db:
             return db.execute("""SELECT 1 FROM runs

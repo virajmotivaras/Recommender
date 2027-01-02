@@ -48,7 +48,7 @@ The [backend handler](../grocery/api.py) serves these JSON endpoints in both bun
 | GET endpoint | Result |
 | --- | --- |
 | `/health` | `{"status":"ok"}` if SQLite is reachable; not a freshness check |
-| `/api/catalog` | `items`, `stores`, `last_observed_at`, and `last_run`. Start here for a browsing UI. |
+| `/api/catalog` | `items`, `stores`, `municipalities`, `last_observed_at`, and `last_run`. Start here for a browsing UI. `?municipality=NAME` keeps only offers and stores in that municipality (HTTP 400 for an unknown name); each store carries its `municipality`, derived from the postcode inside Stockholm County. |
 | `/api/stores` | Paginated store metadata |
 | `/api/snapshots` | Paginated snapshot summaries; filter by `store_id` if needed |
 | `/api/snapshots/{id}` | Full snapshot including source evidence and observation timestamps; `404` if unknown |

@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import areas
 from .parser import digest, parse_campaign_price_label
 
 ORIGIN = "https://www.jula.se"
@@ -85,24 +86,28 @@ def load_capture(path):
     return pages.__getitem__
 
 
-def discover(get, city, normalize):
+def discover(get, city, skipped=None):
+    area = areas.area(city)
     entries = page_fields(get, STORES_URL, "StoreList")["stores"]
     if not isinstance(entries, list):
         raise ValueError("Invalid Jula store directory")
     stores = {}
     for entry in entries:
         town = entry.get("city") or ""
-        if normalize(town) != normalize(city) or entry.get("isActive") is not True:
+        if (not area.matches(town, areas.postal_code(entry.get("postalCode")))
+                or entry.get("isActive") is not True):
             continue
         sid, name, street, postal, path = (entry[key] for key in ("id", "name", "streetAddress", "postalCode", "url"))
         if (not isinstance(sid, str) or not sid.isdigit() or not STORE_PATH.fullmatch(path)
                 or not all(isinstance(s, str) and s.strip() for s in (name, street, postal))):
-            raise ValueError(f"Invalid Jula store record for {town}")
+            areas.reject(skipped, f"jula:{sid}", f"Invalid Jula store record for {town}")
+            continue
         stores[sid] = {"id": f"jula:{sid}", "store_id": sid, "retailer": "jula", "name": f"Jula {name}",
                        "formatted_address": f"{street}, {postal} {town}", "city": town,
+                       "municipality": areas.municipality(town, areas.postal_code(postal)),
                        "source_url": ORIGIN + path}
     if not stores:
-        raise ValueError(f"No Jula stores matched {city!r}")
+        raise ValueError(f"No Jula stores matched {city!s}")
     return list(stores.values())
 
 

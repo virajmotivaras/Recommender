@@ -4,6 +4,7 @@ import re
 from decimal import Decimal
 from itertools import count
 
+from . import areas
 from .parser import digest, parse_campaign_price_label
 
 ORIGIN = "https://www.rusta.com"
@@ -33,7 +34,8 @@ def page_state(get, url):
     return data
 
 
-def discover(get, city, normalize):
+def discover(get, city, skipped=None):
+    area = areas.area(city)
     entries = page_state(get, STORES_URL)["stores"]
     if not isinstance(entries, list):
         raise ValueError("Invalid Rusta store directory")
@@ -41,18 +43,21 @@ def discover(get, city, normalize):
     for entry in entries:
         content = entry["content"]
         town = content["city"]["$c"]
-        if not town or normalize(town) != normalize(city):
+        postal_text = content.get("postalCode", {}).get("$c")
+        if not town or not area.matches(town, areas.postal_code(postal_text)):
             continue
         sid, name, street, postal = (content[key]["$c"] for key in ("storeId", "name", "street", "postalCode"))
         path = entry["url"]
         if (type(sid) is not int or sid <= 0 or not STORE_PATH.fullmatch(path)
                 or not all(isinstance(s, str) and s.strip() for s in (name, street, postal))):
-            raise ValueError(f"Invalid Rusta store record for {town}")
+            areas.reject(skipped, f"rusta:{sid}", f"Invalid Rusta store record for {town}")
+            continue
         stores[sid] = {"id": f"rusta:{sid}", "store_id": str(sid), "retailer": "rusta", "name": f"Rusta {name}",
                        "formatted_address": f"{street}, {postal} {town}", "city": town,
+                       "municipality": areas.municipality(town, areas.postal_code(postal)),
                        "source_url": ORIGIN + path}
     if not stores:
-        raise ValueError(f"No Rusta stores matched {city!r}")
+        raise ValueError(f"No Rusta stores matched {city!s}")
     return list(stores.values())
 
 

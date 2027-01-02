@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 
 from .parser import digest
+from . import areas
 from .categories import apply_categories
 
 
@@ -15,7 +16,7 @@ COUNTRY_LABELS = {"SVERIGE", "DANMARK", "NORGE", "FINLAND", "SPANIEN", "EGYPTEN"
                   "TURKIET", "ITALIEN", "FRANKRIKE", "NEDERLÄNDERNA", "BELGIEN", "POLEN", "IRLAND", "MAROCKO"}
 
 
-CATALOG_VERSION = "1.5.0"
+CATALOG_VERSION = "1.6.0"
 
 
 def without_expired_offers(document, *, now=None):
@@ -109,9 +110,8 @@ def campaign_items(doc):
     for offer in doc["offers"]:
         price = offer["price"]
         retailer = doc["retailer"]
-        # Public chain campaigns share display items while keeping store-specific snapshots.
-        item_id = (digest([retailer, {k: v for k, v in offer.items() if k not in {"id", "leaflet_matches"}}])
-                   if retailer in {"rusta", "oob"} else offer["id"])
+        # Identical campaign offers share one display item; each store keeps its own snapshot reference.
+        item_id = digest([retailer, {k: v for k, v in offer.items() if k not in {"id", "leaflet_matches"}}])
         matches = offer.get("leaflet_matches", [])
         leaflet_terms = [" · ".join(p for p in (f"ÖoB leaflet p. {match['leaflet_page']}", match["price_label"],
                                                   match["purchase_limit"], match["condition_label"]) if p)
@@ -136,14 +136,53 @@ def campaign_items(doc):
                "source_text": " · ".join(terms)}
 
 
+def store_municipality(store):
+    return store.get("municipality") or areas.municipality(
+        store.get("city"), areas.postal_code(store.get("formatted_address") or store.get("address")))
+
+
 def add_stores(items, extracted_items, store, doc, row, page=None):
     leaflet_url = doc["leaflet_url"] if page is None else doc["source_url"] + f"?page={page['number']}"
     for extracted in extracted_items:
         item = items.setdefault(extracted["id"], extracted)
+        if any(s["id"] == store["id"] for s in item["stores"]):
+            continue
         item["stores"].append({"id": store["id"], "name": store["name"],
             "address": store["formatted_address"], "city": store["city"],
-            "leaflet_url": leaflet_url,
+            "municipality": store_municipality(store), "leaflet_url": leaflet_url,
             "observed_at": row["last_seen"], "snapshot_id": doc["id"], "leaflet_title": doc["title"]})
+
+
+def municipalities(stores):
+    counts = {}
+    for store in stores:
+        if store.get("municipality"):
+            counts[store["municipality"]] = counts.get(store["municipality"], 0) + 1
+    return [{"name": name, "stores": count} for name, count in sorted(counts.items(), key=lambda p: p[0].casefold())]
+
+
+def with_municipalities(document):
+    """Tag saved-catalog stores created before municipalities were recorded."""
+    def tag(store):
+        if store.get("municipality"):
+            return store
+        return {**store, "municipality": areas.municipality(store.get("city"), areas.postal_code(store.get("address")))}
+    stores = [tag(s) for s in document["stores"]]
+    items = [{**item, "stores": [tag(s) for s in item["stores"]]} for item in document["items"]]
+    return {**document, "stores": stores, "items": items, "municipalities": municipalities(stores)}
+
+
+def for_municipality(document, name):
+    """Offers with at least one store in the municipality, listing only those stores."""
+    if not any(m["name"] == name for m in document.get("municipalities") or municipalities(document["stores"])):
+        raise ValueError(f"Unknown municipality: {name}")
+    items = []
+    for item in document["items"]:
+        local = [s for s in item["stores"] if s.get("municipality") == name]
+        if local:
+            items.append({**item, "stores": local})
+    return {**document, "items": items, "municipality": name,
+            "stores": [s for s in document["stores"] if s.get("municipality") == name]}
 
 
 def catalog(repo):
@@ -220,13 +259,14 @@ def catalog(repo):
                         "source_ordinal": None, "source_offset": None,
                         "image_review": {"method": "ai_assisted", "source": review["source"]}})
             add_stores(items, extracted_items, store, doc, row, page)
-    store_list = [{"id": s["id"], "name": s["name"], "address": s["formatted_address"], "city": s["city"]}
-                  for s in stores.values()]
+    store_list = [{"id": s["id"], "name": s["name"], "address": s["formatted_address"], "city": s["city"],
+                   "municipality": store_municipality(s)} for s in stores.values()]
     runs = [json.loads(row["document"]) for row in last_runs]
     last_run = {k: runs[0][k] for k in ("status", "finished_at") if k in runs[0]} if runs else None
     if last_run and len(runs) > 1 and any(run["status"] in {"failed", "partial"} for run in runs):
         last_run["status"] = "failed" if all(run["status"] == "failed" for run in runs) else "partial"
     return apply_categories({"items": sorted(items.values(), key=lambda item: item["title"]),
             "stores": sorted(store_list, key=lambda s: s["name"]),
+            "municipalities": municipalities(store_list),
             "last_observed_at": max(observations) if observations else None,
             "last_run": last_run})

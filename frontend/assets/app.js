@@ -115,12 +115,24 @@ function render({resetPage = true} = {}) {
   $('message').hidden = items.length > 0;
   $('message').textContent = range.error || (catalog.items.length ? 'No offers match these filters. Adjust the price range, category, store or search, or choose Clear filters.' : 'No offers to show. Run python -m grocery fetch to refresh offers.');
 }
+const MUNICIPALITY_KEY = 'fyndkollen.municipality';
+async function fetchCatalog(municipality) {
+  const response = await fetch(municipality ? `/api/catalog?municipality=${encodeURIComponent(municipality)}` : '/api/catalog');
+  if (response.status === 400 && municipality) return null;
+  if (!response.ok) throw new Error('Could not load offers');
+  return response.json();
+}
 async function load() {
   $('reload').disabled = true; $('products').setAttribute('aria-busy', 'true');
   try {
-    const response = await fetch('/api/catalog');
-    if (!response.ok) throw new Error('Could not load offers');
-    catalog = await response.json();
+    const wanted = $('municipality').value || localStorage.getItem(MUNICIPALITY_KEY) || 'Södertälje';
+    catalog = await fetchCatalog(wanted) || await fetchCatalog('Södertälje') || await fetchCatalog('');
+    const municipalities = catalog.municipalities || [];
+    if (!catalog.municipality && municipalities.length) catalog = await fetchCatalog(municipalities[0].name);
+    if (catalog.municipality) localStorage.setItem(MUNICIPALITY_KEY, catalog.municipality);
+    $('municipality').replaceChildren(...municipalities.map(m => new Option(`${m.name} (${m.stores} store${m.stores === 1 ? '' : 's'})`, m.name)));
+    $('municipality').value = catalog.municipality || '';
+    $('municipality').disabled = municipalities.length < 2;
     const counts = new Map();
     catalog.items.forEach(item => {const id = item.category || 'uncategorized'; counts.set(id, (counts.get(id) || 0) + 1);});
     const categoryLegend = text('legend', 'Choose categories to include', 'sr-only');
@@ -139,8 +151,12 @@ async function load() {
     catalog.stores.forEach(s => $('store').append(new Option(s.name, s.id)));
     if (catalog.stores.some(s => s.id === selected)) $('store').value = selected;
     $('store-count').textContent = catalog.stores.length;
-    const cities = [...new Set(catalog.stores.map(s => s.city))];
-    if (cities.length) document.querySelector('.location').firstChild.textContent = `${cities.join(', ')}, Sweden `;
+    const place = catalog.municipality || [...new Set(catalog.stores.map(s => s.city))].join(', ');
+    if (place) {
+      document.querySelector('.location-region').textContent = catalog.municipality ? 'Stockholm County' : 'Sweden';
+      $('footer-location').textContent = `${place}${catalog.municipality ? ', Stockholm County' : ''}, Sweden`;
+      document.title = `Fyndkollen – offers in ${place}`;
+    }
     const date = catalog.last_observed_at ? new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Stockholm'}).format(new Date(catalog.last_observed_at)) : 'Not collected yet';
     $('observed').textContent = `Last collected: ${date}${catalog.catalog_source === 'saved_file' ? '. Showing the shared saved catalog.' : ''}${catalog.last_run && ['failed','partial'].includes(catalog.last_run.status) ? '. Latest refresh incomplete; showing saved offers.' : ''}`;
     $('stores').replaceChildren(...catalog.stores.map(s => { const el = text('article', '', 'store-card'); el.append(text('h3', s.name), text('p', s.address)); return el; }));
@@ -152,6 +168,11 @@ async function load() {
   } finally { $('reload').disabled = false; $('products').setAttribute('aria-busy', 'false'); }
 }
 $('search').addEventListener('input', render);
+$('municipality').addEventListener('change', () => {
+  localStorage.setItem(MUNICIPALITY_KEY, $('municipality').value);
+  $('store').value = '';
+  load();
+});
 $('store').addEventListener('change', render);
 $('sort').addEventListener('change', render);
 document.querySelectorAll('input[name="offer-view"]').forEach(input => input.addEventListener('change', () => {

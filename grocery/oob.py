@@ -3,6 +3,7 @@ import json
 import re
 from decimal import Decimal
 
+from . import areas
 from .parser import digest
 
 ORIGIN = "https://www.xn--ob-eka.se"
@@ -32,7 +33,8 @@ def page_content(get, url, expected_type):
     return data["value"]
 
 
-def discover(get, city, normalize):
+def discover(get, city, skipped=None):
+    area = areas.area(city)
     page = page_content(get, STORES_URL, "StoreListPageModel")
     entries = page["storeListSearchResult"]["stores"]
     if not isinstance(entries, list):
@@ -42,17 +44,20 @@ def discover(get, city, normalize):
         name = entry["name"]
         # ÖoB leaves city blank for most branches and displays the locality as the store name.
         town = entry.get("city") or name
-        if normalize(town) != normalize(city) or entry.get("permanentlyClosed") is True:
+        if (not area.matches(town, areas.postal_code(entry.get("postalCode")))
+                or entry.get("permanentlyClosed") is True):
             continue
         sid, path, street, postal = (entry[key] for key in ("storeId", "contentUrl", "street", "postalCode"))
         if (not isinstance(sid, str) or not sid.isdigit() or not STORE_PATH.fullmatch(path)
                 or not all(isinstance(s, str) and s.strip() for s in (name, street, postal))):
-            raise ValueError(f"Invalid ÖoB store record for {town}")
+            areas.reject(skipped, f"oob:{sid}", f"Invalid ÖoB store record for {town}")
+            continue
         stores[sid] = {"id": f"oob:{sid}", "store_id": sid, "retailer": "oob", "name": f"ÖoB {name}",
                        "formatted_address": f"{street}, {postal} {town}", "city": town,
+                       "municipality": areas.municipality(town, areas.postal_code(postal)),
                        "source_url": ORIGIN + path}
     if not stores:
-        raise ValueError(f"No ÖoB stores matched {city!r}")
+        raise ValueError(f"No ÖoB stores matched {city!s}")
     return list(stores.values())
 
 

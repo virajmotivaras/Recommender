@@ -3,6 +3,7 @@ import json
 import re
 from datetime import datetime
 
+from . import areas
 from .parser import digest, parse_campaign_price_label
 
 ORIGIN = "https://www.ica.se"
@@ -29,7 +30,8 @@ def site_state(html):
     return state
 
 
-def discover(get, city, normalize):
+def discover(get, city, skipped=None):
+    area = areas.area(city)
     directory = site_state(get(STORES_URL)).get("SlimStores")
     entries = directory.get("slimStores") if isinstance(directory, dict) else None
     if not isinstance(entries, list):
@@ -41,20 +43,22 @@ def discover(get, city, normalize):
         town = address.get("city")
         if not isinstance(town, str):
             raise ValueError("Missing city in ICA store directory entry")
-        if normalize(town) != normalize(city):
+        if not area.matches(town, areas.postal_code(address.get("postalCode"))):
             continue
         sid, name, profile, url = (entry.get(k) for k in ("storeId", "storeName", "profile", "bhsUrl"))
         street, postal = address.get("street"), address.get("postalCode")
         path = STORE_URL.fullmatch(url) if isinstance(url, str) else None
         if (not isinstance(sid, str) or not sid.isascii() or not sid.isdecimal() or path is None
                 or not all(isinstance(s, str) and s.strip() for s in (name, profile, street, postal))):
-            raise ValueError(f"Invalid address, identity, or URL for ICA store {sid!r}")
+            areas.reject(skipped, f"ica:{sid}", f"Invalid address, identity, or URL for ICA store {sid!r}")
+            continue
         store_id = f"ica:{sid}"
         stores[store_id] = {"id": store_id, "retailer": "ica", "store_id": sid, "name": name, "profile": profile,
-                            "formatted_address": f"{street}, {postal} {town}", "city": town, "source_url": STORES_URL,
-                            "offers_url": f"{ORIGIN}/erbjudanden/{path[1]}/", "raw": entry}
+                            "formatted_address": f"{street}, {postal} {town}", "city": town,
+                            "municipality": areas.municipality(town, areas.postal_code(postal)),
+                            "source_url": STORES_URL, "offers_url": f"{ORIGIN}/erbjudanden/{path[1]}/", "raw": entry}
     if not stores:
-        raise ValueError(f"No ICA stores matched {city!r}; check city or upstream directory")
+        raise ValueError(f"No ICA stores matched {city!s}; check city or upstream directory")
     return list(stores.values())
 
 

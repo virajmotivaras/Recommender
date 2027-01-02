@@ -17,7 +17,8 @@ from .saved_catalog import DEFAULT_CATALOG_PATH, export_catalog, load_catalog
 def main():
     parser = argparse.ArgumentParser(description="Fyndkollen local offer collector")
     parser.add_argument("--db", default=os.getenv("DATABASE_PATH", "data/grocery.db"))
-    parser.add_argument("--city", default=os.getenv("CITY", "Södertälje"))
+    parser.add_argument("--city", default=os.getenv("CITY", "Stockholms län"),
+                        help="Exact town name, or 'Stockholms län' for every municipality in Stockholm County")
     retailer_choices = [*STORE_URLS, "all"]
     parser.add_argument("--retailer", choices=retailer_choices, default=os.getenv("RETAILER", "all"),
                         help="Retailer to collect in fetch or serve (default: all)")

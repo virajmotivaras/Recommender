@@ -157,6 +157,50 @@ class SavedCatalogTests(unittest.TestCase):
                 serve(self.empty, "Södertälje", "127.0.0.1", 0, saved_catalog=self.path)
             server.return_value.server_close.assert_called_once()
 
+    def test_older_saved_file_gains_municipalities_and_api_filters_by_them(self):
+        self.seed_image_prices()
+        self.repo.save_store({"id": "willys:2", "name": "Willys Nacka", "city": "Nacka",
+                              "formatted_address": "Forumvägen 1, 131 53 Nacka"})
+        self.repo.save_snapshot({"id": "snapshot-2", "store_id": "willys:2", "source_hash": "source-1",
+                                 "title": "Test leaflet", "source_url": "https://reklamblad.willys.se/willys/1/",
+                                 "pages": [parse_page(1, "TESTVARA GARANT • 500g")]}, "2026-11-30T06:00:00+00:00")
+        export_catalog(self.repo, self.path)
+        saved = json.loads(self.path.read_text(encoding="utf-8"))
+        for store in saved["stores"] + [s for item in saved["items"] for s in item["stores"]]:
+            store.pop("municipality")
+        saved.pop("municipalities")
+        self.path.write_text(json.dumps(saved), encoding="utf-8")
+
+        base = self.start_server(saved_catalog=self.path)
+        with urllib.request.urlopen(base + "/api/catalog") as response:
+            self.assertEqual(json.load(response)["municipalities"],
+                             [{"name": "Nacka", "stores": 1}, {"name": "Södertälje", "stores": 1}])
+        with urllib.request.urlopen(base + "/api/catalog?municipality=Nacka") as response:
+            local = json.load(response)
+        self.assertEqual([s["id"] for s in local["stores"]], ["willys:2"])
+        self.assertTrue(local["items"])
+        self.assertTrue(all([s["id"] for s in item["stores"]] == ["willys:2"] for item in local["items"]))
+        with self.assertRaises(urllib.error.HTTPError) as failure:
+            urllib.request.urlopen(base + "/api/catalog?municipality=Narnia").close()
+        self.assertEqual(failure.exception.code, 400)
+        failure.exception.close()
+
+    def test_live_catalog_is_cached_until_stored_data_changes(self):
+        self.seed_image_prices()
+        server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(self.repo))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        url = f"http://127.0.0.1:{server.server_port}/api/catalog"
+        with patch("grocery.api.catalog", wraps=catalog) as build:
+            for _ in range(2):
+                urllib.request.urlopen(url).close()
+            self.assertEqual(build.call_count, 1)
+            self.repo.save_store({"id": "willys:1", "name": "Willys Test", "city": "Södertälje",
+                                  "formatted_address": "Testvägen 1, 151 38 Södertälje"})
+            urllib.request.urlopen(url).close()
+            self.assertEqual(build.call_count, 2)
+
     def test_invalid_saved_file_is_rejected(self):
         self.path.parent.mkdir()
         for document in ({"items": [], "stores": []},

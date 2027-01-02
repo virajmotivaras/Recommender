@@ -6,6 +6,7 @@ from decimal import Decimal
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
+from . import areas
 from .parser import digest
 
 ORIGIN = "https://www.lidl.se"
@@ -92,20 +93,24 @@ def store_details(path, get):
     address, marketing = field("address"), field("marketingData")
     town, street, number, postal = (value(payload, address, f) for f in ("city", "streetName", "streetNumber", "zip"))
     store_id, name, region = field("objectNumber"), field("storeName"), value(payload, marketing, "offerRegion")
-    if (not all(isinstance(s, str) and s.strip() for s in (town, street, number, postal, store_id, name))
-            or not re.fullmatch(r"SE[0-9]+", store_id) or type(region) is not int or region <= 0):
+    # Shopping-centre branches such as Kista Galleria have no street number.
+    if (not all(isinstance(s, str) and s.strip() for s in (town, street, postal, store_id, name))
+            or not isinstance(number, str) or not re.fullmatch(r"SE[0-9]+", store_id)
+            or type(region) is not int or region <= 0):
         raise ValueError(f"Invalid Lidl store address, identity, or region at {url}")
     return {"id": f"lidl:{store_id}", "retailer": "lidl", "store_id": store_id, "name": f"Lidl {name}",
-            "formatted_address": f"{street} {number}, {postal} {town}", "city": town, "source_url": url,
+            "formatted_address": f"{' '.join(p for p in (street, number.strip()) if p)}, {postal} {town}",
+            "city": town, "municipality": areas.municipality(town, areas.postal_code(postal)), "source_url": url,
             "offer_region": str(region)}
 
 
-def discover(get, city, normalize):
+def discover(get, city, skipped=None):
+    area = areas.area(city)
     entries = SitePage(get(STORES_URL)).links
     matches = {path for path, label in entries.items() if path.startswith(STORES_PATH)
-               and normalize(label) == normalize(city)}
+               and area.may_include_town(label)}
     if not matches:
-        raise ValueError(f"No Lidl stores matched {city!r}; check city or upstream directory")
+        raise ValueError(f"No Lidl stores matched {city!s}; check city or upstream directory")
     paths = set()
     for path in matches:
         if "/" in path.removeprefix(STORES_PATH).strip("/"):
@@ -115,11 +120,15 @@ def discover(get, city, normalize):
                          and "/" in p.removeprefix(STORES_PATH).strip("/"))
     stores = {}
     for path in sorted(paths):
-        store = store_details(path, get)
-        if normalize(store["city"]) == normalize(city):
+        try:
+            store = store_details(path, get)
+        except (ValueError, KeyError, TypeError) as error:
+            areas.reject(skipped, ORIGIN + path, str(error))
+            continue
+        if area.matches(store["city"], areas.postal_code(store["formatted_address"])):
             stores[store["id"]] = store
     if not stores:
-        raise ValueError(f"No Lidl stores matched {city!r} in the linked store pages")
+        raise ValueError(f"No Lidl stores matched {city!s} in the linked store pages")
     return list(stores.values())
 
 

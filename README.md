@@ -1,10 +1,10 @@
 # Fyndkollen
 
-Fyndkollen brings together local offers on groceries, household essentials, clothing, tools, and more. It collects Willys leaflets and Hemköp, Lidl, ICA, Rusta, ÖoB and Jula in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
+Fyndkollen brings together local offers on groceries, household essentials, clothing, tools, and more. It collects Willys leaflets and Hemköp, Lidl, ICA, Rusta, ÖoB and Jula in-store offers across every municipality in **Stockholm County** (or a single town). The web UI has a municipality selector and shows the stores and offers for the chosen municipality. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
 
 ## What it collects
 
-Each retailer's public directory is queried on every fetch, and stores are selected by an exact, Unicode-normalized, case-insensitive match on the address town or city. No store IDs are hardcoded in production. Willys inspection on **20 November 2026** returned:
+Each retailer's public directory is queried on every fetch, and stores are selected by area. The default `Stockholms län` maps each store's postcode prefix to one of the county's 26 municipalities ([areas.py](grocery/areas.py)). Postcodes are used because town names such as Järna or Bro are ambiguous and some directories use locality names. Any other `CITY` value selects stores by an exact, Unicode-normalized, case-insensitive match on the address town or city. Directory entries that cannot be collected (for example, a missing offer region or a store page outside the retailer's URL scheme) are reported in the run's `skipped_stores` and do not fail the run. No store IDs are hardcoded in production. Willys inspection on **20 November 2026** returned:
 
 | Store ID | Name | Address |
 | --- | --- | --- |
@@ -179,6 +179,7 @@ python -m venv .venv
 The local database defaults to `data/grocery.db`. Global flags come before the command:
 
 ```powershell
+python -m grocery --city "Stockholms län" --db data/grocery.db fetch
 python -m grocery --city Södertälje --db data/grocery.db fetch
 python -m grocery export --store-id willys:2138
 python -m unittest discover -s tests -v
@@ -212,7 +213,10 @@ From another terminal:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8765/api/catalog
+Invoke-RestMethod "http://127.0.0.1:8765/api/catalog?municipality=Nacka"
 ```
+
+The catalog lists `municipalities` with store counts. `?municipality=NAME` returns only offers with a store in that municipality and lists only those stores. An unknown name returns HTTP 400. The server caches the built catalog until stored data (or the saved catalog file) changes.
 
 The default `serve` and Docker Compose setup still serve both the UI and API. `--api-only` disables `/` and `/assets/*` without changing JSON routes or scheduled collection. To enable it in Compose, set the grocery service's `command` to `["serve", "--host", "0.0.0.0", "--api-only"]` and keep the existing loopback port mapping.
 
@@ -224,7 +228,7 @@ Set environment values in `compose.yaml`, then run `docker compose up -d` to rec
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `CITY` | Södertälje | Exact town name |
+| `CITY` | Stockholms län | `Stockholms län` for every municipality in Stockholm County (by postcode), or an exact town name |
 | `RETAILER` | `all` | Collector selection for `fetch` and `serve`: `willys`, `hemkop`, `lidl`, `ica`, `rusta`, `oob`, `jula`, or `all`; override with `--retailer` |
 | `DATABASE_PATH` | `data/grocery.db` locally; `/data/grocery.db` in Docker | SQLite file |
 | `SCHEDULE_TIMEZONE` | Europe/Stockholm | IANA timezone |

@@ -8,7 +8,7 @@ import uuid
 from datetime import datetime, timezone
 from functools import partial
 
-from . import hemkop, ica, jula, lidl, oob, oob_leaflet, rusta
+from . import areas, hemkop, ica, jula, lidl, oob, oob_leaflet, rusta
 from .parser import digest, parse_leaflet
 
 STORES_URL = "https://www.willys.se/axfood/rest/store?online=false"
@@ -26,27 +26,32 @@ def normalize(text):
     return unicodedata.normalize("NFC", text).strip().casefold()
 
 
-def discover(raw, city, *, retailer="willys"):
+def discover(raw, city, *, retailer="willys", skipped=None):
     if not isinstance(raw, list):
         raise ValueError("Store endpoint must return an array")
+    area = areas.area(city)
     stores = []
     seen = set()
     for item in raw:
         address = item.get("address") or {}
-        if normalize(address.get("town") or "") != normalize(city):
+        town = address.get("town") or ""
+        formatted = address.get("formattedAddress") or item.get("formattedAddress")
+        postal = areas.postal_code(address.get("postalCode"), formatted)
+        if not area.matches(town, postal):
             continue
         sid = str(item["storeId"])
-        if not sid.isdigit():
-            raise ValueError("Unexpected store ID")
+        if not sid.isdigit() or not town or not formatted:
+            areas.reject(skipped, f"{retailer}:{sid}", f"Unexpected {retailer} store ID or address for {sid!r}")
+            continue
         if sid in seen:
             continue
         seen.add(sid)
         stores.append({"id": f"{retailer}:{sid}", "retailer": retailer, "store_id": sid,
-                       "name": item["name"], "formatted_address": address.get("formattedAddress") or item.get("formattedAddress"),
-                       "city": address["town"], "source_url": STORE_URLS[retailer], "raw": item,
-                       "last_seen": utcnow()})
+                       "name": item["name"], "formatted_address": formatted, "city": town,
+                       "municipality": areas.municipality(town, postal),
+                       "source_url": STORE_URLS[retailer], "raw": item, "last_seen": utcnow()})
     if not stores:
-        raise ValueError(f"No stores matched {city!r}; check city or upstream schema")
+        raise ValueError(f"No stores matched {city!s}; check city or upstream schema")
     return stores
 
 
@@ -79,25 +84,27 @@ def ingest(repo, city, week=None, get=None, prices=None, *, retailer="willys"):
     willys_prices = prices if retailer == "willys" else None
     if not repo.acquire(time.time()):
         raise RuntimeError("Another fetch is running (lease expires after one hour)")
-    run = {"id": str(uuid.uuid4()), "retailer": retailer, "city": city, "week": week,
+    run = {"id": str(uuid.uuid4()), "retailer": retailer, "city": str(city), "week": week,
            "started_at": utcnow(), "status": "running", "stores": [], "errors": []}
+    area = areas.area(city)
+    skipped = []
     try:
         repo.save_run(run)
         if prices:
             prices.begin()
         if retailer == "lidl":
-            stores = lidl.discover(get, city, normalize)
+            stores = lidl.discover(get, area, skipped)
             campaign_pages = lidl.campaigns(get)
         elif retailer == "ica":
-            stores = ica.discover(get, city, normalize)
+            stores = ica.discover(get, area, skipped)
         elif retailer == "jula":
-            stores = jula.discover(get, city, normalize)
+            stores = jula.discover(get, area, skipped)
             campaign_pages = jula.collect(get)
         elif retailer == "rusta":
-            stores = rusta.discover(get, city, normalize)
+            stores = rusta.discover(get, area, skipped)
             shared_campaign = rusta.collect(get)
         elif retailer == "oob":
-            stores = oob.discover(get, city, normalize)
+            stores = oob.discover(get, area, skipped)
             shared_campaign = oob.collect(get)
             if prices:
                 publication, image_summary, results = oob_leaflet.read_leaflet(get(oob.LEAFLET_URL), prices)
@@ -107,7 +114,11 @@ def ingest(repo, city, week=None, get=None, prices=None, *, retailer="willys"):
                                      f"{image_summary['pages']} pages)")
                 shared_campaign = oob_leaflet.merge(shared_campaign, publication, results)
         else:
-            stores = discover(json.loads(get(stores_url)), city, retailer=retailer)
+            stores = discover(json.loads(get(stores_url)), area, retailer=retailer, skipped=skipped)
+        if skipped:
+            run["skipped_stores"] = skipped
+            for entry in skipped:
+                log.warning("Skipped %s directory entry %s: %s", retailer, entry["store"], entry["error"])
         for store in stores:
             try:
                 repo.save_store(store)
