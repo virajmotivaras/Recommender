@@ -1,6 +1,6 @@
-# Grocery discount collector
+# Fyndkollen
 
-Python application for collecting Willys leaflets and Hemköp, Lidl, ICA, Rusta and ÖoB in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
+Fyndkollen brings together local offers on groceries, household essentials, clothing, tools, and more. It collects Willys leaflets and Hemköp, Lidl, ICA, Rusta and ÖoB in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
 
 ## What it collects
 
