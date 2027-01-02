@@ -13,7 +13,7 @@ COUNTRY_LABELS = {"SVERIGE", "DANMARK", "NORGE", "FINLAND", "SPANIEN", "EGYPTEN"
                   "TURKIET", "ITALIEN", "FRANKRIKE", "NEDERLÄNDERNA", "BELGIEN", "POLEN", "IRLAND", "MAROCKO"}
 
 
-CATALOG_VERSION = "1.4.0"
+CATALOG_VERSION = "1.5.0"
 
 
 def image_page_items(page, result, key):
@@ -85,17 +85,23 @@ def extract_page_items(page):
 def campaign_items(doc):
     for offer in doc["offers"]:
         price = offer["price"]
-        yield {"id": offer["id"], "retailer": doc["retailer"], "status": "retailer_reported",
+        retailer = doc["retailer"]
+        # Rusta's public campaign is shared across stores. Keep store-specific snapshot IDs below.
+        item_id = (digest([retailer, {k: v for k, v in offer.items() if k != "id"}])
+                   if retailer == "rusta" else offer["id"])
+        terms = dict.fromkeys(p for p in (offer["price_label"], offer["condition_label"], offer["purchase_limit"])
+                              if p)
+        yield {"id": item_id, "retailer": retailer, "status": "retailer_reported",
                "title": offer["title"],
                "description": " · ".join(p for p in (", ".join(offer["brands"]), offer["volume"],
                                                      offer["description"]) if p),
                "price": {**price, "status": "retailer_reported"} if price is not None else None,
                **({"offer_url": offer["offer_url"]} if "offer_url" in offer else {}),
+               **{k: offer[k] for k in ("membership_required", "buyable_online") if k in offer},
                "price_label": offer["price_label"], "page": None, "page_date_ranges": [], "stores": [],
                "valid_from": offer["valid_from"], "valid_until": offer["valid_until"],
                "purchase_limit": offer["purchase_limit"],
-               "source_text": " · ".join(p for p in (offer["price_label"], offer["condition_label"],
-                                                     offer["purchase_limit"]) if p)}
+               "source_text": " · ".join(terms)}
 
 
 def add_stores(items, extracted_items, store, doc, row, page=None):

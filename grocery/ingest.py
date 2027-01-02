@@ -7,12 +7,13 @@ import urllib.request
 import uuid
 from datetime import datetime, timezone
 
-from . import hemkop, ica, lidl
+from . import hemkop, ica, lidl, rusta
 from .parser import digest, parse_leaflet
 
 STORES_URL = "https://www.willys.se/axfood/rest/store?online=false"
 LEAFLET_URL = "https://reklamblad.willys.se/willys/{store_id}/"
-STORE_URLS = {"willys": STORES_URL, "hemkop": hemkop.STORES_URL, "lidl": lidl.STORES_URL, "ica": ica.STORES_URL}
+STORE_URLS = {"willys": STORES_URL, "hemkop": hemkop.STORES_URL, "lidl": lidl.STORES_URL, "ica": ica.STORES_URL,
+              "rusta": rusta.STORES_URL}
 log = logging.getLogger(__name__)
 
 
@@ -83,6 +84,9 @@ def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
             campaign_pages = lidl.campaigns(get)
         elif retailer == "ica":
             stores = ica.discover(get, city, normalize)
+        elif retailer == "rusta":
+            stores = rusta.discover(get, city, normalize)
+            shared_campaign = rusta.collect(get)
         else:
             stores = discover(json.loads(get(stores_url)), city, retailer=retailer)
         for store in stores:
@@ -94,6 +98,8 @@ def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
                     doc = lidl.collect(store, campaign_pages)
                 elif retailer == "ica":
                     doc = ica.collect(store, get)
+                elif retailer == "rusta":
+                    doc = dict(shared_campaign)
                 else:
                     url = LEAFLET_URL.format(store_id=store["store_id"])
                     html = get(url)
@@ -103,9 +109,11 @@ def ingest(repo, city, week=None, get=fetch, prices=None, *, retailer="willys"):
                             "store_id": store["id"], "retailer": retailer, "city": store["city"],
                             "fetched_at": utcnow()})
                 if doc.get("source_type") == "campaigns":
+                    identified_offers = []
                     for offer in doc["offers"]:
                         key = [offer["code"], offer["main_product_code"]] if retailer == "hemkop" else [digest(offer)]
-                        offer["id"] = digest([doc["id"], *key])
+                        identified_offers.append({**offer, "id": digest([doc["id"], *key])})
+                    doc["offers"] = identified_offers
                     counts = {"offers": len(doc["offers"])}
                 else:
                     for page in doc["pages"]:

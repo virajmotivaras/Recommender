@@ -1,6 +1,6 @@
 # Grocery discount collector
 
-Python application for collecting Willys leaflets and Hemköp, Lidl and ICA in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
+Python application for collecting Willys leaflets and Hemköp, Lidl, ICA and Rusta in-store offers in **Södertälje**. The weekly ingestion pipeline retains source evidence and history for a separate aggregation consumer. The application provides a web frontend, a CLI, a scheduled worker, and a read-only JSON API.
 
 ## What it collects
 
@@ -21,6 +21,8 @@ Sources: [store directory](https://www.willys.se/axfood/rest/store?online=false)
 **Lidl:** The collector discovers stores and their offer regions through Lidl's public directory, then extracts the structured cards on the in-store campaign pages linked from Lidl Sweden's homepage. Lidl Weda (`lidl:SE00253`) and Blombacka (`lidl:SE00315`) share an offer region. Standard and Lidl Plus prices keep their own dates and conditions. Upcoming offers are shown with their advertised dates; offers exclusive to the leaflet or app may not appear. No image processing is used.
 
 **ICA:** One collector covers Maxi ICA Stormarknad, Kvantum, Supermarket and Nära. It reads each matching branch's public weekly offers, including advertised Stammis deals, and keeps offers separate by branch. Fixed prices, multibuys and deposit conditions are recorded as advertised; percentage discounts and buy-X-pay-Y offers retain their wording without an inferred price. Personalized, app-only and separate combo offers are not collected. No login or image processing is used.
+
+**Rusta:** The collector discovers both Södertälje stores, Moraberg and Vasa, in Rusta's public directory. It reads the paginated weekly and Club Rusta product listings once and shares their in-store offers across both branches. Fixed bundle totals and member conditions are retained as advertised. For promotions such as `3 för 2`, the wording is shown and the numeric price stays empty. The listings describe sales channels. Branch stock and offer dates require confirmation with Rusta. [Weekly offers](https://www.rusta.com/sv-se/erbjudanden) and [Club Rusta offers](https://www.rusta.com/sv-se/club-rusta/medlemserbjudanden).
 
 ## Share saved prices through Git
 
@@ -104,7 +106,7 @@ docker compose logs -f grocery
 
 Open **[http://localhost:8765](http://localhost:8765)** to browse advertised products, search by product or brand, filter by store, and open each store's leaflet. The frontend is served by Python and included in the same image; no Node.js or separate frontend container is needed. Identical leaflet entries are grouped across stores, with store addresses listed below the offers.
 
-Willys cards distinguish text suggestions and AI image prices; Hemköp, Lidl and ICA cards show retailer-reported prices and conditions. None are independently verified. Each store's latest observed offers are shown, including older saved data when a refresh fails. “Refresh view” reloads saved data; it does not trigger collection.
+Willys cards distinguish text suggestions and AI image prices. Hemköp, Lidl, ICA and Rusta cards show retailer-reported prices and conditions. Each store's latest observed offers are shown, including older saved data when a refresh fails. “Refresh view” reloads saved data and collection runs on its own schedule.
 
 The **Python app and SQLite database run in the same container**. SQLite is embedded, so there is no separate database server to supervise. A named Docker volume stores `/data/grocery.db` outside the disposable image. Rebuilding the image preserves data. SQLite with JSON documents was chosen over a separate NoSQL server to meet the single-container requirement with transactional writes and minimal operations.
 
@@ -178,6 +180,7 @@ Local `fetch` and `serve` collect all matching stores from all retailers by defa
 
 ```powershell
 python -m grocery --retailer ica fetch
+python -m grocery --retailer rusta fetch
 python -m grocery --retailer willys serve --port 8765
 ```
 
@@ -210,7 +213,7 @@ Set environment values in `compose.yaml`, then run `docker compose up -d` to rec
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `CITY` | Södertälje | Exact town name |
-| `RETAILER` | `all` | Collector selection for `fetch` and `serve`: `willys`, `hemkop`, `lidl`, `ica`, or `all`; override with `--retailer` |
+| `RETAILER` | `all` | Collector selection for `fetch` and `serve`: `willys`, `hemkop`, `lidl`, `ica`, `rusta`, or `all`; override with `--retailer` |
 | `DATABASE_PATH` | `data/grocery.db` locally; `/data/grocery.db` in Docker | SQLite file |
 | `SCHEDULE_TIMEZONE` | Europe/Stockholm | IANA timezone |
 | `FETCH_WEEKDAY` | 0 | Monday=0 through Sunday=6 |
@@ -291,7 +294,7 @@ On a separate [six-page Willys Hemma leaflet](outputs/willys-hemma-v52-vision-op
 See [architecture and consumer contract](docs/architecture.md). The essentials:
 
 - Stores have namespaced identities such as `willys:2138`.
-- Willys snapshots retain original HTML, exact page text, and candidate evidence. Hemköp snapshots retain campaign JSON, Lidl snapshots retain source card fields and URLs, and ICA snapshots retain the public weekly offer records. All have source hashes and parser/schema versions, so reprocessing does not require a fresh fetch.
+- Willys snapshots retain original HTML, exact page text, and candidate evidence. Hemköp snapshots retain campaign JSON, Lidl and Rusta snapshots retain source card fields and URLs, and ICA snapshots retain public weekly offer records. All have source hashes and parser/schema versions, so reprocessing does not require a fresh fetch.
 - New source content or a new parser version creates a new snapshot. Repeated unchanged fetches update `last_seen` without creating duplicate change events. `first_seen` and `last_seen` are returned by the snapshot-detail endpoint.
 - `/api/changes?after=0&limit=100` is a durable ordered feed. Process each referenced snapshot, then checkpoint its sequence. Delivery is at least once when the consumer retries; use snapshot IDs for idempotency. Advance only after successful processing.
 - History is retained, including expired offers. A latest snapshot is not evidence that every candidate remains valid today. Product-specific dates and long-running campaigns coexist in the same leaflet.

@@ -8,6 +8,7 @@ const retailers = {
   hemkop: {name: 'HEMKÖP', membership: 'Klubb Hemköp', host: 'hemkop.eo.se'},
   lidl: {name: 'LIDL', membership: 'Lidl Plus', host: 'www.lidl.se'},
   ica: {name: 'ICA', membership: 'Stammis', host: 'www.ica.se'},
+  rusta: {name: 'RUSTA', membership: 'Club Rusta', host: 'www.rusta.com'},
 };
 function text(tag, value, className) { const el = document.createElement(tag); el.textContent = value; if (className) el.className = className; return el; }
 function updateCategorySelection() {
@@ -68,7 +69,10 @@ function render({resetPage = true} = {}) {
       price.textContent = 'Price pending'; price.classList.add('unknown');
       card.querySelector('.price-note').textContent = 'The price is still being read from the leaflet image';
     } else {
-      price.textContent = isCampaign ? 'Check price in store' : 'See price in leaflet'; price.classList.add('unknown');
+      price.textContent = item.retailer === 'rusta' && item.price_label ? item.price_label
+        : isCampaign ? 'Check price in store' : 'See price in leaflet';
+      price.classList.add('unknown');
+      if (item.membership_required === true) card.querySelector('.price-conditions').textContent = retailer.membership;
       card.querySelector('.price-note').textContent = isCampaign ? 'See the offer details for the retailer’s wording' : 'The printed price needs a closer look';
     }
     item.stores.filter(s => !store || s.id === store).forEach(s => {
